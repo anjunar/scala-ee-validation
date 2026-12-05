@@ -1,6 +1,7 @@
 package com.anjunar.scalaee.validation
 
 import com.anjunar.scalaee.reflection.{ClassDescriptor, Reflection, TypeToken}
+import com.anjunar.scalaee.reflection.annotation.reflect
 import com.anjunar.scalaee.validation.internal.{Engine, MetadataBuilder, ValidatorImpl}
 import com.anjunar.scalaee.validation.metadata.ClassConstraints
 import com.anjunar.scalaee.validation.spi.*
@@ -54,8 +55,10 @@ enum Change:
   /** Merged into the object the property holds now. */
   case Merge(changes: Map[String, Change])
 
-/** Validates objects (12.1). Immutable and safe to share between threads. */
-trait Validator:
+/** Validates objects (12.1). Immutable and safe to share between threads. Described (`@reflect`) so that `-cdi` can
+  * generate its client proxy (9.4).
+  */
+@reflect trait Validator:
   def validate[T](value: T, groups: Class[?]*): Violations
   def validateProperty[T](value: T, property: String, groups: Class[?]*): Violations
   inline def validateProperty[T](value: T, inline property: T => Any, groups: Class[?]*): Violations =
@@ -74,7 +77,7 @@ trait Validator:
 /** Builds metadata once per class and hands out validators (12.1). Thread-safe. After `close()` it hands out nothing
   * more; validators it handed out before keep working with the metadata built so far.
   */
-trait ValidatorFactory extends AutoCloseable:
+@reflect trait ValidatorFactory extends AutoCloseable:
   def validator: Validator
   def preload(classes: ClassDescriptor[?]*): Unit
   def constraintsOf[T](using TypeToken[T]): ClassConstraints[T]

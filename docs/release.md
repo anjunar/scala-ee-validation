@@ -5,20 +5,20 @@ For the owner: the steps that publish a release to Maven Central. They follow Sc
 by itself, and nothing here runs without the owner's credentials and key. No session signs, uploads, tags or pushes.
 
 The owner's plan (2026-12-05): the Scala EE family is published to Maven Central **together, once every member is at
-1.0**. Until then Reflection 1.0.0 and Property 1.0.0-SNAPSHOT come from the local Ivy repository.
+1.0**. Until then Reflection 1.0.0, Property 1.0.0-SNAPSHOT and CDI 1.0.0-SNAPSHOT come from the local Ivy repository.
 
 ## 1. What 1.0 contains
 
-The owner decided on 2026-12-05 that 1.0 holds what phases V1 to V4 built (17.1): the core, `-time`, `-extras`,
-`-property`, the build check and the sbt plugin. `-cdi` (V5) follows in 1.x as a new module, which changes nothing that
-1.0 publishes.
+The owner decided on 2026-12-05 that 1.0 holds what phases V1 to V5 built (17.1): the core, `-time`, `-extras`,
+`-property`, `-cdi`, the build check and the sbt plugin.
 
 ## 2. What the build has
 
 | Item | Where |
 |---|---|
 | One version for every published artifact: a snapshot between releases; a release commit sets the release version and is tagged `v<version>`, the commit after it the next snapshot | `version.sbt` |
-| The published artifacts: `scala-ee-validation`, `scala-ee-validation-time`, `scala-ee-validation-extras` and `scala-ee-validation-property` for the JVM and Scala.js, `scala-ee-validation-check` and `sbt-scala-ee-validation` | `publishedProjects` in `build.sbt` |
+| The published artifacts: `scala-ee-validation`, `scala-ee-validation-time`, `scala-ee-validation-extras`, `scala-ee-validation-property` and `scala-ee-validation-cdi` for the JVM and
+Scala.js, `scala-ee-validation-check` and `sbt-scala-ee-validation` | `publishedProjects` in `build.sbt` |
 | One command for all of them | `publishAllLocal` (into the local Ivy repository) and `publishAllSigned` (signed, into `target/sona-staging`) |
 | POM metadata: description, home page, SCM (`https://github.com/anjunar/scala-ee-validation`), developer (`anjunar`, no e-mail address), `versionScheme := "early-semver"`, no repositories | `build.sbt`, `ThisBuild / ...` |
 | The licences: the project is MIT, the owner's choice for every member of the family (2026-12-05); what is ported from Hibernate Validator stays under the Apache License 2.0, as `NOTICE.md` lists it; the POMs name both | `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE.md`, `ThisBuild / licenses` |
@@ -32,10 +32,10 @@ Portal, the Portal user token (`SONATYPE_CENTRAL_USERNAME` and `SONATYPE_CENTRAL
 
 ## 3. Before the release
 
-1. Reflection 1.0.0 and Property 1.0.0 on Maven Central, published by the owner with the rest of the family; `propertyV`
-   in `build.sbt` set to `1.0.0` instead of the snapshot.
-2. The README's checks green: the conformance suite on the JVM, on Node.js and as a native image, V4's suite on the JVM
-   and on Node.js, `forbiddenApiScan`, `plugin/scripted`.
+1. Reflection 1.0.0, Property 1.0.0 and CDI 1.0.0 on Maven Central, published by the owner with the rest of the family;
+   `propertyV` and `cdiV` in `build.sbt` set to `1.0.0` instead of the snapshots.
+2. The README's checks green: the conformance suite on the JVM, on Node.js and as a native image, V4's and V5's suites on
+   the JVM and on Node.js, `forbiddenApiScan`, `plugin/scripted`.
 
 ## 4. Releasing 1.0.0
 

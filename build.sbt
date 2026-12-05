@@ -1,4 +1,4 @@
-// Scala EE Validation: root build (phases V1 to V4, docs/ARCHITECTURE.md 17.1).
+// Scala EE Validation: root build (phases V1 to V5, docs/ARCHITECTURE.md 17.1).
 //
 // Layout (11.1)
 //   scala-ee-validation        the core: constraint model, engine, metadata, results, messages, the built-in catalog
@@ -7,6 +7,8 @@
 //   scala-ee-validation-extras the check-digit constraints (phase V3); @Normalized on the JVM only.
 //   scala-ee-validation-property  the Property Framework's logical values and live validation (phase V4, 9.3): JVM and
 //                              Scala.js, on Scala EE Property. Its suite, scala-ee-validation-property-tests, is not published.
+//   scala-ee-validation-cdi    Bean Validation's CDI integration (phase V5, 9.4): JVM and Scala.js, on Scala EE CDI. Its suite,
+//                              scala-ee-validation-cdi-tests, runs in CDI's test kit and is not published.
 //   scala-ee-validation-tests  the conformance suite (17.2): one main program, run on the JVM, on Node.js and as a
 //                              native image. Not published.
 //   bench                      JVM only, not published: the measurements of A-V8 against Hibernate Validator. The
@@ -165,6 +167,49 @@ lazy val propertyTests = projectMatrix
     name := "scala-ee-validation-property-tests",
     notPublished,
     Compile / mainClass := Some("com.anjunar.scalaee.validation.property.tests.LiveSuite")
+  )
+  .jvmPlatform(scalaVersions = Seq(scalaV), settings = Seq(run / fork := true, run / javaOptions += "-Dstdout.encoding=UTF-8"))
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = Seq(scalaJSUseMainModuleInitializer := true))
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Phase V5: -cdi, Bean Validation's CDI integration with Scala EE CDI (9.4). Consumes Scala EE CDI 1.0.0-SNAPSHOT from
+// the local Ivy repository until the family is published together (docs/release.md).
+
+lazy val cdiV = "1.0.0-SNAPSHOT"
+
+lazy val cdi = projectMatrix
+  .in(file("scala-ee-validation-cdi"))
+  .withId("scalaEeValidationCdi")
+  .dependsOn(core)
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(
+    name            := "scala-ee-validation-cdi",
+    reflectionScope := ReflectionScope.Annotated,
+    libraryDependencies += "com.anjunar" %% "scala-ee-cdi-api" % cdiV,
+    // The client proxies of the two @ApplicationScoped synthetic beans: Reflection generates proxies at build time only,
+    // and for a trait only for a registered shape (CDI 7.2).
+    reflectionProxyShapes ++= Seq(
+      Seq("com.anjunar.scalaee.validation.ValidatorFactory"),
+      Seq("com.anjunar.scalaee.validation.Validator")
+    )
+  )
+  .jvmPlatform(scalaVersions = Seq(scalaV))
+  .jsPlatform(scalaVersions = Seq(scalaV))
+
+/** V5's suite: one main program in CDI's test kit, run on the JVM and on Node.js. Not published. */
+lazy val cdiTests = projectMatrix
+  .in(file("scala-ee-validation-cdi-tests"))
+  .withId("scalaEeValidationCdiTests")
+  .dependsOn(cdi)
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(
+    name := "scala-ee-validation-cdi-tests",
+    notPublished,
+    libraryDependencies ++= Seq(
+      "com.anjunar" %% "scala-ee-cdi-runtime" % cdiV,
+      "com.anjunar" %% "scala-ee-cdi-testkit" % cdiV
+    ),
+    Compile / mainClass := Some("com.anjunar.scalaee.validation.cdi.tests.CdiSuite")
   )
   .jvmPlatform(scalaVersions = Seq(scalaV), settings = Seq(run / fork := true, run / javaOptions += "-Dstdout.encoding=UTF-8"))
   .jsPlatform(scalaVersions = Seq(scalaV), settings = Seq(scalaJSUseMainModuleInitializer := true))
@@ -358,11 +403,12 @@ lazy val regexOracleJS = project
 lazy val publishedProjects = Seq(
   "scalaEeValidation", "scalaEeValidationJS", "scalaEeValidationTime", "scalaEeValidationTimeJS",
   "scalaEeValidationExtras", "scalaEeValidationExtrasJS", "scalaEeValidationProperty", "scalaEeValidationPropertyJS",
+  "scalaEeValidationCdi", "scalaEeValidationCdiJS",
   "check", "plugin"
 )
 
 lazy val rootProject = (project in file("."))
-  .aggregate((core.projectRefs ++ time.projectRefs ++ extras.projectRefs ++ property.projectRefs ++ tests.projectRefs ++ propertyTests.projectRefs ++ sizeBase.projectRefs ++ sizeCore.projectRefs :+ (bench: ProjectReference) :+ (check: ProjectReference)) *)
+  .aggregate((core.projectRefs ++ time.projectRefs ++ extras.projectRefs ++ property.projectRefs ++ cdi.projectRefs ++ tests.projectRefs ++ propertyTests.projectRefs ++ cdiTests.projectRefs ++ sizeBase.projectRefs ++ sizeCore.projectRefs :+ (bench: ProjectReference) :+ (check: ProjectReference)) *)
   .settings(name := "scala-ee-validation-root", notPublished, scanSettings, classpathSettings)
   .settings(
     // The published artifacts (docs/release.md): the core, -time and -extras for the JVM and Scala.js, the check and the

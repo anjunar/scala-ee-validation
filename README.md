@@ -29,7 +29,13 @@ ValidatorFactory.default.validator.validate(booking).all.map(v => v.path.render 
 
 ## Status
 
-**Phase V4, live validation for the Property Framework, is built** (2026-12-05), and the design is at **architecture draft 0.14**. By the owner's decision it is part of 1.0, with V1 to V3.
+**Phase V5, the CDI module, is built** (2026-12-05), and the design is at **architecture draft 0.15**. By the owner's decision it is part of 1.0.
+
+* **`scala-ee-validation-cdi`**, for the JVM and Scala.js, on Scala EE CDI 1.0.0-SNAPSHOT. `ValidationExtension` adds `Validator` and `ValidatorFactory` as `@ApplicationScoped` beans, unless the application produces its own. Validator classes named in `validatedByClass` are injected and destroyed with the factory. A `LocaleResolver`, `MessageCatalog` and the other SPIs are taken from beans, and a `ValidatorFactoryCustomizer` bean can set the rest.
+* **Tested** in CDI's test kit: 20 checks pass on the JVM and on Node.js.
+* **Not here.** The JSON mapper's switch is that repository's work.
+
+**Phase V4, live validation for the Property Framework** (2026-12-05), was built on architecture draft 0.14. By the owner's decision it is part of 1.0, with V1 to V3.
 
 * **`scala-ee-validation-property`**, for the JVM and Scala.js, on Scala EE Property 1.0.0-SNAPSHOT. `PropertyValueAccess` reads properties through Property's logical model, so that `@NotBlank` on `val title: Property[String]` sees the `String`, and `@Size` and `@Each` on a `ListProperty` see its elements.
 * **`LiveValidation(form, validator)`** observes a form's holders and those of the objects `@Valid` reaches, and gives `violations(_.field)`, `messages(_.field)` and `isValid` as properties. A change re-runs the changed property's constraints and the cross-property constraints that depend on it, nothing else. `unobserved` lists plain `var`s and unstable holders; `revalidate()` covers them.
@@ -50,7 +56,7 @@ live.messages(_.title)                                    // ReadOnlyListPropert
 * **The e-mail check's IDNA** differs from the JDK on 11 of 56 domains, where full agreement would need Unicode's tables in every bundle; the owner accepted that as documented (Q-V20).
 * **Decided.** The owner accepted the decisions V3 proposes (report §8); nothing of V3 is open.
 * **On Scala EE Reflection 1.0.** Validation builds on Reflection 1.0.0-SNAPSHOT, with its code unchanged and the suite's output identical to V3's on every platform ([`docs/reflection-1.0/report.md`](docs/reflection-1.0/report.md)).
-* **Next.** V5 waits until Scala EE CDI's artifacts are published again; the siblings' answers are in [`docs/siblings/2026-12-05.md`](docs/siblings/2026-12-05.md).
+* **Next.** The siblings' answers are in [`docs/siblings/2026-12-05.md`](docs/siblings/2026-12-05.md).
 
 The two modules are optional, and each brings its catalog, which a factory registers like an application's:
 
@@ -76,6 +82,7 @@ The build consumes Scala EE Reflection 1.0.0 (the tag v1.0.0) from the local Ivy
 
 * `sbt scalaEeValidationTests/run` and `sbt scalaEeValidationTestsJS/run`: the conformance suite on the JVM and on Node.js;
 * `sbt scalaEeValidationPropertyTests/run` and `sbt scalaEeValidationPropertyTestsJS/run`: V4's suite of live validation on the JVM and on Node.js;
+* `sbt scalaEeValidationCdiTests/run` and `sbt scalaEeValidationCdiTestsJS/run`: V5's suite in CDI's test kit on the JVM and on Node.js;
 * `sbt "bench/runMain com.anjunar.scalaee.validation.bench.Golden"`: the suite's golden files, written again from Hibernate Validator and the JDK;
 * `sbt forbiddenApiScan`: the scan of the core;
 * `sbt bench/run`: the benchmark against Hibernate Validator;
@@ -93,6 +100,8 @@ The native image and the size measurements are described in [`docs/v1/evidence/R
 | `scala-ee-validation-extras/` | The check-digit constraints and `@Normalized`, which is in the JVM's sources only (phase V3) |
 | `scala-ee-validation-property/` | The Property Framework's logical values and live validation (phase V4): `PropertyValueAccess`, `LiveValidation`; JVM and Scala.js |
 | `scala-ee-validation-property-tests/` | Not published: V4's suite, one program for the JVM and Node.js |
+| `scala-ee-validation-cdi/` | Bean Validation's CDI integration with Scala EE CDI (phase V5): `ValidationExtension`, managed validators; JVM and Scala.js |
+| `scala-ee-validation-cdi-tests/` | Not published: V5's suite in CDI's test kit, one program for the JVM and Node.js |
 | `scala-ee-validation-tests/` | The conformance suite, one program for the JVM, Node.js and native images, with its golden files and message catalogs |
 | `scala-ee-validation-check/` | The build check's program (phase V2): run by the plugin in a forked JVM over a module's class path |
 | `sbt-scala-ee-validation/` | The sbt plugin (phase V2): catalogs, `validationCheck`; its catalog generator in `src/main/generator`, which this build's metabuild compiles too; its scripted tests in `src/sbt-test` |

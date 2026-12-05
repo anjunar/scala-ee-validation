@@ -6,7 +6,7 @@ Scala EE Validation follows semantic versioning from 1.0.0.
 
 The first release, on Scala EE Reflection 1.0.0, for the JVM, native images and Scala.js. What it contains is
 described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); the reports of phases V1 to V3 in `docs/v1` to `docs/v3`
-record how each part was built and verified; V4 is described in its section 9.3 and verified by its suite.
+record how each part was built and verified; V4 and V5 are described in its sections 9.3 and 9.4 and verified by their suites.
 
 - **The core** (phase V1, `scala-ee-validation`): Jakarta Validation's model for Scala 3 with property constraints
   only: constraints, composition, groups, sequences, cascading, paths and messages; cross-property constraints; the
@@ -19,8 +19,9 @@ record how each part was built and verified; V4 is described in its section 9.3 
 - **Live validation** (phase V4, `scala-ee-validation-property`): `PropertyValueAccess`, which reads Scala EE Property's
   holders as their values, and `LiveValidation`, which keeps a form's violations current as its properties change,
   re-running only the changed property's constraints and those that depend on it; on Scala EE Property 1.0.0.
-
-Not in 1.0: `-cdi` (V5) follows in 1.x as a new module.
+- **CDI** (phase V5, `scala-ee-validation-cdi`): `ValidationExtension`, which makes `Validator` and `ValidatorFactory`
+  injectable, obtains validator classes from the container and destroys them with the factory, and takes the factory's
+  SPIs from beans; on Scala EE CDI 1.0.0.
 
 Parts of this release are derived from Hibernate Validator 9.1.4.Final under the Apache License 2.0; `NOTICE.md` lists
 them.
