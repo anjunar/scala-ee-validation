@@ -29,7 +29,20 @@ ValidatorFactory.default.validator.validate(booking).all.map(v => v.path.render 
 
 ## Status
 
-**Phase V3, time and extras, is built** (2026-12-05), and the design is at **architecture draft 0.12** ([`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)). Nothing is published yet, and the API may still change before 1.0. V3's report is [`docs/v3/report.md`](docs/v3/report.md):
+**Phase V4, live validation for the Property Framework, is built** (2026-12-05), and the design is at **architecture draft 0.14**. By the owner's decision it is part of 1.0, with V1 to V3.
+
+* **`scala-ee-validation-property`**, for the JVM and Scala.js, on Scala EE Property 1.0.0-SNAPSHOT. `PropertyValueAccess` reads properties through Property's logical model, so that `@NotBlank` on `val title: Property[String]` sees the `String`, and `@Size` and `@Each` on a `ListProperty` see its elements.
+* **`LiveValidation(form, validator)`** observes a form's holders and those of the objects `@Valid` reaches, and gives `violations(_.field)`, `messages(_.field)` and `isValid` as properties. A change re-runs the changed property's constraints and the cross-property constraints that depend on it, nothing else. `unobserved` lists plain `var`s and unstable holders; `revalidate()` covers them.
+* **A-V7 holds.** The suite `scala-ee-validation-property-tests` passes 54 checks on the JVM and on Node.js. After each of 400 random changes, single and batched, the live violations equal one `validate` call.
+* **Not here.** The adapters for `scalajs-ui`'s forms are that repository's work.
+
+```scala
+val factory = ValidatorFactory.builder.valueAccess(PropertyValueAccess.default).build()
+val live    = LiveValidation(form, factory.validator)   // FailFast.FirstPerProperty by default
+live.messages(_.title)                                    // ReadOnlyListProperty[String]
+```
+
+**Phase V3, time and extras** (2026-12-05), was built on architecture draft 0.12 ([`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)). Nothing is published yet, and the API may still change before 1.0. V3's report is [`docs/v3/report.md`](docs/v3/report.md):
 
 * **`scala-ee-validation-time`**: `@Past`, `@PastOrPresent`, `@Future` and `@FutureOrPresent` on the `java.time` types, `@DurationMin` and `@DurationMax`, and a `ClockProvider` with Hibernate's temporal validation tolerance. On Scala.js it uses scala-java-time.
 * **`scala-ee-validation-extras`**: `@LuhnCheck`, `@Mod10Check`, `@Mod11Check`, `@CreditCardNumber`, `@EAN`, `@ISBN`, and `@Normalized` on the JVM and in native images.
@@ -37,7 +50,7 @@ ValidatorFactory.default.validator.validate(booking).all.map(v => v.path.render 
 * **The e-mail check's IDNA** differs from the JDK on 11 of 56 domains, where full agreement would need Unicode's tables in every bundle; the owner accepted that as documented (Q-V20).
 * **Decided.** The owner accepted the decisions V3 proposes (report §8); nothing of V3 is open.
 * **On Scala EE Reflection 1.0.** Validation builds on Reflection 1.0.0-SNAPSHOT, with its code unchanged and the suite's output identical to V3's on every platform ([`docs/reflection-1.0/report.md`](docs/reflection-1.0/report.md)).
-* **Next.** Phase V4 can start: Scala EE Property has published its artifacts, built on the same Reflection. V5 waits until Scala EE CDI's artifacts are published again; the siblings' answers are in [`docs/siblings/2026-12-05.md`](docs/siblings/2026-12-05.md).
+* **Next.** V5 waits until Scala EE CDI's artifacts are published again; the siblings' answers are in [`docs/siblings/2026-12-05.md`](docs/siblings/2026-12-05.md).
 
 The two modules are optional, and each brings its catalog, which a factory registers like an application's:
 
@@ -62,6 +75,7 @@ The proof of concept AP0 (section 16) came before V1. Its report is [`docs/ap0/r
 The build consumes Scala EE Reflection 1.0.0 (the tag v1.0.0) from the local Ivy repository until the Scala EE family is published to Maven Central (`ap0/` and `spikes/` keep 0.1.0-SNAPSHOT, revision 13, which their evidence records). With sbt 2.1:
 
 * `sbt scalaEeValidationTests/run` and `sbt scalaEeValidationTestsJS/run`: the conformance suite on the JVM and on Node.js;
+* `sbt scalaEeValidationPropertyTests/run` and `sbt scalaEeValidationPropertyTestsJS/run`: V4's suite of live validation on the JVM and on Node.js;
 * `sbt "bench/runMain com.anjunar.scalaee.validation.bench.Golden"`: the suite's golden files, written again from Hibernate Validator and the JDK;
 * `sbt forbiddenApiScan`: the scan of the core;
 * `sbt bench/run`: the benchmark against Hibernate Validator;
@@ -77,6 +91,8 @@ The native image and the size measurements are described in [`docs/v1/evidence/R
 | `scala-ee-validation/` | The core (phase V1): annotations, the built-in constraints and their validators, the engine, metadata, results, messages and the SPIs; JVM and Scala.js |
 | `scala-ee-validation-time/` | The temporal constraints and `@DurationMin`, `@DurationMax` (phase V3); JVM and Scala.js |
 | `scala-ee-validation-extras/` | The check-digit constraints and `@Normalized`, which is in the JVM's sources only (phase V3) |
+| `scala-ee-validation-property/` | The Property Framework's logical values and live validation (phase V4): `PropertyValueAccess`, `LiveValidation`; JVM and Scala.js |
+| `scala-ee-validation-property-tests/` | Not published: V4's suite, one program for the JVM and Node.js |
 | `scala-ee-validation-tests/` | The conformance suite, one program for the JVM, Node.js and native images, with its golden files and message catalogs |
 | `scala-ee-validation-check/` | The build check's program (phase V2): run by the plugin in a forked JVM over a module's class path |
 | `sbt-scala-ee-validation/` | The sbt plugin (phase V2): catalogs, `validationCheck`; its catalog generator in `src/main/generator`, which this build's metabuild compiles too; its scripted tests in `src/sbt-test` |

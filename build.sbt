@@ -1,10 +1,12 @@
-// Scala EE Validation: root build (phases V1 to V3, docs/ARCHITECTURE.md 17.1).
+// Scala EE Validation: root build (phases V1 to V4, docs/ARCHITECTURE.md 17.1).
 //
 // Layout (11.1)
 //   scala-ee-validation        the core: constraint model, engine, metadata, results, messages, the built-in catalog
 //                              and the SPIs. JVM and Scala.js rows of one projectMatrix; native images use the JVM row.
 //   scala-ee-validation-time   the temporal constraints (phase V3): java.time, on Scala.js through scala-java-time.
 //   scala-ee-validation-extras the check-digit constraints (phase V3); @Normalized on the JVM only.
+//   scala-ee-validation-property  the Property Framework's logical values and live validation (phase V4, 9.3): JVM and
+//                              Scala.js, on Scala EE Property. Its suite, scala-ee-validation-property-tests, is not published.
 //   scala-ee-validation-tests  the conformance suite (17.2): one main program, run on the JVM, on Node.js and as a
 //                              native image. Not published.
 //   bench                      JVM only, not published: the measurements of A-V8 against Hibernate Validator. The
@@ -132,6 +134,40 @@ lazy val extras = projectMatrix
   )
   .jvmPlatform(scalaVersions = Seq(scalaV))
   .jsPlatform(scalaVersions = Seq(scalaV))
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Phase V4: -property, the Property Framework's logical values and live validation (9.3). Consumes Scala EE Property
+// 1.0.0-SNAPSHOT from the local Ivy repository until the family is published together (docs/release.md).
+
+lazy val propertyV = "1.0.0-SNAPSHOT"
+
+lazy val property = projectMatrix
+  .in(file("scala-ee-validation-property"))
+  .withId("scalaEeValidationProperty")
+  .dependsOn(core)
+  .settings(
+    name := "scala-ee-validation-property",
+    libraryDependencies ++= Seq(
+      "com.anjunar" %% "scala-ee-property"            % propertyV,
+      "com.anjunar" %% "scala-ee-property-resolution" % propertyV
+    )
+  )
+  .jvmPlatform(scalaVersions = Seq(scalaV))
+  .jsPlatform(scalaVersions = Seq(scalaV))
+
+/** V4's suite: one main program, run on the JVM and on Node.js (A-V7). Not published. */
+lazy val propertyTests = projectMatrix
+  .in(file("scala-ee-validation-property-tests"))
+  .withId("scalaEeValidationPropertyTests")
+  .dependsOn(property)
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(
+    name := "scala-ee-validation-property-tests",
+    notPublished,
+    Compile / mainClass := Some("com.anjunar.scalaee.validation.property.tests.LiveSuite")
+  )
+  .jvmPlatform(scalaVersions = Seq(scalaV), settings = Seq(run / fork := true, run / javaOptions += "-Dstdout.encoding=UTF-8"))
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = Seq(scalaJSUseMainModuleInitializer := true))
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The conformance suite
@@ -321,11 +357,12 @@ lazy val regexOracleJS = project
 
 lazy val publishedProjects = Seq(
   "scalaEeValidation", "scalaEeValidationJS", "scalaEeValidationTime", "scalaEeValidationTimeJS",
-  "scalaEeValidationExtras", "scalaEeValidationExtrasJS", "check", "plugin"
+  "scalaEeValidationExtras", "scalaEeValidationExtrasJS", "scalaEeValidationProperty", "scalaEeValidationPropertyJS",
+  "check", "plugin"
 )
 
 lazy val rootProject = (project in file("."))
-  .aggregate((core.projectRefs ++ time.projectRefs ++ extras.projectRefs ++ tests.projectRefs ++ sizeBase.projectRefs ++ sizeCore.projectRefs :+ (bench: ProjectReference) :+ (check: ProjectReference)) *)
+  .aggregate((core.projectRefs ++ time.projectRefs ++ extras.projectRefs ++ property.projectRefs ++ tests.projectRefs ++ propertyTests.projectRefs ++ sizeBase.projectRefs ++ sizeCore.projectRefs :+ (bench: ProjectReference) :+ (check: ProjectReference)) *)
   .settings(name := "scala-ee-validation-root", notPublished, scanSettings, classpathSettings)
   .settings(
     // The published artifacts (docs/release.md): the core, -time and -extras for the JVM and Scala.js, the check and the

@@ -547,7 +547,7 @@ private[internal] object Run:
   val DefaultGroups: Vector[Class[?]] = Vector(classOf[Default])
 
 /** The validator (12.1). */
-private[validation] final class ValidatorImpl(engine: Engine, locale: Option[LocaleTag], failFast: FailFast) extends Validator:
+private[validation] final class ValidatorImpl(private[validation] val engine: Engine, private[validation] val locale: Option[LocaleTag], private[validation] val failFast: FailFast) extends Validator:
 
   /** The call's locale when it does not depend on a resolver. */
   private val fixed: Option[LocaleTag] = locale.orElse(if engine.resolver.isEmpty then Some(engine.defaultLocale) else None)
