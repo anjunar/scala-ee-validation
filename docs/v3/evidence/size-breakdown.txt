@@ -1,0 +1,14 @@
+# fastLinkJS main.js of size/base and size/core by origin (bytes), V3's final core: python ap0/tools/js-breakdown.py <base> <core>
+# Compare docs/v1/evidence/size-breakdown.txt: the core's own code 674260 there
+group                                  base       core     growth
+validation core (AP0)                  6628     680770     674142
+generated metadata ($$Reflection)       3872     186791     182919
+scala.collection                     816859     923710     106851
+java.math, java.text                  61453     151852      90399
+java.util.regex                           0      85966      85966
+reflection api+runtime               838462     919331      80869
+java.lang                             78168     100289      22121
+scala (other)                        103689     119463      15774
+java.util (other)                    130497     142136      11639
+other/runtime                        123895     131061       7166
+total                               2163523    3441369    1277846

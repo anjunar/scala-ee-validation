@@ -1,0 +1,87 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\project
+[info] resolving key references (32247 settings) ...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+[info] Defining regexOracleJS / scalaJSLinkerConfig
+[info] The new value will be used by regexOracleJS / Compile / fastLinkJS / scalaJSLinkerConfig, regexOracleJS / Compile / fastOptJS and 2 others.
+[info] 	Run `last` for details.
+[info] Reapplying settings...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+Warning: Tried to extract the base path for relative glob scala-ee-validation-bench\regex\shared\**\*.{java,scala}. To disable this warning, re-run the program with java option, -Dsbt.io.implicit.relative.glob.conversion=allow
+Warning: Tried to extract the base path for relative glob scala-ee-validation-bench\regex\shared\**\*.{java,scala}. To disable this warning, re-run the program with java option, -Dsbt.io.implicit.relative.glob.conversion=allow
+[info] Fast optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\regexoraclejs\regexoraclejs-fastopt
+[info] Running com.anjunar.scalaee.validation.regex.Oracle.
+js 0 ok
+js 1 ok
+js 2 ok
+js 3 ok
+js 4 ok
+js 5 ok
+js 6 ok
+js 7 ok
+js 8 ok
+js 9 ok
+js 10 ok
+js 11 ok
+js 12 ok
+js 13 ok
+js 14 ok
+js 15 ok
+js 16 ok
+js 17 ok
+js 18 ok
+js 19 ok
+js 20 ok
+js 21 ok
+js 22 ok
+js 23 ok
+js 24 ok
+js 25 ok
+js 26 ok
+js 27 ok
+js 28 ok
+js 29 ok
+js 30 ok
+js 31 ok
+js 32 ok
+js 33 ok
+js 34 ok
+js 35 ok
+js 36 ok
+js 37 ok
+js 38 fail java.util.regex.PatternSyntaxException: MULTILINE is not supported because it requires RegExp features of ECMAScript 2018.
+js 39 ok
+js 40 ok
+js 41 fail java.util.regex.PatternSyntaxException: \b with UNICODE_CASE is not supported because it requires RegExp features of ECMAScript 2018.
+js 42 ok
+js 43 fail java.util.regex.PatternSyntaxException: CANON_EQ is not supported near index 0
+js 44 ok
+js 45 ok
+js 46 ok
+js 47 ok
+js 48 fail java.util.regex.PatternSyntaxException: MULTILINE is not supported because it requires RegExp features of ECMAScript 2018.
+js 49 fail java.util.regex.PatternSyntaxException: UNICODE_CHARACTER_CLASS is not supported because it requires RegExp features of ECMAScript 2018.
+js 50 fail java.util.regex.PatternSyntaxException: \b with UNICODE_CASE is not supported because it requires RegExp features of ECMAScript 2018.
+js 51 fail java.util.regex.PatternSyntaxException: \B with UNICODE_CASE is not supported because it requires RegExp features of ECMAScript 2018.
+js 52 fail java.util.regex.PatternSyntaxException: Look-behind group is not supported because it requires RegExp features of ECMAScript 2018.
+js 53 fail java.util.regex.PatternSyntaxException: Look-behind group is not supported because it requires RegExp features of ECMAScript 2018.
+js 54 fail java.util.regex.PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+js 55 fail java.util.regex.PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+js 56 fail java.util.regex.PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+js 57 fail java.util.regex.PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+js 58 fail java.util.regex.PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+js 59 fail java.util.regex.PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+js 60 fail java.util.regex.PatternSyntaxException: UNICODE_CHARACTER_CLASS is not supported because it requires RegExp features of ECMAScript 2018.
+js 61 fail java.util.regex.PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+js 62 fail java.util.regex.PatternSyntaxException: \X is not supported near index 1
+js 63 fail java.util.regex.PatternSyntaxException: \b{g} is not supported near index 1
+js 64 fail java.util.regex.PatternSyntaxException: \N is not supported near index 1
+js 65 fail java.util.regex.PatternSyntaxException: \G in the middle of a pattern is not supported near index 2
+js 66 fail java.util.regex.PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+js 67 fail java.util.regex.PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+js 68 fail java.util.regex.PatternSyntaxException: Embedded flag expression in the middle of a pattern is not supported near index 1
+js 69 fail java.util.regex.PatternSyntaxException: Embedded flag expression in the middle of a pattern is not supported near index 0
+js 70 fail java.util.regex.PatternSyntaxException: Embedded flag expression in the middle of a pattern is not supported near index 1
+js 71 fail java.util.regex.PatternSyntaxException: Embedded flag expression in the middle of a pattern is not supported near index 4
+js 72 ok
+[success] elapsed time: 2 s, cache 100%, 6 disk cache hits

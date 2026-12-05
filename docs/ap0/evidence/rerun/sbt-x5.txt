@@ -1,0 +1,720 @@
+2026-12-04T17:33:58+01:00
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (28474 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] running (fork) ap0.bench.Bench 
+bench java 25.0.4.1 Java HotSpot(TM) 64-Bit Server VM cpus=28
+cold ours first BBooking 97.22 ms (descriptor 1.29, metadata 95.93)
+cold ours first Booking 107.33 ms (descriptor 1.73, metadata 105.60)
+cold ours first ScheduleEvent 89.05 ms (descriptor 1.33, metadata 87.72)
+cold ours first GroupTerms 94.83 ms (descriptor 1.24, metadata 93.59)
+cold ours first RequirementDraft 91.81 ms (descriptor 1.23, metadata 90.58)
+cold hv first HBooking 55.19 ms
+cold hv first ScheduleEvent 47.39 ms
+cold hv first GroupTerms 53.66 ms
+cold hv first RequirementDraft 60.74 ms
+cold ours start registry 76.78 factory 7.67 ms
+cold ours first BBooking 113.57 ms (descriptor 1.26, metadata 112.30)
+cold ours next Booking 24.16 ms (descriptor 0.04, metadata 24.12)
+cold ours next ScheduleEvent 5.66 ms (descriptor 0.03, metadata 5.63)
+cold ours next GroupTerms 6.82 ms (descriptor 0.01, metadata 6.81)
+cold ours next RequirementDraft 10.35 ms (descriptor 0.02, metadata 10.33)
+cold hv factory 143.63 ms
+cold hv first HBooking 56.96 ms
+cold hv next ScheduleEvent 6.33 ms
+cold hv next GroupTerms 9.78 ms
+cold hv next RequirementDraft 12.76 ms
+cold ours first BBooking 143.10 ms (descriptor 1.98, metadata 141.12)
+cold ours first Booking 120.24 ms (descriptor 1.22, metadata 119.02)
+cold ours first ScheduleEvent 84.51 ms (descriptor 1.09, metadata 83.42)
+cold ours first GroupTerms 89.76 ms (descriptor 1.28, metadata 88.48)
+cold ours first RequirementDraft 81.00 ms (descriptor 0.96, metadata 80.04)
+cold hv first HBooking 44.19 ms
+cold hv first ScheduleEvent 41.20 ms
+cold hv first GroupTerms 46.83 ms
+cold hv first RequirementDraft 52.74 ms
+cold ours start registry 62.42 factory 5.89 ms
+cold ours first BBooking 87.29 ms (descriptor 1.37, metadata 85.92)
+cold ours next Booking 12.43 ms (descriptor 0.02, metadata 12.40)
+cold ours next ScheduleEvent 4.65 ms (descriptor 0.01, metadata 4.64)
+cold ours next GroupTerms 4.20 ms (descriptor 0.01, metadata 4.19)
+cold ours next RequirementDraft 5.65 ms (descriptor 0.01, metadata 5.64)
+cold hv factory 113.19 ms
+cold hv first HBooking 45.76 ms
+cold hv next ScheduleEvent 7.07 ms
+cold hv next GroupTerms 8.20 ms
+cold hv next RequirementDraft 9.72 ms
+cold ours first BBooking 82.49 ms (descriptor 1.02, metadata 81.47)
+cold ours first Booking 92.55 ms (descriptor 1.05, metadata 91.49)
+cold ours first ScheduleEvent 80.49 ms (descriptor 1.17, metadata 79.32)
+cold ours first GroupTerms 84.95 ms (descriptor 1.60, metadata 83.36)
+cold ours first RequirementDraft 92.73 ms (descriptor 1.14, metadata 91.58)
+cold hv first HBooking 48.65 ms
+cold hv first ScheduleEvent 43.66 ms
+cold hv first GroupTerms 47.22 ms
+cold hv first RequirementDraft 50.43 ms
+cold ours start registry 66.43 factory 6.68 ms
+cold ours first BBooking 89.77 ms (descriptor 1.05, metadata 88.72)
+cold ours next Booking 13.33 ms (descriptor 0.03, metadata 13.31)
+cold ours next ScheduleEvent 4.21 ms (descriptor 0.01, metadata 4.20)
+cold ours next GroupTerms 6.09 ms (descriptor 0.01, metadata 6.08)
+cold ours next RequirementDraft 6.34 ms (descriptor 0.01, metadata 6.33)
+cold hv factory 119.73 ms
+cold hv first HBooking 46.19 ms
+cold hv next ScheduleEvent 5.87 ms
+cold hv next GroupTerms 9.09 ms
+cold hv next RequirementDraft 9.16 ms
+warm ours BBooking median 0.15 ms
+warm ours Booking median 0.13 ms
+warm ours ScheduleEvent median 0.05 ms
+warm ours GroupTerms median 0.03 ms
+warm ours RequirementDraft median 0.07 ms
+Dez. 04, 2026 5:34:32 PM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 9.1.4.Final
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+warm hv HBooking median 3.35 ms
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+warm hv ScheduleEvent median 1.49 ms
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:33 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+warm hv GroupTerms median 2.37 ms
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+warm hv RequirementDraft median 2.03 ms
+Dez. 04, 2026 5:34:34 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+check ours valid=0 invalid=4; hv valid=0 invalid=4
+steady booking-valid ours 1405 ns/op hv 1669 ns/op ratio 0.79 (rounds ours 1255,2165,1159,1448,1105,1283,1104,1120,1362,5116,7917,3933,2511,1721,2269,6443,1223,1169,2648,1117; hv 1896,1644,1459,1425,1421,1654,1392,1685,3361,12064,5081,3589,2867,1519,11844,2809,1433,1780,1608,1407)
+steady booking-invalid ours 19096 ns/op hv 14387 ns/op ratio 0.81 (rounds ours 19162,11003,25437,10870,5375,2206,24552,6721,6749,4909,3251,22537,20462,20281,23046,17672,19565,21498,19030,27714; hv 10664,16100,25351,14621,5513,2198,2204,14154,7343,6275,7625,7802,25059,33612,25789,26426,9809,26975,58152,51561)
+Dez. 04, 2026 5:35:30 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+steady draft-valid ours 5206 ns/op hv 5838 ns/op ratio 1.04 (rounds ours 38843,38748,4935,4762,4705,5202,11885,5232,4497,4650,4396,6353,4569,4772,4487,5210,6341,63002,108456,33794; hv 38733,9768,4991,4510,12932,13168,9124,4465,6686,4528,4500,4968,4367,4285,4820,4731,22472,44313,29522,80666)
+Dez. 04, 2026 5:35:56 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:35:56 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+steady terms-invalid ours 52771 ns/op hv 46190 ns/op ratio 1.24 (rounds ours 40662,43747,25978,23182,65656,54407,71715,51136,65790,67619,45944,62397,69916,44751,36717,46807,175555,145418,30917,65188; hv 44739,23822,17369,25854,56789,27771,50529,67712,47282,45098,31725,63506,32212,35982,62064,54722,201835,32085,56570,52336)
+Dez. 04, 2026 5:36:22 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+steady event-invalid ours 8775 ns/op hv 16633 ns/op ratio 0.75 (rounds ours 6980,75573,23162,8967,6775,7062,6275,7164,6397,6249,6411,6501,8584,148043,79977,73533,36862,33778,21879,15898; hv 113867,20320,14261,9280,9043,8968,8852,10312,8632,8422,8834,8875,34888,313248,55035,129077,27846,37303,19004,19846)
+sink 32087000
+[success] elapsed time: 162 s (0:02:42.0), cache 100%, 34 disk cache hits
+[info] running (fork) ap0.bench.Bench steady
+bench java 25.0.4.1 Java HotSpot(TM) 64-Bit Server VM cpus=28
+Dez. 04, 2026 5:36:50 PM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 9.1.4.Final
+Dez. 04, 2026 5:36:50 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: addresses
+check ours valid=0 invalid=4; hv valid=0 invalid=4
+steady booking-valid ours 9663 ns/op hv 11155 ns/op ratio 0.80 (rounds ours 14748,11951,5041,26626,11244,9671,28195,19106,9654,23076,33458,15946,1903,1688,1185,3110,1564,1386,1248,2147; hv 15733,22966,15137,15498,22745,22798,19457,21103,13381,6124,59121,8929,1601,1599,1677,1631,1982,1723,3016,3574)
+steady booking-invalid ours 2512 ns/op hv 3765 ns/op ratio 0.82 (rounds ours 4407,3357,3379,3058,2533,3096,6007,1993,2486,2491,2013,2290,30541,3883,7901,1834,1681,1684,1647,2137; hv 3748,4047,4145,3798,2295,7348,7432,2882,2384,3783,2531,4683,38474,4579,4588,2028,2061,2014,2131,2096)
+Dez. 04, 2026 5:37:46 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+steady draft-valid ours 27364 ns/op hv 28161 ns/op ratio 0.76 (rounds ours 8947,52005,110704,53971,61183,26138,45208,9261,4419,28590,9465,13576,12402,8160,16684,22835,48936,58421,45137,40533; hv 17012,90686,56599,249494,31781,13637,19502,13234,7469,5367,39565,18427,11971,12130,58848,24542,56066,82080,42666,51358)
+Dez. 04, 2026 5:38:13 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:38:13 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+steady terms-invalid ours 58827 ns/op hv 43680 ns/op ratio 1.06 (rounds ours 133516,105377,97742,72681,63863,9837,19954,172165,155882,53790,87737,139052,30311,9447,16403,9111,53233,27521,16842,71545; hv 113672,32421,107116,79510,9362,9020,51383,102580,100321,52427,29276,59622,27938,23989,29987,66255,35977,28457,21752,197720)
+Dez. 04, 2026 5:38:40 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+steady event-invalid ours 11180 ns/op hv 11872 ns/op ratio 0.73 (rounds ours 74827,94002,66821,64970,34997,54635,54379,29231,20493,6231,6418,8259,6976,6352,5948,5935,6024,6018,14100,8225; hv 165931,232463,90316,75846,85169,55643,53808,321491,8864,8587,38483,12625,9686,8260,8091,8255,8160,8654,8967,11118)
+sink 48981600
+[success] elapsed time: 136 s (0:02:16.0), cache 100%, 34 disk cache hits
+exit 0
+2026-12-04T17:39:03+01:00

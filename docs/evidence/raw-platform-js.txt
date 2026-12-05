@@ -1,0 +1,433 @@
+=== ResourceBundleProbe.scala on the JVM
+Exception in thread "main" java.util.MissingResourceException: Can't find bundle for base name ValidationMessages, locale de_DE
+	at java.base/java.util.ResourceBundle.throwMissingResourceException(ResourceBundle.java:2012)
+	at java.base/java.util.ResourceBundle.getBundleImpl(ResourceBundle.java:1664)
+	at java.base/java.util.ResourceBundle.getBundleImpl(ResourceBundle.java:1574)
+	at java.base/java.util.ResourceBundle.getBundleImpl(ResourceBundle.java:1529)
+	at java.base/java.util.ResourceBundle.getBundle(ResourceBundle.java:848)
+	at ResourceBundleProbe$.main(ResourceBundleProbe.scala:5)
+	at ResourceBundleProbe.main(ResourceBundleProbe.scala)
+exit 1
+=== ResourceBundleProbe.scala with --js (Scala.js, Node.js)
+Referring to non-existent method static java.util.ResourceBundle.getBundle(java.lang.String)java.util.ResourceBundle
+  called from ResourceBundleProbe$.main([java.lang.String)void
+  called from static ResourceBundleProbe.main([java.lang.String)void
+  called from core module module initializers
+Referring to non-existent method java.util.ResourceBundle.getString(java.lang.String)java.lang.String
+  dispatched from java.util.ResourceBundle.getString(java.lang.String)java.lang.String
+  called from ResourceBundleProbe$.main([java.lang.String)void
+  called from static ResourceBundleProbe.main([java.lang.String)void
+  called from core module module initializers
+Referring to non-existent class java.util.ResourceBundle
+  called from ResourceBundleProbe$.main([java.lang.String)void
+  called from static ResourceBundleProbe.main([java.lang.String)void
+  called from core module module initializers
+Exception in thread "main" org.scalajs.linker.interface.LinkingException: There were linking errors
+	at org.scalajs.linker.analyzer.Analyzer.reportErrors(Analyzer.scala:98)
+	at org.scalajs.linker.analyzer.Analyzer.$anonfun$computeReachability$1(Analyzer.scala:74)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:775)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.windows.WindowsPlatformThreads.osThreadStartRoutine(WindowsPlatformThreads.java:178)
+[[31merror[0m]  Error: main.js not found after Scala.js linking (no files found)
+exit 1
+=== LocaleProbe.scala on the JVM
+locale: de-DE 1.234,50
+exit 0
+=== LocaleProbe.scala with --js (Scala.js, Node.js)
+Referring to non-existent method java.text.DecimalFormatSymbols.getGroupingSeparator()char
+  dispatched from java.text.DecimalFormatSymbols.getGroupingSeparator()char
+  called from java.util.Formatter$LocaleLocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent method java.text.DecimalFormat.getGroupingSize()int
+  dispatched from java.text.DecimalFormat.getGroupingSize()int
+  called from private java.util.Formatter$LocaleLocaleInfo.groupingSize$lzycompute()int
+  called from java.util.Formatter$LocaleLocaleInfo.groupingSize()int
+  dispatched from java.util.Formatter$LocaleInfo.groupingSize()int
+  called from private java.util.Formatter.insertGroupingCommas(java.util.Formatter$LocaleInfo,java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent method java.text.DecimalFormatSymbols.getDecimalSeparator()char
+  dispatched from java.text.DecimalFormatSymbols.getDecimalSeparator()char
+  called from java.util.Formatter$LocaleLocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.text.DecimalFormatSymbols
+  called from java.util.Formatter$LocaleLocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent method static java.text.NumberFormat.getNumberInstance(java.util.Locale)java.text.NumberFormat
+  called from private java.util.Formatter$LocaleLocaleInfo.groupingSize$lzycompute()int
+  called from java.util.Formatter$LocaleLocaleInfo.groupingSize()int
+  dispatched from java.util.Formatter$LocaleInfo.groupingSize()int
+  called from private java.util.Formatter.insertGroupingCommas(java.util.Formatter$LocaleInfo,java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent method java.text.DecimalFormatSymbols.getZeroDigit()char
+  dispatched from java.text.DecimalFormatSymbols.getZeroDigit()char
+  called from java.util.Formatter$LocaleLocaleInfo.zeroDigitString()java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.zeroDigitString()java.lang.String
+  called from private java.util.Formatter.padAndSendToDest(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.text.DecimalFormat
+  called from private java.util.Formatter$LocaleLocaleInfo.groupingSize$lzycompute()int
+  called from java.util.Formatter$LocaleLocaleInfo.groupingSize()int
+  dispatched from java.util.Formatter$LocaleInfo.groupingSize()int
+  called from private java.util.Formatter.insertGroupingCommas(java.util.Formatter$LocaleInfo,java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.text.NumberFormat
+  called from private java.util.Formatter$LocaleLocaleInfo.groupingSize$lzycompute()int
+  called from java.util.Formatter$LocaleLocaleInfo.groupingSize()int
+  dispatched from java.util.Formatter$LocaleInfo.groupingSize()int
+  called from private java.util.Formatter.insertGroupingCommas(java.util.Formatter$LocaleInfo,java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.text.DecimalFormatSymbols
+  called from java.util.Formatter$LocaleLocaleInfo.zeroDigitString()java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.zeroDigitString()java.lang.String
+  called from private java.util.Formatter.padAndSendToDest(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.text.DecimalFormatSymbols
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols()java.text.DecimalFormatSymbols
+  called from java.util.Formatter$LocaleLocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.text.DecimalFormatSymbols
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols()java.text.DecimalFormatSymbols
+  called from java.util.Formatter$LocaleLocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent method static java.text.DecimalFormatSymbols.getInstance(java.util.Locale)java.text.DecimalFormatSymbols
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols$lzycompute()java.text.DecimalFormatSymbols
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols()java.text.DecimalFormatSymbols
+  called from java.util.Formatter$LocaleLocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.text.DecimalFormatSymbols
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols$lzycompute()java.text.DecimalFormatSymbols
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols()java.text.DecimalFormatSymbols
+  called from java.util.Formatter$LocaleLocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.text.DecimalFormatSymbols
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols$lzycompute()java.text.DecimalFormatSymbols
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols()java.text.DecimalFormatSymbols
+  called from java.util.Formatter$LocaleLocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.util.Locale
+  called from java.util.Formatter$LocaleLocaleInfo.locale()java.util.Locale
+  called from private java.util.Formatter$LocaleLocaleInfo.actualLocale()java.util.Locale
+  called from java.util.Formatter$LocaleLocaleInfo.toUpperCase(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.toUpperCase(java.lang.String)java.lang.String
+  called from private java.util.Formatter.applyUpperCase(java.util.Formatter$LocaleInfo,int,java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNonNumericString(java.util.Formatter$LocaleInfo,int,int,int,java.lang.String)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.util.Locale
+  called from java.util.Formatter$LocaleLocaleInfo.locale()java.util.Locale
+  called from private java.util.Formatter$LocaleLocaleInfo.actualLocale()java.util.Locale
+  called from java.util.Formatter$LocaleLocaleInfo.toUpperCase(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.toUpperCase(java.lang.String)java.lang.String
+  called from private java.util.Formatter.applyUpperCase(java.util.Formatter$LocaleInfo,int,java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNonNumericString(java.util.Formatter$LocaleInfo,int,int,int,java.lang.String)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.util.Locale
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols$lzycompute()java.text.DecimalFormatSymbols
+  called from private java.util.Formatter$LocaleLocaleInfo.decimalFormatSymbols()java.text.DecimalFormatSymbols
+  called from java.util.Formatter$LocaleLocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.localizeNumber(java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent class java.util.Locale
+  called from constructor java.util.Formatter$LocaleLocaleInfo.<init>(java.util.Locale)void
+  called from constructor java.util.Formatter.<init>(java.util.Locale)void
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+Referring to non-existent class java.util.Locale
+  called from private java.util.Formatter$LocaleLocaleInfo.groupingSize$lzycompute()int
+  called from java.util.Formatter$LocaleLocaleInfo.groupingSize()int
+  dispatched from java.util.Formatter$LocaleInfo.groupingSize()int
+  called from private java.util.Formatter.insertGroupingCommas(java.util.Formatter$LocaleInfo,java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNumericString(java.util.Formatter$LocaleInfo,int,int,java.lang.String,java.lang.String)void
+  called from private java.util.Formatter.formatArg(java.util.Formatter$LocaleInfo,java.lang.Object,char,int,int,int)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Referring to non-existent method static java.util.Locale.ROOT()java.util.Locale
+  called from private java.util.Formatter$LocaleLocaleInfo.actualLocale()java.util.Locale
+  called from java.util.Formatter$LocaleLocaleInfo.toUpperCase(java.lang.String)java.lang.String
+  dispatched from java.util.Formatter$LocaleInfo.toUpperCase(java.lang.String)java.lang.String
+  called from private java.util.Formatter.applyUpperCase(java.util.Formatter$LocaleInfo,int,java.lang.String)java.lang.String
+  called from private java.util.Formatter.formatNonNumericString(java.util.Formatter$LocaleInfo,int,int,int,java.lang.String)void
+  called from private java.util.Formatter.format(java.util.Formatter$LocaleInfo,java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.util.Formatter.format(java.lang.String,[java.lang.Object)java.util.Formatter
+  called from java.lang.String$.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from static java.lang.String.format(java.util.Locale,java.lang.String,[java.lang.Object)java.lang.String
+  called from LocaleProbe$.main([java.lang.String)void
+  called from static LocaleProbe.main([java.lang.String)void
+  called from core module module initializers
+involving instantiated classes:
+  java.util.Formatter$LocaleLocaleInfo
+Not showing 11 more linking errors
+Exception in thread "main" org.scalajs.linker.interface.LinkingException: There were linking errors
+	at org.scalajs.linker.analyzer.Analyzer.reportErrors(Analyzer.scala:98)
+	at org.scalajs.linker.analyzer.Analyzer.$anonfun$computeReachability$1(Analyzer.scala:74)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:775)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.windows.WindowsPlatformThreads.osThreadStartRoutine(WindowsPlatformThreads.java:178)
+[[31merror[0m]  Error: main.js not found after Scala.js linking (no files found)
+exit 1
+=== MessageFormatProbe.scala on the JVM
+between 1 and 2
+exit 0
+=== MessageFormatProbe.scala with --js (Scala.js, Node.js)
+Referring to non-existent method static java.text.MessageFormat.format(java.lang.String,[java.lang.Object)java.lang.String
+  called from MessageFormatProbe$.main([java.lang.String)void
+  called from static MessageFormatProbe.main([java.lang.String)void
+  called from core module module initializers
+Referring to non-existent class java.text.MessageFormat
+  called from MessageFormatProbe$.main([java.lang.String)void
+  called from static MessageFormatProbe.main([java.lang.String)void
+  called from core module module initializers
+Exception in thread "main" org.scalajs.linker.interface.LinkingException: There were linking errors
+	at org.scalajs.linker.analyzer.Analyzer.reportErrors(Analyzer.scala:98)
+	at org.scalajs.linker.analyzer.Analyzer.$anonfun$computeReachability$1(Analyzer.scala:74)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:775)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.windows.WindowsPlatformThreads.osThreadStartRoutine(WindowsPlatformThreads.java:178)
+[[31merror[0m]  Error: main.js not found after Scala.js linking (no files found)
+exit 1
+=== JavaTimeProbe.scala on the JVM
+today after epoch: true
+exit 0
+=== JavaTimeProbe.scala with --js (Scala.js, Node.js)
+Referring to non-existent method static java.time.LocalDate.now()java.time.LocalDate
+  called from JavaTimeProbe$.main([java.lang.String)void
+  called from static JavaTimeProbe.main([java.lang.String)void
+  called from core module module initializers
+Referring to non-existent method static java.time.LocalDate.of(int,int,int)java.time.LocalDate
+  called from JavaTimeProbe$.main([java.lang.String)void
+  called from static JavaTimeProbe.main([java.lang.String)void
+  called from core module module initializers
+Referring to non-existent method java.time.LocalDate.isAfter(java.time.chrono.ChronoLocalDate)boolean
+  dispatched from java.time.LocalDate.isAfter(java.time.chrono.ChronoLocalDate)boolean
+  called from JavaTimeProbe$.main([java.lang.String)void
+  called from static JavaTimeProbe.main([java.lang.String)void
+  called from core module module initializers
+Referring to non-existent class java.time.LocalDate
+  called from JavaTimeProbe$.main([java.lang.String)void
+  called from static JavaTimeProbe.main([java.lang.String)void
+  called from core module module initializers
+Exception in thread "main" org.scalajs.linker.interface.LinkingException: There were linking errors
+	at org.scalajs.linker.analyzer.Analyzer.reportErrors(Analyzer.scala:98)
+	at org.scalajs.linker.analyzer.Analyzer.$anonfun$computeReachability$1(Analyzer.scala:74)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1395)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:373)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1182)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1655)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1622)
+	at java.base@17.0.6/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:165)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.thread.PlatformThreads.threadStartRoutine(PlatformThreads.java:775)
+	at org.graalvm.nativeimage.builder/com.oracle.svm.core.windows.WindowsPlatformThreads.osThreadStartRoutine(WindowsPlatformThreads.java:178)
+[[31merror[0m]  Error: main.js not found after Scala.js linking (no files found)
+exit 1
+=== GroupClassProbe.scala on the JVM
+Default.isAssignableFrom(Strict) = true
+Strict.isAssignableFrom(Default) = false
+Default.isAssignableFrom(Other) = false
+Strict name = Strict
+exit 0
+=== GroupClassProbe.scala --js
+Default.isAssignableFrom(Strict) = true
+Strict.isAssignableFrom(Default) = false
+Default.isAssignableFrom(Other) = false
+Strict name = Strict
+exit 0

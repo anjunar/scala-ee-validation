@@ -1,0 +1,41 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (28456 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizebasejs]: classes=2 written=0 unchanged=5 deleted=0 warnings=0 infos=0 encoded-bytes=900 generator-ms=14999 in 15620 ms (class loader, new, layout ${OUT}/sjs1/scala-3.9.0/sizebasejs/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizebasejs/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizebasejs/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/sizebasejs/reflect-archive/com_anjunar_validation_ap0_sizebasejs.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizebasejs]: declared the output archive (3346 bytes) in 84 ms; body 15774 ms
+[info] reflectionModuleList[sizeBaseJs/compile]: modules=1 written=0 problems=0 ids=com_anjunar_validation_ap0_sizebasejs
+[info] Fast optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-fastopt
+[success] elapsed time: 43 s, cache 60%, 6 disk cache hits, 4 onsite tasks
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizecorejs]: classes=2 written=0 unchanged=5 deleted=0 warnings=0 infos=0 encoded-bytes=1138 generator-ms=617 in 618 ms (class loader, cached, layout ${OUT}/sjs1/scala-3.9.0/sizecorejs/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizecorejs/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizecorejs/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/sizecorejs/reflect-archive/com_anjunar_validation_ap0_sizecorejs.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizecorejs]: declared the output archive (3470 bytes) in 1 ms; body 621 ms
+[info] reflectionModuleList[sizeCoreJs/compile]: modules=2 written=0 problems=0 ids=com_anjunar_validation_ap0_corejs,com_anjunar_validation_ap0_sizecorejs
+[success] elapsed time: 8 s, cache 76%, 13 disk cache hits, 4 onsite tasks
+[info] reflectionModuleList[sizeBaseJs/compile]: modules=1 written=0 problems=0 ids=com_anjunar_validation_ap0_sizebasejs
+[info] Full optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt
+[success] elapsed time: 2 s, cache 100%, 10 disk cache hits
+[info] reflectionModuleList[sizeCoreJs/compile]: modules=2 written=0 problems=0 ids=com_anjunar_validation_ap0_corejs,com_anjunar_validation_ap0_sizecorejs
+[info] Full optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizecorejs\sizecorejs-opt
+[success] elapsed time: 5 s, cache 88%, 16 disk cache hits, 1 onsite task, 1 error
+[info] Defining sizeBaseJs / scalaJSStage
+[info] The new value will be used by sizeBaseJs / Compile / scalaJSLinkedFile, sizeBaseJs / Compile / scalaJSLinkerResult and 2 others.
+[info] 	Run `last` for details.
+[info] Reapplying settings...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] Defining sizeCoreJs / scalaJSStage
+[info] The new value will be used by sizeCoreJs / Compile / scalaJSLinkedFile, sizeCoreJs / Compile / scalaJSLinkerResult and 2 others.
+[info] 	Run `last` for details.
+[info] Reapplying settings...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] reflectionModuleList[sizeBaseJs/compile]: modules=1 written=0 problems=0 ids=com_anjunar_validation_ap0_sizebasejs
+[info] Running ap0.size.Main.
+title=, count=0
+[success] elapsed time: 1 s, cache 100%, 10 disk cache hits
+[info] reflectionModuleList[sizeCoreJs/compile]: modules=2 written=0 problems=0 ids=com_anjunar_validation_ap0_corejs,com_anjunar_validation_ap0_sizecorejs
+[info] Full optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizecorejs\sizecorejs-opt
+[info] Running ap0.size.Main.
+title=, count=0
+title: must not be blank
+count: must be greater than or equal to 1
+[success] elapsed time: 8 s, cache 88%, 16 disk cache hits, 1 onsite task, 1 error
+[success] elapsed time: 8 s, cache 100%, 32 disk cache hits

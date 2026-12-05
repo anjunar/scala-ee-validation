@@ -1,0 +1,6 @@
+# The JDK's data for java.net.IDN.toASCII: the StringPrep profile of nameprep (RFC 3491: tables A.1, B.1, B.2, C, D)
+# and the normalisation data it applies NFKC with (Unicode 3.2 as an option over these). Oracle GraalVM 25.3.4.1 (Java 25.0.4.1).
+# Command: jimage list --verbose lib/modules, filtered; columns: offset, size in bytes, compressed size (0: stored), entry
+    20449704      36224          0 jdk/internal/icu/impl/data/icudt76b/nfc.nrm
+    20485928      56032          0 jdk/internal/icu/impl/data/icudt76b/nfkc.nrm
+    23121514      20730          0 sun/net/idn/uidna.spp

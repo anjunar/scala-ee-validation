@@ -1,0 +1,76 @@
+  # pattern                           flags  gate                           ES2011  ES2015  ES2018 
+  0 [a-z]+                                0  es2011                         ok      ok      ok     
+  1 a|b                                   0  es2011                         ok      ok      ok     
+  2 (a)(b)\1                              0  es2011                         ok      ok      ok     
+  3 (?<name>a)\k<name>                    0  es2011                         ok      ok      ok     
+  4 a*+b                                  0  es2011                         ok      ok      ok     
+  5 (?>a+)b                               0  es2011                         ok      ok      ok     
+  6 \d+\s\w                               0  es2011                         ok      ok      ok     
+  7 \p{Lower}+                            0  es2011                         ok      ok      ok     
+  8 \p{Alpha}\p{Digit}                    0  es2011                         ok      ok      ok     
+  9 [\p{Alnum}_]+                         0  es2011                         ok      ok      ok     
+ 10 \P{Space}+                            0  es2011                         ok      ok      ok     
+ 11 \Qa.b\E                               0  es2011                         ok      ok      ok     
+ 12 \x41B                                 0  es2011                         ok      ok      ok     
+ 13 \cA                                   0  es2011                         ok      ok      ok     
+ 14 \R                                    0  es2011                         ok      ok      ok     
+ 15 \h\H                                  0  es2011                         ok      ok      ok     
+ 16 ^a$                                   0  es2011                         ok      ok      ok     
+ 17 (?i)abc                               0  es2011                         ok      ok      ok     
+ 18 (?x) a b # comment                    0  es2011                         ok      ok      ok     
+ 19 (?s)a.b                               0  es2011                         ok      ok      ok     
+ 20 (?d)a.                                0  es2011                         ok      ok      ok     
+ 21 (?i-s)a.                              0  es2011                         ok      ok      ok     
+ 22 [a-z&&[^b]]+                          0  es2011                         ok      ok      ok     
+ 23 \Aabc\z                               0  es2011                         ok      ok      ok     
+ 24 \Gabc                                 0  es2011                         ok      ok      ok     
+ 25 a(?=b)                                0  es2011                         ok      ok      ok     
+ 26 a(?!b)                                0  es2011                         ok      ok      ok     
+ 27 \babc\b                               0  es2011                         ok      ok      ok     
+ 28 a{2,3}                                0  es2011                         ok      ok      ok     
+ 29 [^]a]                                 0  es2011                         ok      ok      ok     
+ 30 \x{1F600}                             0  es2011                         ok      ok      ok     
+ 31 a\Z                                   0  es2011                         ok      ok      ok     
+ 32 (?:ab)+                               0  es2011                         ok      ok      ok     
+ 33 a\.b                                  0  es2011                         ok      ok      ok     
+ 34 abc                                0x02  es2011                         ok      ok      ok     
+ 35 abc                                0x01  es2011                         ok      ok      ok     
+ 36 a b                                0x04  es2011                         ok      ok      ok     
+ 37 a.b                                0x20  es2011                         ok      ok      ok     
+ 38 ^a$                                0x08  es2018 the flag MULTILINE      fails   fails   ok     
+ 39 abc                                0x40  es2015 the flag UNICODE_CASE   fails   ok      ok     
+ 40 abc                                0x42  es2015 the flag UNICODE_CASE   fails   ok      ok     
+ 41 \babc\b                            0x40  es2018 the flag UNICODE_CAS... fails   fails   ok     
+ 42 \babc\b                            0x02  es2011                         ok      ok      ok     
+ 43 abc                                0x80  never the flag CANON_EQ        fails   fails   fails  
+ 44 a.b                                0x10  es2011                         ok      ok      ok     
+ 45 (?<=a                              0x10  es2011                         ok      ok      ok     
+ 46 (?u)abc                               0  es2015 the flag UNICODE_CASE   fails   ok      ok     
+ 47 (?iu)abc                              0  es2015 the flag UNICODE_CASE   fails   ok      ok     
+ 48 (?m)^a$                               0  es2018 the flag MULTILINE      fails   fails   ok     
+ 49 (?U)\w+                               0  es2018 the flag UNICODE_CHA... fails   fails   ok     
+ 50 (?u)\bword\b                          0  es2018 the flag UNICODE_CAS... fails   fails   ok     
+ 51 (?iu)\Bx                              0  es2018 the flag UNICODE_CAS... fails   fails   ok     
+ 52 (?<=a)b                               0  es2018 look-behind             fails   fails   ok     
+ 53 (?<!a)b                               0  es2018 look-behind             fails   fails   ok     
+ 54 \p{L}+                                0  es2018 the character proper... fails   fails   ok     
+ 55 \p{IsAlphabetic}                      0  es2018 the character proper... fails   fails   ok     
+ 56 \p{javaLowerCase}                     0  es2018 the character proper... fails   fails   ok     
+ 57 \P{Lu}                                0  es2018 the character proper... fails   fails   ok     
+ 58 \p{IsLatin}                           0  es2018 the character proper... fails   fails   ok     
+ 59 \p{script=Latin}                      0  es2018 the character proper... fails   fails   ok     
+ 60 \p{Lower}                         0x100  es2018 the flag UNICODE_CHA... fails   fails   ok     
+ 61 [\p{L}&&[^a]]                         0  es2018 the character proper... fails   fails   ok     
+ 62 \X                                    0  never the grapheme cluster \X  fails   fails   fails  
+ 63 \b{g}                                 0  never the boundary \b{g}       fails   fails   fails  
+ 64 \N{LATIN SMALL LETTER A}              0  never the named character \... fails   fails   fails  
+ 65 a\G                                   0  never \G anywhere but at th... fails   fails   fails  
+ 66 \p{InGreek}                           0  never the Unicode block \p{... fails   fails   fails  
+ 67 \p{blk=Greek}                         0  never the Unicode block \p{... fails   fails   fails  
+ 68 a(?i)b                                0  never embedded flags anywhe... fails   fails   fails  
+ 69 (?i:a)b                               0  never embedded flags anywhe... fails   fails   fails  
+ 70 a(?i:b)                               0  never embedded flags anywhe... fails   fails   fails  
+ 71 (?i)(?m)a                             0  never embedded flags anywhe... fails   fails   fails  
+ 72 (?<ab1>x)                             0  es2011                         ok      ok      ok     
+
+73 patterns, 0 not valid Java; 0 disagreements

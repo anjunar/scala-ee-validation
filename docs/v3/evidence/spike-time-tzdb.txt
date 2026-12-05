@@ -1,0 +1,47 @@
+# spikes/time-tzdb, run 2026-12-05T00:42:38+01:00 from Git Bash as: for tz in Europe/Berlin UTC; do TZ=$tz sbt --server -batch bare/run tzdb/run fallback/run </dev/null; done
+# (sbt's info lines about loading and resolving removed)
+== TZ=Europe/Berlin
+[info] set current project to time-tzdb-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/spikes/time-tzdb/)
+[info] Running Main.
+TimeZone.getDefault.getID: Europe/Berlin
+ZoneId.systemDefault: FAILS java.time.zone.ZoneRulesException: Unknown time-zone ID: Europe/Berlin
+Clock.systemDefaultZone: FAILS java.time.zone.ZoneRulesException: Unknown time-zone ID: Europe/Berlin
+LocalDate.now(systemDefaultZone): FAILS java.time.zone.ZoneRulesException: Unknown time-zone ID: Europe/Berlin
+LocalDate.now(Clock.system(offset of js.Date)): 2026-12-05
+ZoneId.of(Europe/Berlin): FAILS java.time.zone.ZoneRulesException: Unknown time-zone ID: Europe/Berlin
+[success] elapsed time: 2 s, cache 100%, 6 disk cache hits
+[info] Running Main.
+TimeZone.getDefault.getID: Europe/Berlin
+ZoneId.systemDefault: Europe/Berlin
+Clock.systemDefaultZone: SystemClock[Europe/Berlin]
+LocalDate.now(systemDefaultZone): 2026-12-05
+LocalDate.now(Clock.system(offset of js.Date)): 2026-12-05
+ZoneId.of(Europe/Berlin): Europe/Berlin
+[success] elapsed time: 0 s, cache 100%, 6 disk cache hits
+[info] Fast optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\time-tzdb\target\out\sjs1\scala-3.9.0\fallback\fallback-fastopt
+[info] Running com.anjunar.scalaee.validation.time.FallbackMain.
+SystemClock() #1: SystemClock[+01:00], today 2026-12-05
+SystemClock() #2: SystemClock[+01:00], today 2026-12-05
+[success] elapsed time: 7 s, cache 57%, 4 disk cache hits, 3 onsite tasks
+== TZ=UTC
+[info] set current project to time-tzdb-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/spikes/time-tzdb/)
+[info] Running Main.
+TimeZone.getDefault.getID: UTC
+ZoneId.systemDefault: UTC
+Clock.systemDefaultZone: SystemClock[UTC]
+LocalDate.now(systemDefaultZone): 2026-12-04
+LocalDate.now(Clock.system(offset of js.Date)): 2026-12-04
+ZoneId.of(Europe/Berlin): FAILS java.time.zone.ZoneRulesException: Unknown time-zone ID: Europe/Berlin
+[success] elapsed time: 1 s, cache 100%, 6 disk cache hits
+[info] Running Main.
+TimeZone.getDefault.getID: UTC
+ZoneId.systemDefault: UTC
+Clock.systemDefaultZone: SystemClock[UTC]
+LocalDate.now(systemDefaultZone): 2026-12-04
+LocalDate.now(Clock.system(offset of js.Date)): 2026-12-04
+ZoneId.of(Europe/Berlin): Europe/Berlin
+[success] elapsed time: 0 s, cache 100%, 6 disk cache hits
+[info] Running com.anjunar.scalaee.validation.time.FallbackMain.
+SystemClock() #1: SystemClock[UTC], today 2026-12-04
+SystemClock() #2: SystemClock[UTC], today 2026-12-04
+[success] elapsed time: 0 s, cache 100%, 7 disk cache hits

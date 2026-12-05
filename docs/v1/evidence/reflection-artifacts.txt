@@ -1,0 +1,21 @@
+# Reflection artifacts used by phase V1 (local Ivy repository, 0.1.0-SNAPSHOT), recorded 2026-12-04T19:43:38+01:00 (RR-V6)
+
+# ivy.xml modification times
+2026-12-04 17:24:27 sbt-scala-ee-reflection_sbt2_3
+2026-12-04 17:21:50 scala-ee-reflection-api_3
+2026-12-04 17:23:50 scala-ee-reflection-api_native0.5_3
+2026-12-04 17:23:01 scala-ee-reflection-api_sjs1_3
+2026-12-04 17:24:20 scala-ee-reflection-compiler_3
+2026-12-04 17:22:06 scala-ee-reflection-runtime_3
+2026-12-04 17:24:03 scala-ee-reflection-runtime_native0.5_3
+2026-12-04 17:23:16 scala-ee-reflection-runtime_sjs1_3
+
+# SHA-256 of the jars
+df191524948bb31d718afad3ce035a56e40c0e1c87ec14d7be8e5efe3f6fdead *sbt-scala-ee-reflection_sbt2_3/0.1.0-SNAPSHOT/jars/sbt-scala-ee-reflection_sbt2_3.jar
+330931406de24332dc64c7e327e62e19ca47c2571b39dc45dba7a13ff40fb567 *scala-ee-reflection-api_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-api_3.jar
+c7788d1e2aae76a32e77a1f777467f504722308a41025d593674352cfb1d61fd *scala-ee-reflection-api_native0.5_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-api_native0.5_3.jar
+21027189f70b17b46862e0229da4365d903b8fa84f07256b7bf8d75aa9a87c83 *scala-ee-reflection-api_sjs1_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-api_sjs1_3.jar
+83616f443e4e965e182e8cd355f839183c650875a591e92b74b31e264f88a4db *scala-ee-reflection-compiler_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-compiler_3.jar
+fdb58d350db01d5ad84e122760b4c2c3f7453f059fc5a60fe90fc4b300867a14 *scala-ee-reflection-runtime_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-runtime_3.jar
+414ba700da95bdf9f202f7983c72d905002603734f8f4642c17332c63a68fb94 *scala-ee-reflection-runtime_native0.5_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-runtime_native0.5_3.jar
+9228fa9019a5536ed1ccdbc0dc848b36076946c1918ce508657727660a89723b *scala-ee-reflection-runtime_sjs1_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-runtime_sjs1_3.jar

@@ -1,0 +1,83 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\project
+[info] resolving key references (32247 settings) ...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+Warning: Tried to extract the base path for relative glob scala-ee-validation-bench\regex\shared\**\*.{java,scala}. To disable this warning, re-run the program with java option, -Dsbt.io.implicit.relative.glob.conversion=allow
+Warning: Tried to extract the base path for relative glob scala-ee-validation-bench\regex\shared\**\*.{java,scala}. To disable this warning, re-run the program with java option, -Dsbt.io.implicit.relative.glob.conversion=allow
+[info] [regexGate] compiling 2 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\regexgate\classes ...
+[info] [regexGate] done compiling
+[info] running com.anjunar.scalaee.validation.regex.Gate 
+gate 0 jvm=ok es2011 
+gate 1 jvm=ok es2011 
+gate 2 jvm=ok es2011 
+gate 3 jvm=ok es2011 
+gate 4 jvm=ok es2011 
+gate 5 jvm=ok es2011 
+gate 6 jvm=ok es2011 
+gate 7 jvm=ok es2011 
+gate 8 jvm=ok es2011 
+gate 9 jvm=ok es2011 
+gate 10 jvm=ok es2011 
+gate 11 jvm=ok es2011 
+gate 12 jvm=ok es2011 
+gate 13 jvm=ok es2011 
+gate 14 jvm=ok es2011 
+gate 15 jvm=ok es2011 
+gate 16 jvm=ok es2011 
+gate 17 jvm=ok es2011 
+gate 18 jvm=ok es2011 
+gate 19 jvm=ok es2011 
+gate 20 jvm=ok es2011 
+gate 21 jvm=ok es2011 
+gate 22 jvm=ok es2011 
+gate 23 jvm=ok es2011 
+gate 24 jvm=ok es2011 
+gate 25 jvm=ok es2011 
+gate 26 jvm=ok es2011 
+gate 27 jvm=ok es2011 
+gate 28 jvm=ok es2011 
+gate 29 jvm=ok es2011 
+gate 30 jvm=ok es2011 
+gate 31 jvm=ok es2011 
+gate 32 jvm=ok es2011 
+gate 33 jvm=ok es2011 
+gate 34 jvm=ok es2011 
+gate 35 jvm=ok es2011 
+gate 36 jvm=ok es2011 
+gate 37 jvm=ok es2011 
+gate 38 jvm=ok es2018 the flag MULTILINE
+gate 39 jvm=ok es2015 the flag UNICODE_CASE
+gate 40 jvm=ok es2015 the flag UNICODE_CASE
+gate 41 jvm=ok es2018 the flag UNICODE_CASE; the boundary \b under UNICODE_CASE
+gate 42 jvm=ok es2011 
+gate 43 jvm=ok never the flag CANON_EQ
+gate 44 jvm=ok es2011 
+gate 45 jvm=ok es2011 
+gate 46 jvm=ok es2015 the flag UNICODE_CASE
+gate 47 jvm=ok es2015 the flag UNICODE_CASE
+gate 48 jvm=ok es2018 the flag MULTILINE
+gate 49 jvm=ok es2018 the flag UNICODE_CHARACTER_CLASS; the flag UNICODE_CASE
+gate 50 jvm=ok es2018 the flag UNICODE_CASE; the boundary \b under UNICODE_CASE
+gate 51 jvm=ok es2018 the flag UNICODE_CASE; the boundary \B under UNICODE_CASE
+gate 52 jvm=ok es2018 look-behind
+gate 53 jvm=ok es2018 look-behind
+gate 54 jvm=ok es2018 the character property \p{L}
+gate 55 jvm=ok es2018 the character property \p{IsAlphabetic}
+gate 56 jvm=ok es2018 the character property \p{javaLowerCase}
+gate 57 jvm=ok es2018 the character property \P{Lu}
+gate 58 jvm=ok es2018 the character property \p{IsLatin}
+gate 59 jvm=ok es2018 the character property \p{script=Latin}
+gate 60 jvm=ok es2018 the flag UNICODE_CHARACTER_CLASS; the flag UNICODE_CASE; the character property \p{Lower}
+gate 61 jvm=ok es2018 the character property \p{L}
+gate 62 jvm=ok never the grapheme cluster \X
+gate 63 jvm=ok never the boundary \b{g}
+gate 64 jvm=ok never the named character \N{…}
+gate 65 jvm=ok never \G anywhere but at the start
+gate 66 jvm=ok never the Unicode block \p{InGreek}
+gate 67 jvm=ok never the Unicode block \p{blk=Greek}
+gate 68 jvm=ok never embedded flags anywhere but in one group at the start, or a (?flags:X) group
+gate 69 jvm=ok never embedded flags anywhere but in one group at the start, or a (?flags:X) group
+gate 70 jvm=ok never embedded flags anywhere but in one group at the start, or a (?flags:X) group
+gate 71 jvm=ok never embedded flags anywhere but in one group at the start, or a (?flags:X) group
+gate 72 jvm=ok es2011 
+[success] elapsed time: 7 s, cache 69%, 16 disk cache hits, 7 onsite tasks

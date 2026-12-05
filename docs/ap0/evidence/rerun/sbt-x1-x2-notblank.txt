@@ -1,0 +1,703 @@
+2026-12-04T17:27:28+01:00
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (28474 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] * org.scala-lang:scala3-tasty-inspector_3:3.9.0:reflect-tool
+[info] * com.anjunar:scala-ee-reflection-api:0.1.0-SNAPSHOT
+[info] * com.anjunar:scala-ee-reflection-runtime:0.1.0-SNAPSHOT
+[info] * com.anjunar:scala-ee-reflection-compiler_3:0.1.0-SNAPSHOT:reflect-tool
+[info] * org.scala-lang:scala3-library_sjs1_3:3.9.0
+[info] * org.scala-js:scalajs-library_2.13:1.23.0
+[info] * org.scala-js:scalajs-test-bridge_2.13:1.23.0:test
+[info] * org.scala-lang:scala3-tasty-inspector_3:3.9.0:reflect-tool
+[info] * com.anjunar:scala-ee-reflection-api:0.1.0-SNAPSHOT
+[info] * com.anjunar:scala-ee-reflection-runtime:0.1.0-SNAPSHOT
+[info] * com.anjunar:scala-ee-reflection-compiler_3:0.1.0-SNAPSHOT:reflect-tool
+[info] * org.scala-lang:scala3-library_sjs1_3:3.9.0
+[info] * org.scala-js:scalajs-library_2.13:1.23.0
+[info] * org.scala-js:scalajs-test-bridge_2.13:1.23.0:test
+[info] running (fork) ap0.suite.Suite 
+platform jvm
+check ok booking-valid
+check ok booking-simple
+check ok booking-order
+check ok overrides-attribute
+check ok overrides-attribute-message
+check ok tagged-valid
+check ok tagged-nested
+check ok cycle-from-a
+check ok cycle-from-n
+check ok option-none
+check ok option-some
+check ok option-null
+check ok cross-greater
+check ok cross-label-en
+check ok cross-label-de
+check ok cross-skip
+check ok cross-skip-reported
+check ok cross-always
+check ok rule
+check ok rule-message
+check ok rule-absent-dependency
+check ok required-when
+check ok required-when-message
+check ok cross-builtins
+check ok cross-absent-dependency
+check ok groups-default
+check ok groups-inherit-default
+check ok sequence-stops
+check ok sequence-next
+check ok report-as-single
+check ok v107-cyclic-sequence
+check ok message-de
+check ok message-chain-de-ch
+check ok message-default-locale
+check ok message-escape
+check ok message-resolver
+check ok message-render
+check ok failfast-first
+check ok failfast-per-property
+check ok validate-property
+check ok validate-property-silent-dependency
+check ok validate-property-by-name
+check ok validate-value
+check ok validate-value-skips-cross
+check ok validate-affected
+check ok validate-affected-evaluated
+check ok validate-changes-set
+check ok validate-changes-merge
+check ok validate-changes-new-object
+check ok validate-changes-all
+check ok validated
+check ok validate-null
+check ok extension
+check ok registered-validator
+check ok extension-missing
+check ok property-names
+check ok traversal
+check ok metadata-constraints
+check ok metadata-dependents
+check ok metadata-rule-dependencies
+check ok v105-unknown-dependency
+check ok v106-rule-owner
+check ok v109-size-bounds
+check ok v110-pattern
+check ok v104-no-validator
+check ok v101-no-message
+check ok rule-sealed
+check ok a-v1-validator-array
+check ok a-v2-case-class-order
+check ok a-v2-body-order
+info a-v2 Article properties title body id createdBy
+check ok a-v2-inherited-order
+check ok a-v3-constructor-parameter-annotation
+check ok a-v4-nested-instances
+check ok a-v5-rule-dependencies
+check ok x4-changes-reject-without-write
+check ok x4-affected-exactly-dependents
+check ok anjunar-valid-fixtures
+check ok anjunar-skip-subset
+x2 gt-capacity-invalid capacity @Min
+x2 gt-capacity-invalid minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-choices fields[0].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-condition-choice fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-condition-later fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-source fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-value fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-consent-duplicate consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-consent-link consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-field-duplicate fields[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-key-pattern fields[0].key @Pattern
+x2 gt-many consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-many consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-many fields[1].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-many fields[2].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[3].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-many minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum-invalid minimum @Min
+x2 gt-reserved fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-url meetingUrl @Pattern
+x2 rd-bytes goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-lists goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-umlaut goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-capabilities capabilityIds Use distinct capability references.
+x2 rd-capability-long capabilityIds Entries must be nonempty and remain within their text limit.
+x2 rd-entries scenarios Entries must be nonempty and remain within their text limit.
+x2 rd-entries-assumptions assumptions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-criteria acceptanceCriteria Entries must be nonempty and remain within their text limit.
+x2 rd-entries-dependencies dependencies Entries must be nonempty and remain within their text limit.
+x2 rd-entries-long openQuestions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-null nonGoals Entries must be nonempty and remain within their text limit.
+x2 rd-goal-null goal @NotNull
+x2 rd-knowledge knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-knowledge-hash knowledgeReferences[0].contentHash @Pattern
+x2 rd-knowledge-null knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-lists-null capabilityIds @NotNull
+x2 rd-lists-null knowledgeReferences @NotNull
+x2 rd-lists-null relatedRequirements @NotNull
+x2 rd-lists-null scenarios @NotNull
+x2 rd-locale locale @Pattern
+x2 rd-ready-blank-title status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-missing status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-null-goal goal @NotNull
+x2 rd-ready-null-goal status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-short status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-related-duplicate relatedRequirements Use distinct other requirement references.
+x2 rd-related-null relatedRequirements Use distinct other requirement references.
+x2 rd-related-self relatedRequirements Use distinct other requirement references.
+x2 rd-status status @Pattern
+x2 se-all endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-all fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-all fields[2].key @Pattern
+x2 se-all timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-all title @NotBlank
+x2 se-all title @Size
+x2 se-field-key fields[0].key @Pattern
+x2 se-keys fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-keys-null fields[1].key @NotBlank
+x2 se-order endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-start-null startsAt @NotNull
+x2 se-title title @Size
+x2 se-zone timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-blank timeZone @NotBlank
+x2 se-zone-blank timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-null timeZone @NotBlank
+x2 se-zone-null timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip gt-capacity-invalid capacity @Min
+x2-skip gt-choices fields[0].options {com.anjunar.stack.validation.form-choices-required}
+x2-skip gt-condition-choice fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2-skip gt-condition-later fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2-skip gt-condition-source fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2-skip gt-condition-value fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2-skip gt-consent-duplicate consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-consent-link consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2-skip gt-field-duplicate fields[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-key-pattern fields[0].key @Pattern
+x2-skip gt-many consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2-skip gt-many consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-many fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2-skip gt-many fields[1].options {com.anjunar.stack.validation.form-choices-required}
+x2-skip gt-many fields[2].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-many fields[3].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2-skip gt-many minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2-skip gt-minimum minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2-skip gt-minimum-invalid minimum @Min
+x2-skip gt-reserved fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2-skip gt-url meetingUrl @Pattern
+x2-skip rd-bytes goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2-skip rd-bytes-lists goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2-skip rd-bytes-umlaut goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2-skip rd-capabilities capabilityIds Use distinct capability references.
+x2-skip rd-capability-long capabilityIds Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries scenarios Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-assumptions assumptions Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-criteria acceptanceCriteria Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-dependencies dependencies Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-long openQuestions Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-null nonGoals Entries must be nonempty and remain within their text limit.
+x2-skip rd-goal-null goal @NotNull
+x2-skip rd-knowledge knowledgeReferences Use distinct, nonnull document and language references.
+x2-skip rd-knowledge-hash knowledgeReferences[0].contentHash @Pattern
+x2-skip rd-knowledge-null knowledgeReferences Use distinct, nonnull document and language references.
+x2-skip rd-lists-null capabilityIds @NotNull
+x2-skip rd-lists-null knowledgeReferences @NotNull
+x2-skip rd-lists-null relatedRequirements @NotNull
+x2-skip rd-lists-null scenarios @NotNull
+x2-skip rd-locale locale @Pattern
+x2-skip rd-ready-blank-title status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2-skip rd-ready-missing status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2-skip rd-ready-null-goal goal @NotNull
+x2-skip rd-ready-short status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2-skip rd-related-duplicate relatedRequirements Use distinct other requirement references.
+x2-skip rd-related-null relatedRequirements Use distinct other requirement references.
+x2-skip rd-related-self relatedRequirements Use distinct other requirement references.
+x2-skip rd-status status @Pattern
+x2-skip se-all endsAt {com.anjunar.stack.validation.event-time-order}
+x2-skip se-all fields {com.anjunar.stack.validation.unique-field-keys}
+x2-skip se-all fields[2].key @Pattern
+x2-skip se-all timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip se-all title @NotBlank
+x2-skip se-all title @Size
+x2-skip se-field-key fields[0].key @Pattern
+x2-skip se-keys fields {com.anjunar.stack.validation.unique-field-keys}
+x2-skip se-keys-null fields[1].key @NotBlank
+x2-skip se-order endsAt {com.anjunar.stack.validation.event-time-order}
+x2-skip se-start-null startsAt @NotNull
+x2-skip se-title title @Size
+x2-skip se-zone timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip se-zone-blank timeZone @NotBlank
+x2-skip se-zone-blank timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip se-zone-null timeZone @NotBlank
+x2-skip se-zone-null timeZone {com.anjunar.stack.validation.time-zone}
+msg gt-capacity-invalid capacity: muss größer oder gleich 1 sein
+msg gt-capacity-invalid minimum: Die Mindestzahl kann nicht größer sein als die Zahl der Plätze
+msg gt-choices fields[0].options: Eine Auswahl braucht mindestens eine Option
+msg gt-condition-choice fields[1].conditionValue: Der Bedingungswert muss true, false oder eine Option des Feldes sein
+msg gt-condition-later fields[0].conditionKey: Die Bedingung muss sich auf ein früheres Ja/Nein- oder Auswahlfeld beziehen
+msg gt-condition-source fields[0].conditionKey: Die Bedingung muss sich auf ein früheres Ja/Nein- oder Auswahlfeld beziehen
+msg gt-condition-value fields[1].conditionValue: Der Bedingungswert muss true, false oder eine Option des Feldes sein
+msg gt-consent-duplicate consents[1].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-consent-link consents[0].text: Ein Link darf nur zu einer Seite der Site (/...) oder zu einer https-Adresse führen
+msg gt-field-duplicate fields[1].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-key-pattern fields[0].key: muss auf "^$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$" passen
+msg gt-many consents[0].text: Ein Link darf nur zu einer Seite der Site (/...) oder zu einer https-Adresse führen
+msg gt-many consents[1].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-many fields[0].key: Name und E-Mail fragt jede Anmeldung selbst ab
+msg gt-many fields[1].options: Eine Auswahl braucht mindestens eine Option
+msg gt-many fields[2].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-many fields[3].conditionValue: Der Bedingungswert muss true, false oder eine Option des Feldes sein
+msg gt-many minimum: Die Mindestzahl kann nicht größer sein als die Zahl der Plätze
+msg gt-minimum minimum: Die Mindestzahl kann nicht größer sein als die Zahl der Plätze
+msg gt-minimum-invalid minimum: muss größer oder gleich 1 sein
+msg gt-reserved fields[0].key: Name und E-Mail fragt jede Anmeldung selbst ab
+msg gt-url meetingUrl: muss auf "^https://\S+$" passen
+msg rd-bytes goal: All requirement text together must remain within 8000 UTF-8 bytes.
+msg rd-bytes-lists goal: All requirement text together must remain within 8000 UTF-8 bytes.
+msg rd-bytes-umlaut goal: All requirement text together must remain within 8000 UTF-8 bytes.
+msg rd-capabilities capabilityIds: Use distinct capability references.
+msg rd-capability-long capabilityIds: Entries must be nonempty and remain within their text limit.
+msg rd-entries scenarios: Entries must be nonempty and remain within their text limit.
+msg rd-entries-assumptions assumptions: Entries must be nonempty and remain within their text limit.
+msg rd-entries-criteria acceptanceCriteria: Entries must be nonempty and remain within their text limit.
+msg rd-entries-dependencies dependencies: Entries must be nonempty and remain within their text limit.
+msg rd-entries-long openQuestions: Entries must be nonempty and remain within their text limit.
+msg rd-entries-null nonGoals: Entries must be nonempty and remain within their text limit.
+msg rd-goal-null goal: darf nicht null sein
+msg rd-knowledge knowledgeReferences: Use distinct, nonnull document and language references.
+msg rd-knowledge-hash knowledgeReferences[0].contentHash: muss auf "[a-f0-9]{64}" passen
+msg rd-knowledge-null knowledgeReferences: Use distinct, nonnull document and language references.
+msg rd-lists-null capabilityIds: darf nicht null sein
+msg rd-lists-null knowledgeReferences: darf nicht null sein
+msg rd-lists-null relatedRequirements: darf nicht null sein
+msg rd-lists-null scenarios: darf nicht null sein
+msg rd-locale locale: muss auf "[a-z]{2}" passen
+msg rd-ready-blank-title status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-ready-missing status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-ready-null-goal goal: darf nicht null sein
+msg rd-ready-null-goal status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-ready-short status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-related-duplicate relatedRequirements: Use distinct other requirement references.
+msg rd-related-null relatedRequirements: Use distinct other requirement references.
+msg rd-related-self relatedRequirements: Use distinct other requirement references.
+msg rd-status status: muss auf "DRAFT|READY_FOR_REVIEW" passen
+msg se-all endsAt: Ein Termin darf nicht vor seinem Beginn enden
+msg se-all fields: Felder müssen unterschiedliche Schlüssel haben
+msg se-all fields[2].key: muss auf "^[a-z0-9]+(-[a-z0-9]+)*$" passen
+msg se-all timeZone: Wähle eine gültige Zeitzone
+msg se-all title: Größe muss zwischen 2 und 160 sein
+msg se-all title: darf nicht leer sein
+msg se-field-key fields[0].key: muss auf "^[a-z0-9]+(-[a-z0-9]+)*$" passen
+msg se-keys fields: Felder müssen unterschiedliche Schlüssel haben
+msg se-keys-null fields[1].key: darf nicht leer sein
+msg se-order endsAt: Ein Termin darf nicht vor seinem Beginn enden
+msg se-start-null startsAt: darf nicht null sein
+msg se-title title: Größe muss zwischen 2 und 160 sein
+msg se-zone timeZone: Wähle eine gültige Zeitzone
+msg se-zone-blank timeZone: Wähle eine gültige Zeitzone
+msg se-zone-blank timeZone: darf nicht leer sein
+msg se-zone-null timeZone: Wähle eine gültige Zeitzone
+msg se-zone-null timeZone: darf nicht leer sein
+summary 78 passed, 0 failed
+[success] elapsed time: 2 s, cache 89%, 17 disk cache hits, 2 onsite tasks
+[info] reflectionModuleList[suiteJs/compile]: modules=2 written=1 problems=0 ids=com_anjunar_validation_ap0_corejs,com_anjunar_validation_ap0_suitejs
+[info] [suiteJs] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\suitejs\reflect-link-classes ...
+[info] [suiteJs] done compiling
+[info] Fast optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\suitejs\suitejs-fastopt
+[info] Running ap0.suite.Suite.
+platform js
+check ok booking-valid
+check ok booking-simple
+check ok booking-order
+check ok overrides-attribute
+check ok overrides-attribute-message
+check ok tagged-valid
+check ok tagged-nested
+check ok cycle-from-a
+check ok cycle-from-n
+check ok option-none
+check ok option-some
+check ok option-null
+check ok cross-greater
+check ok cross-label-en
+check ok cross-label-de
+check ok cross-skip
+check ok cross-skip-reported
+check ok cross-always
+check ok rule
+check ok rule-message
+check ok rule-absent-dependency
+check ok required-when
+check ok required-when-message
+check ok cross-builtins
+check ok cross-absent-dependency
+check ok groups-default
+check ok groups-inherit-default
+check ok sequence-stops
+check ok sequence-next
+check ok report-as-single
+check ok v107-cyclic-sequence
+check ok message-de
+check ok message-chain-de-ch
+check ok message-default-locale
+check ok message-escape
+check ok message-resolver
+check ok message-render
+check ok failfast-first
+check ok failfast-per-property
+check ok validate-property
+check ok validate-property-silent-dependency
+check ok validate-property-by-name
+check ok validate-value
+check ok validate-value-skips-cross
+check ok validate-affected
+check ok validate-affected-evaluated
+check ok validate-changes-set
+check ok validate-changes-merge
+check ok validate-changes-new-object
+check ok validate-changes-all
+check ok validated
+check ok validate-null
+check ok extension
+check ok registered-validator
+check ok extension-missing
+check ok property-names
+check ok traversal
+check ok metadata-constraints
+check ok metadata-dependents
+check ok metadata-rule-dependencies
+check ok v105-unknown-dependency
+check ok v106-rule-owner
+check ok v109-size-bounds
+check ok v110-pattern
+check ok v104-no-validator
+check ok v101-no-message
+check ok rule-sealed
+check ok a-v1-validator-array
+check ok a-v2-case-class-order
+check ok a-v2-body-order
+info a-v2 Article properties title body id createdBy
+check ok a-v2-inherited-order
+check ok a-v3-constructor-parameter-annotation
+check ok a-v4-nested-instances
+check ok a-v5-rule-dependencies
+check ok x4-changes-reject-without-write
+check ok x4-affected-exactly-dependents
+check ok anjunar-valid-fixtures
+check ok anjunar-skip-subset
+x2 gt-capacity-invalid capacity @Min
+x2 gt-capacity-invalid minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-choices fields[0].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-condition-choice fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-condition-later fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-source fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-value fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-consent-duplicate consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-consent-link consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-field-duplicate fields[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-key-pattern fields[0].key @Pattern
+x2 gt-many consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-many consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-many fields[1].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-many fields[2].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[3].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-many minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum-invalid minimum @Min
+x2 gt-reserved fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-url meetingUrl @Pattern
+x2 rd-bytes goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-lists goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-umlaut goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-capabilities capabilityIds Use distinct capability references.
+x2 rd-capability-long capabilityIds Entries must be nonempty and remain within their text limit.
+x2 rd-entries scenarios Entries must be nonempty and remain within their text limit.
+x2 rd-entries-assumptions assumptions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-criteria acceptanceCriteria Entries must be nonempty and remain within their text limit.
+x2 rd-entries-dependencies dependencies Entries must be nonempty and remain within their text limit.
+x2 rd-entries-long openQuestions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-null nonGoals Entries must be nonempty and remain within their text limit.
+x2 rd-goal-null goal @NotNull
+x2 rd-knowledge knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-knowledge-hash knowledgeReferences[0].contentHash @Pattern
+x2 rd-knowledge-null knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-lists-null capabilityIds @NotNull
+x2 rd-lists-null knowledgeReferences @NotNull
+x2 rd-lists-null relatedRequirements @NotNull
+x2 rd-lists-null scenarios @NotNull
+x2 rd-locale locale @Pattern
+x2 rd-ready-blank-title status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-missing status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-null-goal goal @NotNull
+x2 rd-ready-null-goal status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-short status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-related-duplicate relatedRequirements Use distinct other requirement references.
+x2 rd-related-null relatedRequirements Use distinct other requirement references.
+x2 rd-related-self relatedRequirements Use distinct other requirement references.
+x2 rd-status status @Pattern
+x2 se-all endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-all fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-all fields[2].key @Pattern
+x2 se-all timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-all title @NotBlank
+x2 se-all title @Size
+x2 se-field-key fields[0].key @Pattern
+x2 se-keys fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-keys-null fields[1].key @NotBlank
+x2 se-order endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-start-null startsAt @NotNull
+x2 se-title title @Size
+x2 se-zone timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-blank timeZone @NotBlank
+x2 se-zone-blank timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-null timeZone @NotBlank
+x2 se-zone-null timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip gt-capacity-invalid capacity @Min
+x2-skip gt-choices fields[0].options {com.anjunar.stack.validation.form-choices-required}
+x2-skip gt-condition-choice fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2-skip gt-condition-later fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2-skip gt-condition-source fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2-skip gt-condition-value fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2-skip gt-consent-duplicate consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-consent-link consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2-skip gt-field-duplicate fields[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-key-pattern fields[0].key @Pattern
+x2-skip gt-many consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2-skip gt-many consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-many fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2-skip gt-many fields[1].options {com.anjunar.stack.validation.form-choices-required}
+x2-skip gt-many fields[2].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-many fields[3].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2-skip gt-many minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2-skip gt-minimum minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2-skip gt-minimum-invalid minimum @Min
+x2-skip gt-reserved fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2-skip gt-url meetingUrl @Pattern
+x2-skip rd-bytes goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2-skip rd-bytes-lists goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2-skip rd-bytes-umlaut goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2-skip rd-capabilities capabilityIds Use distinct capability references.
+x2-skip rd-capability-long capabilityIds Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries scenarios Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-assumptions assumptions Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-criteria acceptanceCriteria Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-dependencies dependencies Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-long openQuestions Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-null nonGoals Entries must be nonempty and remain within their text limit.
+x2-skip rd-goal-null goal @NotNull
+x2-skip rd-knowledge knowledgeReferences Use distinct, nonnull document and language references.
+x2-skip rd-knowledge-hash knowledgeReferences[0].contentHash @Pattern
+x2-skip rd-knowledge-null knowledgeReferences Use distinct, nonnull document and language references.
+x2-skip rd-lists-null capabilityIds @NotNull
+x2-skip rd-lists-null knowledgeReferences @NotNull
+x2-skip rd-lists-null relatedRequirements @NotNull
+x2-skip rd-lists-null scenarios @NotNull
+x2-skip rd-locale locale @Pattern
+x2-skip rd-ready-blank-title status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2-skip rd-ready-missing status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2-skip rd-ready-null-goal goal @NotNull
+x2-skip rd-ready-short status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2-skip rd-related-duplicate relatedRequirements Use distinct other requirement references.
+x2-skip rd-related-null relatedRequirements Use distinct other requirement references.
+x2-skip rd-related-self relatedRequirements Use distinct other requirement references.
+x2-skip rd-status status @Pattern
+x2-skip se-all endsAt {com.anjunar.stack.validation.event-time-order}
+x2-skip se-all fields {com.anjunar.stack.validation.unique-field-keys}
+x2-skip se-all fields[2].key @Pattern
+x2-skip se-all timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip se-all title @NotBlank
+x2-skip se-all title @Size
+x2-skip se-field-key fields[0].key @Pattern
+x2-skip se-keys fields {com.anjunar.stack.validation.unique-field-keys}
+x2-skip se-keys-null fields[1].key @NotBlank
+x2-skip se-order endsAt {com.anjunar.stack.validation.event-time-order}
+x2-skip se-start-null startsAt @NotNull
+x2-skip se-title title @Size
+x2-skip se-zone timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip se-zone-blank timeZone @NotBlank
+x2-skip se-zone-blank timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip se-zone-null timeZone @NotBlank
+x2-skip se-zone-null timeZone {com.anjunar.stack.validation.time-zone}
+msg gt-capacity-invalid capacity: muss größer oder gleich 1 sein
+msg gt-capacity-invalid minimum: Die Mindestzahl kann nicht größer sein als die Zahl der Plätze
+msg gt-choices fields[0].options: Eine Auswahl braucht mindestens eine Option
+msg gt-condition-choice fields[1].conditionValue: Der Bedingungswert muss true, false oder eine Option des Feldes sein
+msg gt-condition-later fields[0].conditionKey: Die Bedingung muss sich auf ein früheres Ja/Nein- oder Auswahlfeld beziehen
+msg gt-condition-source fields[0].conditionKey: Die Bedingung muss sich auf ein früheres Ja/Nein- oder Auswahlfeld beziehen
+msg gt-condition-value fields[1].conditionValue: Der Bedingungswert muss true, false oder eine Option des Feldes sein
+msg gt-consent-duplicate consents[1].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-consent-link consents[0].text: Ein Link darf nur zu einer Seite der Site (/...) oder zu einer https-Adresse führen
+msg gt-field-duplicate fields[1].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-key-pattern fields[0].key: muss auf "^$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$" passen
+msg gt-many consents[0].text: Ein Link darf nur zu einer Seite der Site (/...) oder zu einer https-Adresse führen
+msg gt-many consents[1].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-many fields[0].key: Name und E-Mail fragt jede Anmeldung selbst ab
+msg gt-many fields[1].options: Eine Auswahl braucht mindestens eine Option
+msg gt-many fields[2].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-many fields[3].conditionValue: Der Bedingungswert muss true, false oder eine Option des Feldes sein
+msg gt-many minimum: Die Mindestzahl kann nicht größer sein als die Zahl der Plätze
+msg gt-minimum minimum: Die Mindestzahl kann nicht größer sein als die Zahl der Plätze
+msg gt-minimum-invalid minimum: muss größer oder gleich 1 sein
+msg gt-reserved fields[0].key: Name und E-Mail fragt jede Anmeldung selbst ab
+msg gt-url meetingUrl: muss auf "^https://\S+$" passen
+msg rd-bytes goal: All requirement text together must remain within 8000 UTF-8 bytes.
+msg rd-bytes-lists goal: All requirement text together must remain within 8000 UTF-8 bytes.
+msg rd-bytes-umlaut goal: All requirement text together must remain within 8000 UTF-8 bytes.
+msg rd-capabilities capabilityIds: Use distinct capability references.
+msg rd-capability-long capabilityIds: Entries must be nonempty and remain within their text limit.
+msg rd-entries scenarios: Entries must be nonempty and remain within their text limit.
+msg rd-entries-assumptions assumptions: Entries must be nonempty and remain within their text limit.
+msg rd-entries-criteria acceptanceCriteria: Entries must be nonempty and remain within their text limit.
+msg rd-entries-dependencies dependencies: Entries must be nonempty and remain within their text limit.
+msg rd-entries-long openQuestions: Entries must be nonempty and remain within their text limit.
+msg rd-entries-null nonGoals: Entries must be nonempty and remain within their text limit.
+msg rd-goal-null goal: darf nicht null sein
+msg rd-knowledge knowledgeReferences: Use distinct, nonnull document and language references.
+msg rd-knowledge-hash knowledgeReferences[0].contentHash: muss auf "[a-f0-9]{64}" passen
+msg rd-knowledge-null knowledgeReferences: Use distinct, nonnull document and language references.
+msg rd-lists-null capabilityIds: darf nicht null sein
+msg rd-lists-null knowledgeReferences: darf nicht null sein
+msg rd-lists-null relatedRequirements: darf nicht null sein
+msg rd-lists-null scenarios: darf nicht null sein
+msg rd-locale locale: muss auf "[a-z]{2}" passen
+msg rd-ready-blank-title status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-ready-missing status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-ready-null-goal goal: darf nicht null sein
+msg rd-ready-null-goal status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-ready-short status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-related-duplicate relatedRequirements: Use distinct other requirement references.
+msg rd-related-null relatedRequirements: Use distinct other requirement references.
+msg rd-related-self relatedRequirements: Use distinct other requirement references.
+msg rd-status status: muss auf "DRAFT|READY_FOR_REVIEW" passen
+msg se-all endsAt: Ein Termin darf nicht vor seinem Beginn enden
+msg se-all fields: Felder müssen unterschiedliche Schlüssel haben
+msg se-all fields[2].key: muss auf "^[a-z0-9]+(-[a-z0-9]+)*$" passen
+msg se-all timeZone: Wähle eine gültige Zeitzone
+msg se-all title: Größe muss zwischen 2 und 160 sein
+msg se-all title: darf nicht leer sein
+msg se-field-key fields[0].key: muss auf "^[a-z0-9]+(-[a-z0-9]+)*$" passen
+msg se-keys fields: Felder müssen unterschiedliche Schlüssel haben
+msg se-keys-null fields[1].key: darf nicht leer sein
+msg se-order endsAt: Ein Termin darf nicht vor seinem Beginn enden
+msg se-start-null startsAt: darf nicht null sein
+msg se-title title: Größe muss zwischen 2 und 160 sein
+msg se-zone timeZone: Wähle eine gültige Zeitzone
+msg se-zone-blank timeZone: Wähle eine gültige Zeitzone
+msg se-zone-blank timeZone: darf nicht leer sein
+msg se-zone-null timeZone: Wähle eine gültige Zeitzone
+msg se-zone-null timeZone: darf nicht leer sein
+summary 78 passed, 0 failed
+[success] elapsed time: 11 s, cache 88%, 15 disk cache hits, 2 onsite tasks
+[info] running (fork) ap0.oracle.Oracle 
+Dez. 04, 2026 5:27:46 PM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 9.1.4.Final
+Dez. 04, 2026 5:27:47 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:27:47 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:27:47 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:27:47 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+x2 gt-capacity-invalid capacity @Min
+x2 gt-capacity-invalid minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-choices fields[0].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-condition-choice fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-condition-later fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-source fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-value fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-consent-duplicate consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-consent-link consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-field-duplicate fields[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-key-pattern fields[0].key @Pattern
+x2 gt-many consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-many consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-many fields[1].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-many fields[2].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[3].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-many minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum-invalid minimum @Min
+x2 gt-reserved fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-url meetingUrl @Pattern
+x2 rd-bytes goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-lists goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-umlaut goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-capabilities capabilityIds Use distinct capability references.
+x2 rd-capability-long capabilityIds Entries must be nonempty and remain within their text limit.
+x2 rd-entries scenarios Entries must be nonempty and remain within their text limit.
+x2 rd-entries-assumptions assumptions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-criteria acceptanceCriteria Entries must be nonempty and remain within their text limit.
+x2 rd-entries-dependencies dependencies Entries must be nonempty and remain within their text limit.
+x2 rd-entries-long openQuestions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-null nonGoals Entries must be nonempty and remain within their text limit.
+x2 rd-goal-null goal @NotNull
+x2 rd-knowledge knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-knowledge-hash knowledgeReferences[0].contentHash @Pattern
+x2 rd-knowledge-null knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-lists-null capabilityIds @NotNull
+x2 rd-lists-null knowledgeReferences @NotNull
+x2 rd-lists-null relatedRequirements @NotNull
+x2 rd-lists-null scenarios @NotNull
+x2 rd-locale locale @Pattern
+x2 rd-ready-blank-title status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-missing status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-null-goal goal @NotNull
+x2 rd-ready-null-goal status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-short status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-related-duplicate relatedRequirements Use distinct other requirement references.
+x2 rd-related-null relatedRequirements Use distinct other requirement references.
+x2 rd-related-self relatedRequirements Use distinct other requirement references.
+x2 rd-status status @Pattern
+x2 se-all endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-all fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-all fields[2].key @Pattern
+x2 se-all timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-all title @NotBlank
+x2 se-all title @Size
+x2 se-field-key fields[0].key @Pattern
+x2 se-keys fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-keys-null fields[1].key @NotBlank
+x2 se-order endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-start-null startsAt @NotNull
+x2 se-title title @Size
+x2 se-zone timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-blank timeZone @NotBlank
+x2 se-zone-blank timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-null timeZone @NotBlank
+x2 se-zone-null timeZone {com.anjunar.stack.validation.time-zone}
+[success] elapsed time: 1 s, cache 100%, 9 disk cache hits
+[info] running (fork) ap0.bench.X2 
+Dez. 04, 2026 5:27:49 PM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 9.1.4.Final
+Dez. 04, 2026 5:27:49 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:27:49 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 5:27:49 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 5:27:49 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+x2 fixtures=61 failing=50 passing=11 hibernate=68 ours-always=68 ours-default=66
+x2 IDENTICAL (CrossPropertyMode.Always)
+x2 skipped-by-default gt-capacity-invalid minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 skipped-by-default rd-ready-null-goal status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+[success] elapsed time: 2 s, cache 94%, 32 disk cache hits, 2 onsite tasks
+[info] running (fork) ap0.bench.NotBlankCheck 
+notblank space hibernate-valid=false ours-valid=false
+notblank tab-newline hibernate-valid=false ours-valid=false
+notblank nul hibernate-valid=true ours-valid=true
+notblank unit-separator hibernate-valid=false ours-valid=false
+notblank no-break-space hibernate-valid=true ours-valid=true
+notblank em-space hibernate-valid=false ours-valid=false
+notblank ideographic-space hibernate-valid=false ours-valid=false
+notblank line-separator hibernate-valid=false ours-valid=false
+notblank letter hibernate-valid=true ours-valid=true
+notblank IDENTICAL (9 cases)
+[success] elapsed time: 1 s, cache 97%, 33 disk cache hits, 1 onsite task
+exit 0
+2026-12-04T17:27:50+01:00

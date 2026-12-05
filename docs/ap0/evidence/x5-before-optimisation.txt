@@ -1,0 +1,42 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (17068 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] running (fork) ap0.bench.Bench 
+bench java 25.0.4.1 Java HotSpot(TM) 64-Bit Server VM cpus=28
+cold ours first BBooking 114.12 ms
+cold ours first Booking 126.99 ms
+cold ours first ScheduleEvent 111.20 ms
+cold ours first GroupTerms 109.28 ms
+cold ours first RequirementDraft 115.15 ms
+cold hv first HBooking 36.74 ms
+cold hv first ScheduleEvent 35.37 ms
+cold hv first GroupTerms 37.89 ms
+cold hv first RequirementDraft 44.72 ms
+cold ours first BBooking 116.42 ms
+cold ours next Booking 13.38 ms
+cold ours next ScheduleEvent 4.06 ms
+cold ours next GroupTerms 4.25 ms
+cold ours next RequirementDraft 4.36 ms
+cold hv factory 92.31 ms
+cold hv first HBooking 35.48 ms
+cold hv next ScheduleEvent 4.69 ms
+cold hv next GroupTerms 6.95 ms
+cold hv next RequirementDraft 7.98 ms
+warm ours BBooking median 0.10 ms
+warm ours Booking median 0.14 ms
+warm ours ScheduleEvent median 0.04 ms
+warm ours GroupTerms median 0.05 ms
+warm ours RequirementDraft median 0.06 ms
+warm hv HBooking median 1.59 ms
+warm hv ScheduleEvent median 0.82 ms
+warm hv GroupTerms median 1.05 ms
+warm hv RequirementDraft median 1.26 ms
+check ours valid=0 invalid=4; hv valid=0 invalid=4
+steady booking-valid ours 5894 ns/op hv 1412 ns/op ratio 4.18 (rounds ours 5802,5862,6569,5777,5951,5925,5660,5983,6050,5859; hv 1372,1413,1385,1374,1444,1429,1396,1410,1423,1543)
+steady booking-invalid ours 14103 ns/op hv 2059 ns/op ratio 6.85 (rounds ours 16200,13354,13911,15604,14120,14086,15330,13989,13620,14731; hv 2185,2197,1994,1973,2074,2022,2044,2011,2109,2258)
+steady draft-valid ours 17823 ns/op hv 5462 ns/op ratio 3.26 (rounds ours 19506,18138,17509,16498,18402,16644,16455,17486,22010,166420; hv 5734,5635,5273,5810,5183,5047,5784,5332,5591,4539)
+steady terms-invalid ours 31205 ns/op hv 8352 ns/op ratio 3.74 (rounds ours 152133,65955,31318,27760,31093,28959,28536,32724,32575,30698; hv 8028,8869,9144,8332,8428,8372,8688,8293,7539,7662)
+steady event-invalid ours 23982 ns/op hv 8428 ns/op ratio 2.85 (rounds ours 31919,225780,46317,24726,21119,23672,21270,21046,24292,21277; hv 8607,9776,9963,8353,8089,8424,8246,8354,8432,8759)
+sink 53297200
+[success] elapsed time: 137 s (0:02:17.0), cache 97%, 34 disk cache hits, 1 onsite task

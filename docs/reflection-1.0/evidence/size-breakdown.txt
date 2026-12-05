@@ -1,0 +1,14 @@
+# fastLinkJS main.js of size/base and size/core by origin (bytes), on Reflection 1.0.0-SNAPSHOT: python ap0/tools/js-breakdown.py <base> <core>
+# Compare docs/v3/evidence/size-breakdown.txt (Reflection 0.1.0-SNAPSHOT): reflection api+runtime grows by 80869 there, the generated metadata by 182919 in both
+group                                  base       core     growth
+validation core (AP0)                  6628     680876     674248
+generated metadata ($$Reflection)       3872     186791     182919
+scala.collection                     817551     924399     106848
+java.math, java.text                  61453     151852      90399
+reflection api+runtime               853042     940504      87462
+java.util.regex                           0      85966      85966
+java.lang                             78168     100289      22121
+scala (other)                        103594     119441      15847
+java.util (other)                    130517     142156      11639
+other/runtime                        125360     132513       7153
+total                               2180185    3464787    1284602

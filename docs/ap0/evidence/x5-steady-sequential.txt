@@ -1,0 +1,16 @@
+bench java 25.0.4.1 Java HotSpot(TM) 64-Bit Server VM cpus=28
+warm ours BBooking median 0.04 ms
+warm ours Booking median 0.07 ms
+warm ours ScheduleEvent median 0.02 ms
+warm ours GroupTerms median 0.02 ms
+warm ours RequirementDraft median 0.06 ms
+warm hv HBooking median 1.05 ms
+warm hv ScheduleEvent median 0.53 ms
+warm hv GroupTerms median 0.53 ms
+warm hv RequirementDraft median 1.08 ms
+check ours valid=0 invalid=4; hv valid=0 invalid=4
+steady booking-valid ours 1903 ns/op hv 1468 ns/op ratio 1.30 (rounds ours 1287,1056,1143,1078,1203,2519,19507,14080,10547,8425; hv 1522,1462,1333,1411,1467,1800,1490,1642,1407,1470)
+steady booking-invalid ours 14847 ns/op hv 5377 ns/op ratio 2.76 (rounds ours 19250,17655,17586,8607,13594,12070,13827,14722,17093,14972; hv 9472,4738,2434,4560,2672,9805,7081,6409,6016,4637)
+steady draft-valid ours 4686 ns/op hv 8566 ns/op ratio 0.55 (rounds ours 5032,4519,4546,4517,4558,4964,4698,4674,4932,5129; hv 40060,30465,24402,23663,9833,5182,4324,4319,7299,5612)
+steady terms-invalid ours 8670 ns/op hv 7746 ns/op ratio 1.12 (rounds ours 8191,8287,8475,8397,9965,10783,11142,8910,8324,8865; hv 7512,7441,7568,8133,7567,7563,7924,8480,10537,10401)
+steady event-invalid ours 6347 ns/op hv 10048 ns/op ratio 0.63 (rounds ours 6428,6219,6019,6266,6499,6172,6136,6450,6647,17157; hv 8679,12369,8998,10996,9575,10543,9937,10158,9234,11608)

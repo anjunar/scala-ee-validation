@@ -1,0 +1,61 @@
+bench java 25.0.4.1 Java HotSpot(TM) 64-Bit Server VM cpus=28
+cold ours first BBooking 74.86 ms (descriptor 0.97, metadata 73.88)
+cold ours first Booking 91.70 ms (descriptor 1.27, metadata 90.43)
+cold ours first ScheduleEvent 69.62 ms (descriptor 1.05, metadata 68.57)
+cold ours first GroupTerms 80.24 ms (descriptor 0.96, metadata 79.28)
+cold ours first RequirementDraft 77.41 ms (descriptor 1.29, metadata 76.12)
+cold hv first HBooking 46.05 ms
+cold hv first ScheduleEvent 43.69 ms
+cold hv first GroupTerms 44.28 ms
+cold hv first RequirementDraft 47.45 ms
+cold ours start registry 59.91 factory 6.67 ms
+cold ours first BBooking 78.68 ms (descriptor 0.97, metadata 77.70)
+cold ours next Booking 12.95 ms (descriptor 0.03, metadata 12.92)
+cold ours next ScheduleEvent 3.88 ms (descriptor 0.01, metadata 3.88)
+cold ours next GroupTerms 4.31 ms (descriptor 0.01, metadata 4.30)
+cold ours next RequirementDraft 5.27 ms (descriptor 0.01, metadata 5.26)
+cold hv factory 117.49 ms
+cold hv first HBooking 40.38 ms
+cold hv next ScheduleEvent 6.38 ms
+cold hv next GroupTerms 6.98 ms
+cold hv next RequirementDraft 8.97 ms
+cold ours first BBooking 87.67 ms (descriptor 1.11, metadata 86.56)
+cold ours first Booking 92.05 ms (descriptor 1.02, metadata 91.03)
+cold ours first ScheduleEvent 79.94 ms (descriptor 1.93, metadata 78.01)
+cold ours first GroupTerms 79.54 ms (descriptor 0.96, metadata 78.58)
+cold ours first RequirementDraft 86.68 ms (descriptor 1.43, metadata 85.25)
+cold hv first HBooking 46.47 ms
+cold hv first ScheduleEvent 39.21 ms
+cold hv first GroupTerms 43.65 ms
+cold hv first RequirementDraft 52.99 ms
+cold ours start registry 58.13 factory 7.52 ms
+cold ours first BBooking 81.27 ms (descriptor 1.23, metadata 80.04)
+cold ours next Booking 13.56 ms (descriptor 0.02, metadata 13.54)
+cold ours next ScheduleEvent 4.51 ms (descriptor 0.01, metadata 4.50)
+cold ours next GroupTerms 4.73 ms (descriptor 0.01, metadata 4.73)
+cold ours next RequirementDraft 5.31 ms (descriptor 0.01, metadata 5.30)
+cold hv factory 114.45 ms
+cold hv first HBooking 53.17 ms
+cold hv next ScheduleEvent 9.02 ms
+cold hv next GroupTerms 13.18 ms
+cold hv next RequirementDraft 16.45 ms
+cold ours first BBooking 82.49 ms (descriptor 1.07, metadata 81.42)
+cold ours first Booking 144.18 ms (descriptor 1.46, metadata 142.71)
+cold ours first ScheduleEvent 81.18 ms (descriptor 1.45, metadata 79.73)
+cold ours first GroupTerms 88.85 ms (descriptor 1.42, metadata 87.43)
+cold ours first RequirementDraft 86.83 ms (descriptor 1.01, metadata 85.82)
+cold hv first HBooking 39.83 ms
+cold hv first ScheduleEvent 47.09 ms
+cold hv first GroupTerms 40.58 ms
+cold hv first RequirementDraft 45.41 ms
+cold ours start registry 53.72 factory 6.32 ms
+cold ours first BBooking 78.06 ms (descriptor 0.95, metadata 77.10)
+cold ours next Booking 12.07 ms (descriptor 0.02, metadata 12.05)
+cold ours next ScheduleEvent 3.82 ms (descriptor 0.01, metadata 3.81)
+cold ours next GroupTerms 3.99 ms (descriptor 0.01, metadata 3.98)
+cold ours next RequirementDraft 4.44 ms (descriptor 0.01, metadata 4.43)
+cold hv factory 107.41 ms
+cold hv first HBooking 39.78 ms
+cold hv next ScheduleEvent 5.37 ms
+cold hv next GroupTerms 7.20 ms
+cold hv next RequirementDraft 8.42 ms

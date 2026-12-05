@@ -1,0 +1,83 @@
+bench java 25.0.4.1 Java HotSpot(TM) 64-Bit Server VM cpus=28
+cold ours first BBooking 71.68 ms (descriptor 2.35, metadata 69.32)
+cold ours first Booking 74.10 ms (descriptor 1.66, metadata 72.44)
+cold ours first ScheduleEvent 62.91 ms (descriptor 1.05, metadata 61.86)
+cold ours first GroupTerms 59.57 ms (descriptor 1.05, metadata 58.53)
+cold ours first RequirementDraft 57.85 ms (descriptor 1.03, metadata 56.82)
+cold hv first HBooking 47.99 ms
+cold hv first ScheduleEvent 42.37 ms
+cold hv first GroupTerms 50.72 ms
+cold hv first RequirementDraft 54.95 ms
+cold ours start registry 60.35 factory 5.76 ms
+cold ours first BBooking 58.95 ms (descriptor 1.34, metadata 57.62)
+cold ours next Booking 11.04 ms (descriptor 0.01, metadata 11.03)
+cold ours next ScheduleEvent 4.25 ms (descriptor 0.01, metadata 4.24)
+cold ours next GroupTerms 4.10 ms (descriptor 0.01, metadata 4.09)
+cold ours next RequirementDraft 5.72 ms (descriptor 0.01, metadata 5.71)
+cold hv factory 129.35 ms
+cold hv first HBooking 47.83 ms
+cold hv next ScheduleEvent 6.90 ms
+cold hv next GroupTerms 8.49 ms
+cold hv next RequirementDraft 11.04 ms
+cold ours first BBooking 72.24 ms (descriptor 2.08, metadata 70.17)
+cold ours first Booking 73.68 ms (descriptor 1.11, metadata 72.57)
+cold ours first ScheduleEvent 48.66 ms (descriptor 0.95, metadata 47.71)
+cold ours first GroupTerms 55.45 ms (descriptor 1.58, metadata 53.87)
+cold ours first RequirementDraft 55.12 ms (descriptor 1.37, metadata 53.75)
+cold hv first HBooking 46.87 ms
+cold hv first ScheduleEvent 39.07 ms
+cold hv first GroupTerms 44.13 ms
+cold hv first RequirementDraft 51.40 ms
+cold ours start registry 69.04 factory 7.72 ms
+cold ours first BBooking 55.76 ms (descriptor 0.97, metadata 54.79)
+cold ours next Booking 9.97 ms (descriptor 0.01, metadata 9.96)
+cold ours next ScheduleEvent 3.43 ms (descriptor 0.03, metadata 3.39)
+cold ours next GroupTerms 3.68 ms (descriptor 0.01, metadata 3.66)
+cold ours next RequirementDraft 3.58 ms (descriptor 0.01, metadata 3.57)
+cold hv factory 103.23 ms
+cold hv first HBooking 36.04 ms
+cold hv next ScheduleEvent 5.03 ms
+cold hv next GroupTerms 6.48 ms
+cold hv next RequirementDraft 9.80 ms
+cold ours first BBooking 67.44 ms (descriptor 1.57, metadata 65.87)
+cold ours first Booking 71.67 ms (descriptor 1.22, metadata 70.45)
+cold ours first ScheduleEvent 63.18 ms (descriptor 2.06, metadata 61.12)
+cold ours first GroupTerms 69.61 ms (descriptor 1.15, metadata 68.46)
+cold ours first RequirementDraft 52.66 ms (descriptor 0.88, metadata 51.78)
+cold hv first HBooking 42.64 ms
+cold hv first ScheduleEvent 44.24 ms
+cold hv first GroupTerms 47.18 ms
+cold hv first RequirementDraft 53.53 ms
+cold ours start registry 72.04 factory 8.15 ms
+cold ours first BBooking 66.20 ms (descriptor 1.43, metadata 64.77)
+cold ours next Booking 13.19 ms (descriptor 0.02, metadata 13.16)
+cold ours next ScheduleEvent 3.64 ms (descriptor 0.01, metadata 3.63)
+cold ours next GroupTerms 4.06 ms (descriptor 0.02, metadata 4.04)
+cold ours next RequirementDraft 5.94 ms (descriptor 0.20, metadata 5.74)
+cold hv factory 124.99 ms
+cold hv first HBooking 54.41 ms
+cold hv next ScheduleEvent 8.99 ms
+cold hv next GroupTerms 8.05 ms
+cold hv next RequirementDraft 9.03 ms
+warm ours BBooking median 0.04 ms
+warm ours Booking median 0.04 ms
+warm ours ScheduleEvent median 0.02 ms
+warm ours GroupTerms median 0.04 ms
+warm ours RequirementDraft median 0.04 ms
+warm hv HBooking median 0.78 ms
+warm hv ScheduleEvent median 0.45 ms
+warm hv GroupTerms median 0.74 ms
+warm hv RequirementDraft median 1.16 ms
+check ours valid=0 invalid=4; hv valid=0 invalid=4
+steady booking-valid ours 633 ns/op hv 934 ns/op ratio 0.66 (rounds ours 762,585,694,612,662,633,538,594,609,573,569,632,667,711,716,636,707,603,594,718; hv 889,977,803,1181,1089,917,889,899,932,844,881,1033,942,992,1079,936,1100,873,900,979)
+steady booking-invalid ours 1370 ns/op hv 1225 ns/op ratio 1.11 (rounds ours 1778,1454,1364,1433,1396,1849,2768,1484,1376,1520,1359,1505,1224,1225,1203,1199,1204,1203,1200,1215; hv 1486,1270,1294,1114,1451,1359,2977,1351,1347,1602,1770,1107,1180,1067,1067,1082,1084,1080,1080,1093)
+steady draft-valid ours 1912 ns/op hv 1776 ns/op ratio 1.07 (rounds ours 2066,1912,1893,2005,1918,1978,1903,1913,1919,1933,1888,1889,1891,1912,1900,1896,1907,1921,1912,1940; hv 1777,1805,1811,1800,1778,1768,1776,1786,1775,1776,1774,1757,1757,1785,1769,1772,1771,1781,1790,1819)
+steady terms-invalid ours 4634 ns/op hv 4153 ns/op ratio 1.10 (rounds ours 4001,4477,4284,4293,4626,4643,4137,4339,4687,4569,4794,7047,4323,5483,6583,5696,4767,4739,5095,4592; hv 3660,3859,3956,4152,4134,3535,3755,4092,3970,4208,4339,4528,3807,5104,4224,5938,4154,4619,4193,4692)
+steady event-invalid ours 3172 ns/op hv 4159 ns/op ratio 0.77 (rounds ours 6560,6520,6496,6460,4884,3017,3154,3107,3180,3163,3144,3165,3342,3126,2946,3257,3124,3045,3354,3341; hv 8358,8439,8314,8214,4056,4151,3925,4178,3857,4116,4167,4511,4644,3720,4034,4093,4068,4139,4376,4564)
+bench java 25.0.4.1 Java HotSpot(TM) 64-Bit Server VM cpus=28
+check ours valid=0 invalid=4; hv valid=0 invalid=4
+steady booking-valid ours 549 ns/op hv 827 ns/op ratio 0.65 (rounds ours 550,514,532,510,548,527,530,520,517,531,504,568,569,581,573,561,549,731,894,883; hv 848,821,830,792,801,819,767,811,783,812,824,833,839,930,888,844,741,1421,1386,1417)
+steady booking-invalid ours 2195 ns/op hv 2124 ns/op ratio 1.02 (rounds ours 2162,2197,2182,2189,2139,2192,2291,3496,2214,2199,2275,2288,2171,2177,2140,2130,2157,2214,2361,2222; hv 2122,2122,2112,2081,2152,2122,3859,4314,2170,2263,2889,2198,2342,2107,2126,2086,2088,2361,2114,2060)
+steady draft-valid ours 4513 ns/op hv 4644 ns/op ratio 0.99 (rounds ours 4394,4633,4407,4219,4355,4330,4204,4632,4641,4755,4240,4852,4508,4418,4565,4531,4580,4517,4128,4823; hv 6340,4604,4808,4747,4322,4418,4726,4359,4683,4727,4450,4407,4512,4695,4932,4285,5407,4509,4532,4793)
+steady terms-invalid ours 10471 ns/op hv 8640 ns/op ratio 1.20 (rounds ours 9712,10539,11093,10446,9821,11823,10014,9477,11018,10496,9580,10506,9380,9799,10928,11744,9870,9722,10832,11114; hv 8779,8209,9243,9347,8950,8668,8450,8387,8397,8673,8722,8654,8308,8176,8378,7997,9418,8010,8625,10103)
+steady event-invalid ours 6783 ns/op hv 8596 ns/op ratio 0.77 (rounds ours 7504,7304,6665,6642,7183,6957,6653,7717,6987,7059,6900,8957,8453,2798,2801,2807,2921,2845,2843,2794; hv 8724,9053,9152,8792,9563,8463,9204,8760,9364,11319,9031,8469,4568,3675,3655,3654,3710,3743,3693,3663)

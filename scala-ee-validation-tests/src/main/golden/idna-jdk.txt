@@ -1,0 +1,57 @@
+# java.net.IDN.toASCII (Java 25.0.4.1) over IdnaCorpus's domains; written by Golden. Do not edit.
+idna 0 String "example.com"
+idna 1 String "EXAMPLE.com"
+idna 2 String "xn--stereich-m4a.at"
+idna 3 String "xn--stereich-m4a.at"
+idna 4 String "xn--mxahbxey0c.xn--xxaf0a"
+idna 5 String "xn--fken-gra.no"
+idna 6 String "xn--fken-qoa.no"
+idna 7 String "xn--fsqu00a.xn--0zwm56d"
+idna 8 String "xn--mgbh0fb.xn--kgbechtv"
+idna 9 String "xn--p1b6ci4b4b3a.xn--11b5bs3a9aj6g"
+idna 10 String "xn--df-oiy.ws"
+idna 11 String "xn--hgi.ws"
+idna 12 String "xn--bih.ws"
+idna 13 String "xn--74h.damowmow.com"
+idna 14 String "xn--p-8sbkgc5ag7bhce.xn--ba-lmcq"
+idna 15 String ""
+idna 16 error
+idna 17 String "a.b."
+idna 18 String "a.b"
+idna 19 String "a.b"
+idna 20 String "a.b"
+idna 21 String "-a-.com"
+idna 22 String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+idna 23 error
+idna 24 String "xn--tdaaaaaaaaaaaaaaaaaaaa.de"
+idna 25 error
+idna 26 error
+idna 27 String "XN--fken-gra.no"
+idna 28 String "a b.com"
+idna 29 String "a_b.com"
+idna 30 String "[127.0.0.1]"
+idna 31 String "ab.com"
+idna 32 String "ab.com"
+idna 33 error
+idna 34 String "strasse.de"
+idna 35 String "STRASSE.de"
+idna 36 String "xn--kxa6akbbkh.gr"
+idna 37 String "xn--kxa6akbbkh.gr"
+idna 38 String "ff.com"
+idna 39 String "fi.com"
+idna 40 String "example.com"
+idna 41 String "xii.com"
+idna 42 String "xn--d-toa.com"
+idna 43 String "xn--istanbul-o0e.tr"
+idna 44 String "xn--9ca.com"
+idna 45 String "xn--9ca.com"
+idna 46 error
+idna 47 error
+idna 48 error
+idna 49 error
+idna 50 error
+idna 51 error
+idna 52 error
+idna 53 error
+idna 54 String "xn--4dbc.com"
+idna 55 error

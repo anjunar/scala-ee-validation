@@ -1,0 +1,18 @@
+# An error fails test and package.
+-> test
+-> package
+# Without the automatic check, both run.
+> set validationCheckAuto := false
+> test
+> package
+> set validationCheckAuto := true
+-> package
+# Fixed: both run, after the check.
+$ copy-file changes/Form.scala src/main/scala/app/Form.scala
+> package
+> test
+# Nothing changed: the check does not run again.
+> rememberReport
+$ sleep 1100
+> validationCheck
+> sameReport

@@ -1,0 +1,17 @@
+# Scala EE Reflection 1.0.0-SNAPSHOT in the local Ivy repository, as this build consumed it: the modification time of each ivy.xml and the SHA-256 of each jar. Not published by this project. These files were written on 2026-12-05 between 06:59 and 07:01, before this build's clean compile (07:09); Reflection's answer (docs/siblings/2026-12-05.md, section 1) describes an earlier publication of 05:15 and 05:16. The api's manifest names Implementation-Version 1.0.0-SNAPSHOT and Implementation-Vendor Anjunar, which Reflection's master has from a4eb2f5 on, and the version 1.0.0-SNAPSHOT, which it has until the release commit 12364f9
+sbt-scala-ee-reflection_sbt2_3 ivy.xml 2026-12-05 07:01:09
+  aec428a29a4ec99eddea00cc52073353db79992f4d9f7cd5deec22a06c34a087 sbt-scala-ee-reflection_sbt2_3.jar
+scala-ee-reflection-api_3 ivy.xml 2026-12-05 06:59:43
+  ed204eaf8f699b34fd5dbf4117f914f544e1367e733e583a18ca75e6b928c214 scala-ee-reflection-api_3.jar
+scala-ee-reflection-api_sjs1_3 ivy.xml 2026-12-05 07:00:05
+  513c899a8da8ae44d0e21a1904d528759f004cc1703aed47a9c0756cb62879d4 scala-ee-reflection-api_sjs1_3.jar
+scala-ee-reflection-api_native0.5_3 ivy.xml 2026-12-05 07:00:25
+  f7b987ed4c407196d16d7d70b76493d4f08ad1d4d203621e1693bd5f32a3c0cc scala-ee-reflection-api_native0.5_3.jar
+scala-ee-reflection-compiler_3 ivy.xml 2026-12-05 07:01:05
+  a3703deee2de58d540472086d385b3b0f5c52275613671c9d74056c1622a6457 scala-ee-reflection-compiler_3.jar
+scala-ee-reflection-runtime_3 ivy.xml 2026-12-05 07:00:30
+  ea6f456c1e4c02e959bf843063d6f61c75d42678e888837a95de75c9f62e1e69 scala-ee-reflection-runtime_3.jar
+scala-ee-reflection-runtime_sjs1_3 ivy.xml 2026-12-05 07:00:35
+  5c9631e5c13145279334e29af947e387dbc2a45b1ddb2eaa9051c9c07e45ce3d scala-ee-reflection-runtime_sjs1_3.jar
+scala-ee-reflection-runtime_native0.5_3 ivy.xml 2026-12-05 07:00:43
+  4d2866ed7d722fc003c1557f8b4bd8c37a2a41e755d2509c6d64eebeead0b564 scala-ee-reflection-runtime_native0.5_3.jar

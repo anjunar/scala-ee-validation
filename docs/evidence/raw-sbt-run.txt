@@ -1,0 +1,247 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\project
+[info] resolving key references (15879 settings) ...
+[info] set current project to constraint-probe-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/spikes/constraint-probe/)
+[info] [constraintsJvm] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\jvm\scala-3.9.0\constraintsjvm\classes ...
+[info] [constraintsJvm] done compiling
+[info] reflectionGenerate[com_anjunar_validationprobe_constraintsjvm]: classes=16 written=5 unchanged=14 deleted=0 warnings=0 infos=1 encoded-bytes=8955 generator-ms=1647 in 1782 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/constraintsjvm/src_managed/reflect;${OUT}/jvm/scala-3.9.0/constraintsjvm/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/constraintsjvm/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/constraintsjvm/reflect-archive/com_anjunar_validationprobe_constraintsjvm.zip)
+[info] [reflection] info R101 constraints/src/main/scala/probe/constraints/PropertyRef.scala:9:14: method probe/constraints/PropertyRef.name(). is not invocable: inline method
+[info] reflectionGenerate[com_anjunar_validationprobe_constraintsjvm]: declared the output archive (16254 bytes) in 9 ms; body 1794 ms
+[info] [constraintsJvm] compiling 4 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\jvm\scala-3.9.0\constraintsjvm\reflect-classes ...
+[info] [constraintsJvm] done compiling
+[info] [appJvm] compiling 2 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\jvm\scala-3.9.0\appjvm\classes ...
+[info] [appJvm] done compiling
+[info] reflectionGenerate[com_anjunar_validationprobe_appjvm]: classes=12 written=4 unchanged=10 deleted=0 warnings=6 infos=0 encoded-bytes=8255 generator-ms=698 in 699 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/appjvm/src_managed/reflect;${OUT}/jvm/scala-3.9.0/appjvm/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/appjvm/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/appjvm/reflect-archive/com_anjunar_validationprobe_appjvm.zip)
+[warn] [reflection] warning R101 app/src/main/scala/probe/app/Domain.scala:17:25: constructor probe/app/Booking#`<init>`(). is not invocable: parameter addresses: List[<unsupported: annotated type probe.app.Address @probe.constraints.valid>] is outside the renderable subset
+[warn] [reflection] warning R110 app/src/main/scala/probe/app/Domain.scala:23:12: property probe/app/Booking#addresses. is not updatable: its type List[<unsupported: annotated type probe.app.Address @probe.constraints.valid>] or a bound of the class is outside the renderable subset
+[warn] [reflection] warning R110 app/src/main/scala/probe/app/Domain.scala:24:5: property probe/app/Booking#tags. is not updatable: its type List[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>] or a bound of the class is outside the renderable subset
+[warn] [reflection] warning R110 app/src/main/scala/probe/app/Domain.scala:25:5: property probe/app/Booking#labels. is not updatable: its type Map[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>, Int] or a bound of the class is outside the renderable subset
+[warn] [reflection] warning R102 app/src/main/scala/probe/app/Domain.scala:31:25: @probe.constraints.SatisfiesFn on probe.app.Lambda._$value: no typed instance, argument outside the supported subset: $anonfun
+[warn] [reflection] warning R102 app/src/main/scala/probe/app/Domain.scala:31:25: @probe.constraints.SatisfiesFn on probe.app.Lambda.value: no typed instance, argument outside the supported subset: $anonfun
+[info] reflectionGenerate[com_anjunar_validationprobe_appjvm]: declared the output archive (13492 bytes) in 5 ms; body 706 ms
+[info] [appJvm] compiling 3 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\jvm\scala-3.9.0\appjvm\reflect-classes ...
+[info] [appJvm] done compiling
+[info] running (fork) probe.app.Probe 
+platform: Java HotSpot(TM) 64-Bit Server VM
+describe probe.app.Booking: 10 properties
+  name: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @NotBlank site=Getter inherited=true source=probe/app/Named#name(). values={groups=[]*, message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @reflect site=Class inherited=false source=probe/constraints/NotBlank# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  login: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @Username site=ConstructorParameter inherited=false source=probe/app/Booking#login. values={message="{probe.Username}"*} instance=Username
+      meta @reflect site=Class inherited=false source=probe/constraints/Username# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+      meta @NotBlank site=Class inherited=false source=probe/constraints/Username# values={groups=[]*, message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @Size site=Class inherited=false source=probe/constraints/Username# values={groups=[]*, max=20, message="{scalaee.validation.Size}"*, min=3} instance=Size
+  email: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @Email site=ConstructorParameter inherited=false source=probe/app/Booking#email. values={message="{scalaee.validation.Email}"*} instance=Email
+      meta @reflect site=Class inherited=false source=probe/constraints/Email# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  start: Int kind=Val readable=true
+    tpe structure: Class(scala/Int#)
+  end: Int kind=Val readable=true
+    tpe structure: Class(scala/Int#)
+    @After site=ConstructorParameter inherited=false source=probe/app/Booking#end. values={message="{scalaee.validation.After}"*, orEqual=false*, property="start"} instance=After
+      meta @reflect site=Class inherited=false source=probe/constraints/After# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+    @Satisfies site=ConstructorParameter inherited=false source=probe/app/Booking#end. values={message=""*, rule=probe/app/EndAfterStart./EndAfterStart} instance=Satisfies
+      meta @reflect site=Class inherited=false source=probe/constraints/Satisfies# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  addresses: List[<unsupported: annotated type probe.app.Address @probe.constraints.valid>] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/List#),ArraySeq(Unsupported(annotated type probe.app.Address @probe.constraints.valid)))
+    @valid site=ConstructorParameter inherited=false source=probe/app/Booking#addresses. values={} instance=valid
+      meta @reflect site=Class inherited=false source=probe/constraints/valid# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  tags: List[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/List#),ArraySeq(Unsupported(annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2))))
+  labels: Map[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>, Int] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/Map#),ArraySeq(Unsupported(annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)), Class(scala/Int#)))
+  notes: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @NotBlank site=ConstructorParameter inherited=false source=probe/app/Booking#notes. values={groups=[classOf[Strict]], message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @reflect site=Class inherited=false source=probe/constraints/NotBlank# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  home: Option[Address] kind=Val readable=true
+    tpe structure: Applied(Class(scala/Option#),ArraySeq(Class(probe/app/Address#)))
+    @valid site=ConstructorParameter inherited=false source=probe/app/Booking#home. values={} instance=valid
+      meta @reflect site=Class inherited=false source=probe/constraints/valid# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+describe probe.app.Address: 2 properties
+  street: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @NotBlank site=ConstructorParameter inherited=false source=probe/app/Address#street. values={groups=[]*, message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @reflect site=Class inherited=false source=probe/constraints/NotBlank# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  zip: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @Size site=ConstructorParameter inherited=false source=probe/app/Address#zip. values={groups=[]*, max=5, message="{scalaee.validation.Size}"*, min=5} instance=Size
+      meta @reflect site=Class inherited=false source=probe/constraints/Size# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+describe probe.app.Lambda: 1 properties
+  value: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @SatisfiesFn site=ConstructorParameter inherited=false source=probe/app/Lambda#value. values={f=Unevaluated($anonfun)} instance=none
+describe probe.app.Tagged: 2 properties
+  tags: List[String] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/List#),ArraySeq(Class(java/lang/String#)))
+    @each site=ConstructorParameter inherited=false source=probe/app/Tagged#tags. values={constraints=[@probe/constraints/NotBlank#,@probe/constraints/Size#]} instance=each
+      meta @reflect site=Class inherited=false source=probe/constraints/each# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  labels: Map[String, Int] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/Map#),ArraySeq(Class(java/lang/String#), Class(scala/Int#)))
+    @eachKey site=ConstructorParameter inherited=false source=probe/app/Tagged#labels. values={constraints=[@probe/constraints/NotBlank#]} instance=eachKey
+      meta @reflect site=Class inherited=false source=probe/constraints/eachKey# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+typed: Satisfies.rule eq EndAfterStart = true; dependsOn = List(start)
+typed: After.property = start
+typed: Username composes NotBlank, Size(3,20)
+typed: SatisfiesFn with a function argument: isAnnotated=true, annotation -> AnnotationInstanceUnavailable
+selector: _.start -> start
+selector: _.addresses -> addresses
+selector: _.start + 1 -> expected the selection of a property of probe.app.Booking, such as _.start, but got ((_$13: probe.app.Booking) => _$13.start.+(1))
+selector: _.startt -> value startt is not a member of probe.app.Booking - did you mean _$14.start?
+selector: b => b.copy() -> expected the selection of a property of probe.app.Booking, such as _.start, but got ((b: probe.app.Booking) => b.copy(b.copy$default$1, b.copy$default$2, b.copy$default$3, b.copy$default$4, b.copy$default$5, b.copy$default$6, b.copy$default$7, b.copy$default$8, b.copy$default$9, b.copy$default$10))
+violation: addresses[1].street NotBlank value=
+violation: addresses[1].zip Size value=1
+violation: email Email value=nope
+violation: end After value=5
+violation: end Satisfies value=5
+violation: home.zip Size value=123
+violation: login Username/Size value=al
+violation: name NotBlank value= 
+violation: tagged.labels<key>[ ] NotBlank value= 
+violation: tagged.tags[1] NotBlank value= 
+violation: tagged.tags[2] Size value=long
+violations: 11 (Booking.tags[1] and Booking.labels<key> would need type-annotation support)
+regex (platform-dependent) (?<=a)b -> compiles; matches äb=false ab=false
+regex (platform-dependent) a++b -> compiles; matches äb=false ab=true
+regex (platform-dependent) \p{L}+ -> compiles; matches äb=true ab=true
+regex (platform-dependent) \p{IsLatin}+ -> compiles; matches äb=true ab=true
+regex (platform-dependent) (?<y>\d{4}) -> compiles; matches äb=false ab=false
+regex (platform-dependent) (?U)\w+ -> compiles; matches äb=true ab=true
+regex (platform-dependent) [a-z&&[^e]]+ -> compiles; matches äb=false ab=true
+regex (platform-dependent) \Qa.b\E -> compiles; matches äb=false ab=false
+[success] elapsed time: 12 s, cache 44%, 8 disk cache hits, 10 onsite tasks
+[info] [constraintsJs] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\sjs1\scala-3.9.0\constraintsjs\classes ...
+[info] [constraintsJs] done compiling
+[info] reflectionGenerate[com_anjunar_validationprobe_constraintsjs]: classes=16 written=5 unchanged=14 deleted=0 warnings=0 infos=1 encoded-bytes=8955 generator-ms=363 in 365 ms (class loader, cached, layout ${OUT}/sjs1/scala-3.9.0/constraintsjs/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/constraintsjs/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/constraintsjs/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/constraintsjs/reflect-archive/com_anjunar_validationprobe_constraintsjs.zip)
+[info] [reflection] info R101 constraints/src/main/scala/probe/constraints/PropertyRef.scala:9:14: method probe/constraints/PropertyRef.name(). is not invocable: inline method
+[info] reflectionGenerate[com_anjunar_validationprobe_constraintsjs]: declared the output archive (16246 bytes) in 7 ms; body 373 ms
+[info] [constraintsJs] compiling 4 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\sjs1\scala-3.9.0\constraintsjs\reflect-classes ...
+[info] [constraintsJs] done compiling
+[info] [appJs] compiling 2 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\sjs1\scala-3.9.0\appjs\classes ...
+[info] [appJs] done compiling
+[info] reflectionGenerate[com_anjunar_validationprobe_appjs]: classes=12 written=4 unchanged=10 deleted=0 warnings=6 infos=0 encoded-bytes=8255 generator-ms=468 in 469 ms (class loader, cached, layout ${OUT}/sjs1/scala-3.9.0/appjs/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/appjs/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/appjs/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/appjs/reflect-archive/com_anjunar_validationprobe_appjs.zip)
+[warn] [reflection] warning R101 app/src/main/scala/probe/app/Domain.scala:17:25: constructor probe/app/Booking#`<init>`(). is not invocable: parameter addresses: List[<unsupported: annotated type probe.app.Address @probe.constraints.valid>] is outside the renderable subset
+[warn] [reflection] warning R110 app/src/main/scala/probe/app/Domain.scala:23:12: property probe/app/Booking#addresses. is not updatable: its type List[<unsupported: annotated type probe.app.Address @probe.constraints.valid>] or a bound of the class is outside the renderable subset
+[warn] [reflection] warning R110 app/src/main/scala/probe/app/Domain.scala:24:5: property probe/app/Booking#tags. is not updatable: its type List[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>] or a bound of the class is outside the renderable subset
+[warn] [reflection] warning R110 app/src/main/scala/probe/app/Domain.scala:25:5: property probe/app/Booking#labels. is not updatable: its type Map[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>, Int] or a bound of the class is outside the renderable subset
+[warn] [reflection] warning R102 app/src/main/scala/probe/app/Domain.scala:31:25: @probe.constraints.SatisfiesFn on probe.app.Lambda._$value: no typed instance, argument outside the supported subset: $anonfun
+[warn] [reflection] warning R102 app/src/main/scala/probe/app/Domain.scala:31:25: @probe.constraints.SatisfiesFn on probe.app.Lambda.value: no typed instance, argument outside the supported subset: $anonfun
+[info] reflectionGenerate[com_anjunar_validationprobe_appjs]: declared the output archive (13486 bytes) in 7 ms; body 477 ms
+[info] [appJs] compiling 3 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\sjs1\scala-3.9.0\appjs\reflect-classes ...
+[info] [appJs] done compiling
+[info] reflectionModuleList[appJs/compile]: modules=2 written=0 problems=0 ids=com_anjunar_validationprobe_appjs,com_anjunar_validationprobe_constraintsjs
+[info] [appJs] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\sjs1\scala-3.9.0\appjs\reflect-link-classes ...
+[info] [appJs] done compiling
+[info] Fast optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\sjs1\scala-3.9.0\appjs\appjs-fastopt
+[info] Running probe.app.Probe.
+platform: Scala.js
+describe probe.app.Booking: 10 properties
+  name: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @NotBlank site=Getter inherited=true source=probe/app/Named#name(). values={groups=[]*, message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @reflect site=Class inherited=false source=probe/constraints/NotBlank# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  login: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @Username site=ConstructorParameter inherited=false source=probe/app/Booking#login. values={message="{probe.Username}"*} instance=Username
+      meta @reflect site=Class inherited=false source=probe/constraints/Username# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+      meta @NotBlank site=Class inherited=false source=probe/constraints/Username# values={groups=[]*, message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @Size site=Class inherited=false source=probe/constraints/Username# values={groups=[]*, max=20, message="{scalaee.validation.Size}"*, min=3} instance=Size
+  email: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @Email site=ConstructorParameter inherited=false source=probe/app/Booking#email. values={message="{scalaee.validation.Email}"*} instance=Email
+      meta @reflect site=Class inherited=false source=probe/constraints/Email# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  start: Int kind=Val readable=true
+    tpe structure: Class(scala/Int#)
+  end: Int kind=Val readable=true
+    tpe structure: Class(scala/Int#)
+    @After site=ConstructorParameter inherited=false source=probe/app/Booking#end. values={message="{scalaee.validation.After}"*, orEqual=false*, property="start"} instance=After
+      meta @reflect site=Class inherited=false source=probe/constraints/After# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+    @Satisfies site=ConstructorParameter inherited=false source=probe/app/Booking#end. values={message=""*, rule=probe/app/EndAfterStart./EndAfterStart} instance=Satisfies
+      meta @reflect site=Class inherited=false source=probe/constraints/Satisfies# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  addresses: List[<unsupported: annotated type probe.app.Address @probe.constraints.valid>] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/List#),ArraySeq(Unsupported(annotated type probe.app.Address @probe.constraints.valid)))
+    @valid site=ConstructorParameter inherited=false source=probe/app/Booking#addresses. values={} instance=valid
+      meta @reflect site=Class inherited=false source=probe/constraints/valid# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  tags: List[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/List#),ArraySeq(Unsupported(annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2))))
+  labels: Map[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>, Int] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/Map#),ArraySeq(Unsupported(annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)), Class(scala/Int#)))
+  notes: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @NotBlank site=ConstructorParameter inherited=false source=probe/app/Booking#notes. values={groups=[classOf[Strict]], message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @reflect site=Class inherited=false source=probe/constraints/NotBlank# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  home: Option[Address] kind=Val readable=true
+    tpe structure: Applied(Class(scala/Option#),ArraySeq(Class(probe/app/Address#)))
+    @valid site=ConstructorParameter inherited=false source=probe/app/Booking#home. values={} instance=valid
+      meta @reflect site=Class inherited=false source=probe/constraints/valid# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+describe probe.app.Address: 2 properties
+  street: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @NotBlank site=ConstructorParameter inherited=false source=probe/app/Address#street. values={groups=[]*, message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @reflect site=Class inherited=false source=probe/constraints/NotBlank# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  zip: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @Size site=ConstructorParameter inherited=false source=probe/app/Address#zip. values={groups=[]*, max=5, message="{scalaee.validation.Size}"*, min=5} instance=Size
+      meta @reflect site=Class inherited=false source=probe/constraints/Size# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+describe probe.app.Lambda: 1 properties
+  value: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @SatisfiesFn site=ConstructorParameter inherited=false source=probe/app/Lambda#value. values={f=Unevaluated($anonfun)} instance=none
+describe probe.app.Tagged: 2 properties
+  tags: List[String] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/List#),ArraySeq(Class(java/lang/String#)))
+    @each site=ConstructorParameter inherited=false source=probe/app/Tagged#tags. values={constraints=[@probe/constraints/NotBlank#,@probe/constraints/Size#]} instance=each
+      meta @reflect site=Class inherited=false source=probe/constraints/each# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  labels: Map[String, Int] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/Map#),ArraySeq(Class(java/lang/String#), Class(scala/Int#)))
+    @eachKey site=ConstructorParameter inherited=false source=probe/app/Tagged#labels. values={constraints=[@probe/constraints/NotBlank#]} instance=eachKey
+      meta @reflect site=Class inherited=false source=probe/constraints/eachKey# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+typed: Satisfies.rule eq EndAfterStart = true; dependsOn = List(start)
+typed: After.property = start
+typed: Username composes NotBlank, Size(3,20)
+typed: SatisfiesFn with a function argument: isAnnotated=true, annotation -> AnnotationInstanceUnavailable
+selector: _.start -> start
+selector: _.addresses -> addresses
+selector: _.start + 1 -> expected the selection of a property of probe.app.Booking, such as _.start, but got ((_$13: probe.app.Booking) => _$13.start.+(1))
+selector: _.startt -> value startt is not a member of probe.app.Booking - did you mean _$14.start?
+selector: b => b.copy() -> expected the selection of a property of probe.app.Booking, such as _.start, but got ((b: probe.app.Booking) => b.copy(b.copy$default$1, b.copy$default$2, b.copy$default$3, b.copy$default$4, b.copy$default$5, b.copy$default$6, b.copy$default$7, b.copy$default$8, b.copy$default$9, b.copy$default$10))
+violation: addresses[1].street NotBlank value=
+violation: addresses[1].zip Size value=1
+violation: email Email value=nope
+violation: end After value=5
+violation: end Satisfies value=5
+violation: home.zip Size value=123
+violation: login Username/Size value=al
+violation: name NotBlank value= 
+violation: tagged.labels<key>[ ] NotBlank value= 
+violation: tagged.tags[1] NotBlank value= 
+violation: tagged.tags[2] Size value=long
+violations: 11 (Booking.tags[1] and Booking.labels<key> would need type-annotation support)
+regex (platform-dependent) (?<=a)b -> PatternSyntaxException: Look-behind group is not supported because it requires RegExp features of ECMAScript 2018.
+regex (platform-dependent) a++b -> compiles; matches Ã¤b=false ab=true
+regex (platform-dependent) \p{L}+ -> PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+regex (platform-dependent) \p{IsLatin}+ -> PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+regex (platform-dependent) (?<y>\d{4}) -> compiles; matches Ã¤b=false ab=false
+regex (platform-dependent) (?U)\w+ -> PatternSyntaxException: UNICODE_CHARACTER_CLASS is not supported because it requires RegExp features of ECMAScript 2018.
+regex (platform-dependent) [a-z&&[^e]]+ -> compiles; matches Ã¤b=false ab=true
+regex (platform-dependent) \Qa.b\E -> compiles; matches Ã¤b=false ab=false
+[success] elapsed time: 8 s, cache 47%, 8 disk cache hits, 9 onsite tasks
+[info] [appScoped] compiling 2 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\constraint-probe\target\out\jvm\scala-3.9.0\appscoped\classes ...
+[info] [appScoped] done compiling
+[info] reflectionGenerate[com_anjunar_validationprobe_appscoped]: classes=1 written=0 unchanged=4 deleted=0 warnings=0 infos=1 encoded-bytes=741 generator-ms=206 in 206 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/appscoped/src_managed/reflect;${OUT}/jvm/scala-3.9.0/appscoped/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/appscoped/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/appscoped/reflect-archive/com_anjunar_validationprobe_appscoped.zip)
+[info] [reflection] info R122 probe/app/Address.tasty: 11 classes are outside the selection and not described (reflectionScope Annotated, reflectionInclude, reflectionExclude, @unreflected): probe.app.Address, probe.app.Booking, probe.app.EndAfterStart, probe.app.Lambda, probe.app.Named, probe.app.PlainForm, probe.app.Probe, probe.app.Probe.Violation, probe.app.Scoped, probe.app.Tagged, probe.app.ZipCheck
+[info] reflectionGenerate[com_anjunar_validationprobe_appscoped]: declared the output archive (2854 bytes) in 6 ms; body 213 ms
+[info] running (fork) probe.app.Scoped 
+scoped: probe.app.Booking described=false
+scoped: probe.app.PlainForm described=false
+scoped: probe.app.MarkedForm described=true
+scoped: probe.app.Address described=false
+scoped: probe.app.Lambda described=false
+scoped: probe.app.ZipCheck described=false
+[success] elapsed time: 4 s, cache 63%, 12 disk cache hits, 7 onsite tasks, 1 error
+[success] elapsed time: 2 s, cache 88%, 15 disk cache hits, 1 onsite task, 1 error
+exit 0

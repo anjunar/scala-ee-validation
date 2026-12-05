@@ -1,0 +1,8 @@
+> compile
+> validationCheck
+> set validationCheckJavaOptions += "-Drun=2"
+> validationCheck
+> set validationCheckJavaOptions += "-Drun=3"
+> validationCheck
+# Unchanged: up to date.
+> validationCheck

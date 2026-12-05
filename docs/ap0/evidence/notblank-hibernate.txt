@@ -1,0 +1,22 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (28456 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] [bench] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\bench\classes ...
+[info] [bench] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_bench]: classes=10 written=3 unchanged=10 deleted=0 warnings=0 infos=0 encoded-bytes=6805 generator-ms=1305 in 1393 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/bench/src_managed/reflect;${OUT}/jvm/scala-3.9.0/bench/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/bench/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/bench/reflect-archive/com_anjunar_validation_ap0_bench.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_bench]: declared the output archive (11614 bytes) in 7 ms; body 1402 ms
+[info] [bench] compiling 2 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\bench\reflect-classes ...
+[info] [bench] done compiling
+[info] running (fork) ap0.bench.NotBlankCheck 
+notblank space hibernate-valid=false ours-valid=false
+notblank tab-newline hibernate-valid=false ours-valid=false
+notblank nul hibernate-valid=true ours-valid=true
+notblank unit-separator hibernate-valid=false ours-valid=false
+notblank no-break-space hibernate-valid=true ours-valid=true
+notblank em-space hibernate-valid=false ours-valid=false
+notblank ideographic-space hibernate-valid=false ours-valid=false
+notblank line-separator hibernate-valid=false ours-valid=false
+notblank letter hibernate-valid=true ours-valid=true
+notblank IDENTICAL (9 cases)
+[success] elapsed time: 9 s, cache 85%, 29 disk cache hits, 5 onsite tasks

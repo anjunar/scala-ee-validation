@@ -1,0 +1,127 @@
+2026-12-04T19:45:45+01:00
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\project
+[info] resolving key references (27374 settings) ...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+[info] running (fork) com.anjunar.scalaee.validation.bench.Golden C:/Users/Patrick/AppData/Local/Temp/claude/s/642811209040/scratchpad/golden
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 9.1.4.Final
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator interpolate
+WARN: HV000185: Message contains EL expression: ${inclusive == true ? 'oder gleich ' : ''}, which is not supported by the selected message interpolator
+golden builtins-hibernate.txt 668 lines
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 7:45:50 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+golden x2-lines-hibernate.txt 68 lines
+golden shortest-jdk.txt 1538 lines
+[success] elapsed time: 2 s, cache 100%, 27 disk cache hits
+2026-12-04T19:45:50+01:00

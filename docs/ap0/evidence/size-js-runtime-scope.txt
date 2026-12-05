@@ -1,0 +1,51 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (28454 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] Defining sizeBaseJs / scalaJSStage
+[info] The new value will be used by sizeBaseJs / Compile / scalaJSLinkedFile, sizeBaseJs / Compile / scalaJSLinkerResult and 2 others.
+[info] 	Run `last` for details.
+[info] Reapplying settings...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] Defining sizeCoreJs / scalaJSStage
+[info] The new value will be used by sizeCoreJs / Compile / scalaJSLinkedFile, sizeCoreJs / Compile / scalaJSLinkerResult and 2 others.
+[info] 	Run `last` for details.
+[info] Reapplying settings...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] [sizeBaseJs] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\classes ...
+[info] [sizeBaseJs] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizebasejs]: classes=2 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=900 generator-ms=1439 in 1601 ms (class loader, new, layout ${OUT}/sjs1/scala-3.9.0/sizebasejs/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizebasejs/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizebasejs/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/sizebasejs/reflect-archive/com_anjunar_validation_ap0_sizebasejs.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizebasejs]: declared the output archive (3346 bytes) in 12 ms; body 1621 ms
+[info] [sizeBaseJs] compiling 3 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\reflect-classes ...
+[info] [sizeBaseJs] done compiling
+[info] reflectionModuleList[sizeBaseJs/compile]: modules=1 written=1 problems=0 ids=com_anjunar_validation_ap0_sizebasejs
+[info] [sizeBaseJs] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\reflect-link-classes ...
+[info] [sizeBaseJs] done compiling
+[info] Full optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt
+[info] Running ap0.size.Main.
+C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt\main.js:961
+    throw x1;
+    ^
+
+com.anjunar.scalaee.reflection.ReflectionException: No com.anjunar.scalaee.reflection.spi.ReflectionProvider found: scala-ee-reflection-runtime must be on the run-time classpath
+    at $p_Lcom_anjunar_scalaee_reflection_ProviderHolder$__load__Lcom_anjunar_scalaee_reflection_ClassRegistry (C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt\main.js:924:72)
+    at new $c_Lcom_anjunar_scalaee_reflection_ProviderHolder$ (C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt\main.js:938:16)
+    at $m_Lcom_anjunar_scalaee_reflection_ProviderHolder$ (C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt\main.js:971:58)
+    at $c_Lap0_size_Main$.fv (C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt\main.js:890:55)
+    at $s_Lap0_size_Main__main__AT__V (C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt\main.js:875:24)
+    at C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt\main.js:11032:1
+    at C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\sizebasejs-opt\main.js:11033:4
+    at Script.runInThisContext (node:vm:138:12)
+    at Object.runInThisContext (node:vm:318:38)
+    at [stdin]:8:25 {
+  df: 'No com.anjunar.scalaee.reflection.spi.ReflectionProvider found: scala-ee-reflection-runtime must be on the run-time classpath',
+  de: false,
+  cy: null
+}
+
+Node.js v26.4.0
+[error] org.scalajs.jsenv.ExternalJSRun$NonZeroExitException: exited with code 1
+[error] 	at org.scalajs.jsenv.ExternalJSRun$$anon$1.run(ExternalJSRun.scala:200)
+[error] stack trace is suppressed; run 'last sizeBaseJs / Compile / run' for the full output
+[error] (sizeBaseJs / Compile / run) org.scalajs.jsenv.ExternalJSRun$NonZeroExitException: exited with code 1
+[error] elapsed time: 12 s, cache 50%, 5 disk cache hits, 5 onsite tasks

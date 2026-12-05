@@ -1,0 +1,8 @@
+target/
+.bsp/
+.bloop/
+.metals/
+.scala-build/
+.idea/
+project/target/
+project/project/

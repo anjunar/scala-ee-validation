@@ -1,0 +1,93 @@
+# The positive case: no diagnostic but the summary.
+> good/validationCheck
+> expect good info V301
+> expectClean good
+
+# V101
+-> v101/validationCheck
+> expect v101 error V101
+
+# V102
+-> v102/validationCheck
+> expect v102 error V102
+
+# V103
+-> v103/validationCheck
+> expect v103 error V103
+
+# V104
+-> v104/validationCheck
+> expect v104 error V104
+
+# V105
+-> v105/validationCheck
+> expect v105 error V105
+
+# V106
+-> v106/validationCheck
+> expect v106 error V106
+
+# V107
+-> v107/validationCheck
+> expect v107 error V107
+
+# V108
+-> v108/validationCheck
+> expect v108 error V108
+
+# V109
+-> v109/validationCheck
+> expect v109 error V109
+
+# V110
+-> v110/validationCheck
+> expect v110 error V110
+
+# V111
+-> v111/validationCheck
+> expect v111 error V111
+
+# V112
+-> v112/validationCheck
+> expect v112 error V112
+
+# V113
+-> v113/validationCheck
+> expect v113 error V113
+
+# V114
+-> v114/validationCheck
+> expect v114 error V114
+
+# V201
+-> v201/validationCheck
+> expect v201 error V201
+
+# V201
+-> v201a/validationCheck
+> expect v201a error V201
+
+# V202
+> v202/validationCheck
+> expect v202 warning V202
+
+# V203
+> v203/validationCheck
+> expect v203 info V203
+
+# V204
+> v204/validationCheck
+> expect v204 warning V204
+
+# V205
+> v205/validationCheck
+> expect v205 warning V205
+
+# V206, with V112, which fails the check
+-> v206/validationCheck
+> expect v206 warning V206
+> expect v206 error V112
+
+# V207
+> v207/validationCheck
+> expect v207 warning V207

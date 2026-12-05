@@ -1,0 +1,160 @@
+[0.227s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.227s][info][jfr,startup] 
+[0.227s][info][jfr,startup] Use jcmd 50684 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 24.46 ms
+[0.238s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.238s][info][jfr,startup] 
+[0.238s][info][jfr,startup] Use jcmd 68592 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 11.22 ms
+[0.237s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.237s][info][jfr,startup] 
+[0.237s][info][jfr,startup] Use jcmd 32696 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 25.36 ms
+[0.235s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.235s][info][jfr,startup] 
+[0.235s][info][jfr,startup] Use jcmd 36900 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 10.58 ms
+[0.237s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.237s][info][jfr,startup] 
+[0.237s][info][jfr,startup] Use jcmd 46224 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 15.31 ms
+[0.231s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.231s][info][jfr,startup] 
+[0.231s][info][jfr,startup] Use jcmd 19476 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 11.47 ms
+[0.229s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.229s][info][jfr,startup] 
+[0.229s][info][jfr,startup] Use jcmd 55520 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 13.69 ms
+[0.233s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.233s][info][jfr,startup] 
+[0.233s][info][jfr,startup] Use jcmd 64592 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 27.47 ms
+[0.240s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.240s][info][jfr,startup] 
+[0.240s][info][jfr,startup] Use jcmd 32636 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 15.53 ms
+[0.235s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.235s][info][jfr,startup] 
+[0.235s][info][jfr,startup] Use jcmd 2384 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 17.88 ms
+[0.225s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.225s][info][jfr,startup] 
+[0.225s][info][jfr,startup] Use jcmd 42316 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 14.30 ms
+[0.222s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.222s][info][jfr,startup] 
+[0.222s][info][jfr,startup] Use jcmd 62528 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 26.71 ms
+[0.228s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.228s][info][jfr,startup] 
+[0.228s][info][jfr,startup] Use jcmd 43800 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 12.51 ms
+[0.236s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.236s][info][jfr,startup] 
+[0.236s][info][jfr,startup] Use jcmd 63588 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 15.03 ms
+[0.225s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.225s][info][jfr,startup] 
+[0.225s][info][jfr,startup] Use jcmd 33432 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 11.96 ms
+[0.214s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.214s][info][jfr,startup] 
+[0.214s][info][jfr,startup] Use jcmd 57152 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 18.34 ms
+[0.235s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.235s][info][jfr,startup] 
+[0.235s][info][jfr,startup] Use jcmd 18100 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 13.04 ms
+[0.226s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.226s][info][jfr,startup] 
+[0.226s][info][jfr,startup] Use jcmd 17216 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 24.41 ms
+[0.227s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.227s][info][jfr,startup] 
+[0.227s][info][jfr,startup] Use jcmd 68152 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 14.69 ms
+[0.231s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.231s][info][jfr,startup] 
+[0.231s][info][jfr,startup] Use jcmd 8896 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 27.94 ms
+[0.208s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.208s][info][jfr,startup] 
+[0.208s][info][jfr,startup] Use jcmd 47664 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 24.59 ms
+[0.233s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.233s][info][jfr,startup] 
+[0.233s][info][jfr,startup] Use jcmd 60156 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 25.58 ms
+[0.243s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.243s][info][jfr,startup] 
+[0.243s][info][jfr,startup] Use jcmd 40216 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 20.06 ms
+[0.223s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.223s][info][jfr,startup] 
+[0.223s][info][jfr,startup] Use jcmd 31908 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 18.01 ms
+[0.232s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.232s][info][jfr,startup] 
+[0.232s][info][jfr,startup] Use jcmd 40516 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 28.35 ms
+[0.241s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.241s][info][jfr,startup] 
+[0.241s][info][jfr,startup] Use jcmd 28892 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 24.91 ms
+[0.238s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.238s][info][jfr,startup] 
+[0.238s][info][jfr,startup] Use jcmd 21836 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 28.95 ms
+[0.229s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.229s][info][jfr,startup] 
+[0.229s][info][jfr,startup] Use jcmd 35768 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 22.89 ms
+[0.235s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.235s][info][jfr,startup] 
+[0.235s][info][jfr,startup] Use jcmd 67844 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 16.50 ms
+[0.223s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.223s][info][jfr,startup] 
+[0.223s][info][jfr,startup] Use jcmd 41112 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 11.13 ms
+[0.236s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.236s][info][jfr,startup] 
+[0.236s][info][jfr,startup] Use jcmd 35920 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 11.10 ms
+[0.233s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.233s][info][jfr,startup] 
+[0.233s][info][jfr,startup] Use jcmd 33740 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 12.26 ms
+[0.220s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.220s][info][jfr,startup] 
+[0.220s][info][jfr,startup] Use jcmd 38536 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 12.02 ms
+[0.230s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.230s][info][jfr,startup] 
+[0.230s][info][jfr,startup] Use jcmd 57748 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 12.71 ms
+[0.263s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.263s][info][jfr,startup] 
+[0.263s][info][jfr,startup] Use jcmd 31308 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 14.58 ms
+[0.284s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.284s][info][jfr,startup] 
+[0.284s][info][jfr,startup] Use jcmd 22660 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 14.87 ms
+[0.276s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.276s][info][jfr,startup] 
+[0.276s][info][jfr,startup] Use jcmd 38072 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 14.78 ms
+[0.268s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.268s][info][jfr,startup] 
+[0.268s][info][jfr,startup] Use jcmd 65204 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 10.36 ms
+[0.240s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.240s][info][jfr,startup] 
+[0.240s][info][jfr,startup] Use jcmd 68188 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 12.02 ms
+[0.274s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.274s][info][jfr,startup] 
+[0.274s][info][jfr,startup] Use jcmd 35656 JFR.dump name=1 to copy recording data to file.
+profile cold com.anjunar.scalaee.validation.tests.Booking 13.38 ms

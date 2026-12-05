@@ -1,0 +1,24 @@
+# fullLinkJS main.js (bytes; gzip -9)
+size-base fullLinkJS 1180176 gzip 176542
+size-core fullLinkJS 1796375 gzip 259715
+size-base fastLinkJS 2160330
+size-core fastLinkJS 3218530
+
+# fastLinkJS by origin (tools/js-breakdown.py; approximate, by encoded class name)
+group                                  base       core     growth
+validation core (AP0)                     0     443892     443892
+scala.collection                     816859    1047739     230880
+generated metadata ($$Reflection)       2826     111341     108515
+java.util.regex                           0      86651      86651
+reflection api+runtime               837996     908821      70825
+java.math, java.text                  61453     120851      59398
+scala (other)                        103709     124287      20578
+java.util (other)                    130497     144555      14058
+java.lang                             78168      91416      13248
+other/runtime                        123895     132476       8581
+program and module index               4927       6501       1574
+total                               2160330    3218530    1058200
+
+# native images (bytes)
+size-base native 15544320
+size-core native 16318464

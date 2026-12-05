@@ -1,0 +1,32 @@
+=== typed-dependencies on the JVM
+[[33mwarn[0m]  Using directives detected in multiple files:
+- Main.scala:1:1-22
+- Rule.scala:1:1-22
+It is recommended to keep them centralized in the C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\typed-dependencies\project.scala file.
+
+platform: Java HotSpot(TM) 64-Bit Server VM
+dependencies: List(start)
+instance:            end=12 valid=true
+overlay start=15:    end=12 valid=false
+overlay end=20, s=15: valid=true
+a String dependency compared with an Int: None of the overloaded alternatives of method >= in class Int with types
+a misspelt property: value startt is not a member of dep.Booking - did you mean _$17.start?
+an expression instead of a property: expected the selection of a property of dep.Booking, such as _.start, but got ((_$18: dep.Booking) => _$18.start.+(1))
+a dependency of another class: Found:    dep.Dependency[String, Int]
+exit 0
+=== typed-dependencies --js
+[[33mwarn[0m]  Using directives detected in multiple files:
+- Main.scala:1:1-22
+- Rule.scala:1:1-22
+It is recommended to keep them centralized in the C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\typed-dependencies\project.scala file.
+
+platform: Scala.js
+dependencies: List(start)
+instance:            end=12 valid=true
+overlay start=15:    end=12 valid=false
+overlay end=20, s=15: valid=true
+a String dependency compared with an Int: None of the overloaded alternatives of method >= in class Int with types
+a misspelt property: value startt is not a member of dep.Booking - did you mean _$17.start?
+an expression instead of a property: expected the selection of a property of dep.Booking, such as _.start, but got ((_$18: dep.Booking) => _$18.start.+(1))
+a dependency of another class: Found:    dep.Dependency[String, Int]
+exit 0

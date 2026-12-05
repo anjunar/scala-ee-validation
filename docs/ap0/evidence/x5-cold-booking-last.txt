@@ -1,0 +1,28 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (28456 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] running (fork) ap0.bench.Cold ours ap0.bench.BBooking ap0.suite.ScheduleEvent ap0.suite.GroupTerms ap0.suite.RequirementDraft ap0.suite.Booking
+cold ours start registry 554.60 factory 9.44 ms
+cold ours first BBooking 547.15 ms (descriptor 1.40, metadata 545.75)
+cold ours next ScheduleEvent 6.06 ms (descriptor 0.03, metadata 6.04)
+cold ours next GroupTerms 9.85 ms (descriptor 0.02, metadata 9.83)
+cold ours next RequirementDraft 20.45 ms (descriptor 0.01, metadata 20.43)
+cold ours next Booking 31.08 ms (descriptor 0.02, metadata 31.05)
+[success] elapsed time: 5 s, cache 100%, 34 disk cache hits
+[info] running (fork) ap0.bench.Cold ours ap0.bench.BBooking ap0.suite.ScheduleEvent ap0.suite.GroupTerms ap0.suite.RequirementDraft ap0.suite.Booking
+cold ours start registry 616.28 factory 34.93 ms
+cold ours first BBooking 1013.20 ms (descriptor 70.86, metadata 942.34)
+cold ours next ScheduleEvent 39.91 ms (descriptor 0.04, metadata 39.88)
+cold ours next GroupTerms 9.55 ms (descriptor 0.01, metadata 9.54)
+cold ours next RequirementDraft 10.31 ms (descriptor 0.02, metadata 10.30)
+cold ours next Booking 21.35 ms (descriptor 0.01, metadata 21.33)
+[success] elapsed time: 5 s, cache 97%, 33 disk cache hits, 1 onsite task
+[info] running (fork) ap0.bench.Cold ours ap0.bench.BBooking ap0.suite.ScheduleEvent ap0.suite.GroupTerms ap0.suite.RequirementDraft ap0.suite.Booking
+cold ours start registry 62.12 factory 5.62 ms
+cold ours first BBooking 76.15 ms (descriptor 1.08, metadata 75.07)
+cold ours next ScheduleEvent 4.57 ms (descriptor 0.03, metadata 4.54)
+cold ours next GroupTerms 5.51 ms (descriptor 0.01, metadata 5.50)
+cold ours next RequirementDraft 4.69 ms (descriptor 0.01, metadata 4.68)
+cold ours next Booking 11.30 ms (descriptor 0.01, metadata 11.29)
+[success] elapsed time: 1 s, cache 100%, 34 disk cache hits

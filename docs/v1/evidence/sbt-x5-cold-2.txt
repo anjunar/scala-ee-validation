@@ -1,0 +1,70 @@
+2026-12-04T19:43:53+01:00
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\project
+[info] resolving key references (27374 settings) ...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+[info] running (fork) com.anjunar.scalaee.validation.bench.Bench cold
+bench java 25.0.4.1 Java HotSpot(TM) 64-Bit Server VM cpus=28
+cold ours first BBooking 57.29 ms (descriptor 1.48, metadata 55.81)
+cold ours first Booking 61.73 ms (descriptor 1.34, metadata 60.38)
+cold ours first ScheduleEvent 48.44 ms (descriptor 0.92, metadata 47.52)
+cold ours first GroupTerms 52.32 ms (descriptor 1.22, metadata 51.10)
+cold ours first RequirementDraft 49.74 ms (descriptor 0.87, metadata 48.87)
+cold hv first HBooking 38.56 ms
+cold hv first ScheduleEvent 34.38 ms
+cold hv first GroupTerms 45.95 ms
+cold hv first RequirementDraft 40.68 ms
+cold ours start registry 54.93 factory 5.64 ms
+cold ours first BBooking 52.70 ms (descriptor 0.89, metadata 51.81)
+cold ours next Booking 8.72 ms (descriptor 0.01, metadata 8.71)
+cold ours next ScheduleEvent 2.60 ms (descriptor 0.01, metadata 2.59)
+cold ours next GroupTerms 3.53 ms (descriptor 0.01, metadata 3.52)
+cold ours next RequirementDraft 3.56 ms (descriptor 0.01, metadata 3.55)
+cold hv factory 98.45 ms
+cold hv first HBooking 35.55 ms
+cold hv next ScheduleEvent 5.85 ms
+cold hv next GroupTerms 5.77 ms
+cold hv next RequirementDraft 7.71 ms
+cold ours first BBooking 59.64 ms (descriptor 1.34, metadata 58.30)
+cold ours first Booking 59.02 ms (descriptor 0.89, metadata 58.12)
+cold ours first ScheduleEvent 48.54 ms (descriptor 0.96, metadata 47.58)
+cold ours first GroupTerms 55.34 ms (descriptor 1.50, metadata 53.85)
+cold ours first RequirementDraft 60.86 ms (descriptor 1.31, metadata 59.54)
+cold hv first HBooking 39.76 ms
+cold hv first ScheduleEvent 36.41 ms
+cold hv first GroupTerms 37.39 ms
+cold hv first RequirementDraft 46.98 ms
+cold ours start registry 57.41 factory 5.79 ms
+cold ours first BBooking 50.62 ms (descriptor 0.86, metadata 49.76)
+cold ours next Booking 7.38 ms (descriptor 0.01, metadata 7.37)
+cold ours next ScheduleEvent 2.62 ms (descriptor 0.01, metadata 2.61)
+cold ours next GroupTerms 3.41 ms (descriptor 0.01, metadata 3.40)
+cold ours next RequirementDraft 3.36 ms (descriptor 0.01, metadata 3.35)
+cold hv factory 103.31 ms
+cold hv first HBooking 41.67 ms
+cold hv next ScheduleEvent 6.88 ms
+cold hv next GroupTerms 7.24 ms
+cold hv next RequirementDraft 11.38 ms
+cold ours first BBooking 58.08 ms (descriptor 1.41, metadata 56.67)
+cold ours first Booking 60.85 ms (descriptor 0.95, metadata 59.90)
+cold ours first ScheduleEvent 47.41 ms (descriptor 0.89, metadata 46.52)
+cold ours first GroupTerms 50.05 ms (descriptor 0.99, metadata 49.07)
+cold ours first RequirementDraft 53.18 ms (descriptor 0.99, metadata 52.19)
+cold hv first HBooking 41.68 ms
+cold hv first ScheduleEvent 45.28 ms
+cold hv first GroupTerms 39.85 ms
+cold hv first RequirementDraft 42.60 ms
+cold ours start registry 54.99 factory 6.25 ms
+cold ours first BBooking 51.36 ms (descriptor 0.86, metadata 50.50)
+cold ours next Booking 8.66 ms (descriptor 0.01, metadata 8.65)
+cold ours next ScheduleEvent 2.70 ms (descriptor 0.01, metadata 2.69)
+cold ours next GroupTerms 3.25 ms (descriptor 0.01, metadata 3.25)
+cold ours next RequirementDraft 3.38 ms (descriptor 0.01, metadata 3.37)
+cold hv factory 94.63 ms
+cold hv first HBooking 34.83 ms
+cold hv next ScheduleEvent 4.70 ms
+cold hv next GroupTerms 5.47 ms
+cold hv next RequirementDraft 8.57 ms
+sink 0
+[success] elapsed time: 11 s, cache 100%, 27 disk cache hits
+2026-12-04T19:44:08+01:00

@@ -1,0 +1,131 @@
+# Booking's cold metadata build after BBooking's, 40 fresh JVMs each, JFR execution samples every 1 ms (bench.Profile cold).
+# Before the cold-path rewrite of MetadataBuilder (cold-jfr), then after it (cold-jfr-2). Summarised with docs/v1/tools/cold-profile.py (second|first, split|reflection).
+
+## Before: samples inside preload of the second build
+112 samples in preload of the second build, 40 runs
+   48.2% reflection, running
+   18.8% validation, linking a call site
+   17.0% reflection, linking a call site
+   16.1% validation, running
+ call sites linked (the caller of linkCallSite):
+   40 java.lang.invoke.MethodHandleNatives.linkCallSite
+ first framework frame below a linked call site:
+    9 com.anjunar.scalaee.validation.internal.MetadataBuilder.overridden
+    5 com.anjunar.scalaee.reflection.runtime.ClassDescriptorImpl.assembleEffective$$anonfun$1$$anonfun$1
+    5 com.anjunar.scalaee.validation.internal.MetadataBuilder.buildInfo$$anonfun$1$$anonfun$1$$anonfun$1
+    5 com.anjunar.scalaee.reflection.runtime.InheritedMembers$.assemble
+    4 com.anjunar.scalaee.reflection.runtime.Inheritance$.ofMember$$anonfun$1
+    4 com.anjunar.scalaee.reflection.runtime.InheritedMembers$.assemble$$anonfun$3
+    3 com.anjunar.scalaee.validation.internal.MetadataBuilder.$anonfun$22
+    2 com.anjunar.scalaee.validation.internal.MetadataBuilder.describe
+    1 com.anjunar.scalaee.reflection.runtime.Loaded.<init>
+    1 com.anjunar.scalaee.validation.internal.MetadataBuilder.buildNode
+    1 com.anjunar.scalaee.validation.internal.MetadataBuilder.$anonfun$6
+
+## After
+128 samples in preload of the second build, 40 runs
+   68.0% reflection, running
+   23.4% reflection, linking a call site
+    8.6% validation, running
+ call sites linked (the caller of linkCallSite):
+   30 java.lang.invoke.MethodHandleNatives.linkCallSite
+ first framework frame below a linked call site:
+   12 com.anjunar.scalaee.reflection.runtime.InheritedMembers$.assemble
+    7 com.anjunar.scalaee.reflection.runtime.ClassDescriptorImpl.assembleEffective$$anonfun$1$$anonfun$1
+    7 com.anjunar.scalaee.reflection.runtime.InheritedMembers$.assemble$$anonfun$3
+    2 com.anjunar.scalaee.reflection.runtime.Inheritance$.ofMember$$anonfun$1
+    2 com.anjunar.scalaee.reflection.runtime.Inheritance$.ofMember
+
+## After: Reflection's methods, inclusive
+   45.3% runtime.ClassDescriptorImpl.load
+   45.3% runtime.ClassDescriptorImpl.state
+   32.8% runtime.ClassDescriptorImpl.runtimeClass
+   29.7% spi.SpecCodec$.decodeClass
+   28.9% runtime.ClassDescriptorImpl.members
+   28.9% runtime.ClassDescriptorImpl.properties
+   28.9% runtime.InheritedMembers$.assemble
+   20.3% runtime.ClassDescriptorImpl.assembleEffective
+   20.3% runtime.ClassDescriptorImpl.annotations
+   11.7% runtime.ClassDescriptorImpl.assembleEffective$$anonfun$1$$anonfun$1
+   11.7% runtime.ClassDescriptorImpl.assembleEffective$$anonfun$1
+   10.9% runtime.ClassDescriptorImpl.build
+    7.8% runtime.AnnotationSupport.isAnnotated
+    7.8% runtime.ClassDescriptorImpl.isAnnotated
+    7.8% runtime.AnnotationSupport.matching
+    7.8% runtime.AnnotationSupport.isAnnotated$
+    7.0% spi.SpecCodec$TypeReader.read
+    6.2% runtime.InheritedMembers$.$anonfun$8
+    6.2% runtime.InheritedMembers$.assemble$$anonfun$3
+    5.5% runtime.InterningTypeFactory.intern
+    4.7% runtime.Inheritance$.ofMember
+    4.7% runtime.PropertyImpl.annotations
+
+## Before: the first build (registry, factory and BBooking)
+752 samples in preload of the first build, 40 runs
+   33.0% reflection, running
+   27.5% validation, running
+   19.8% reflection, linking a call site
+   19.7% validation, linking a call site
+ call sites linked (the caller of linkCallSite):
+  297 java.lang.invoke.MethodHandleNatives.linkCallSite
+ first framework frame below a linked call site:
+   16 com.anjunar.scalaee.reflection.spi.SpecCodec$.decodeClass
+   15 com.anjunar.scalaee.reflection.runtime.RegistryAssembly$.assemble
+   14 com.anjunar.scalaee.reflection.runtime.ClassDescriptorImpl.build
+   14 com.anjunar.scalaee.validation.internal.MetadataBuilder.buildInfo$$anonfun$1$$anonfun$1
+   13 com.anjunar.scalaee.reflection.runtime.ClassDescriptorImpl.load
+   12 com.anjunar.scalaee.reflection.runtime.Registry.<init>
+   12 com.anjunar.scalaee.validation.internal.MetadataBuilder.describe
+    9 com.anjunar.scalaee.reflection.runtime.Registry.$init$$$anonfun$5
+    9 com.anjunar.scalaee.validation.internal.MetadataBuilder.build
+    8 com.anjunar.scalaee.reflection.runtime.RegistryAssembly$.assemble$$anonfun$2
+    8 com.anjunar.scalaee.validation.internal.validators.Declarations$.bounds
+    7 com.anjunar.scalaee.validation.bench.Profile$.main
+    7 com.anjunar.scalaee.reflection.internal.Discovery$.metadataModules
+    7 com.anjunar.scalaee.validation.internal.MetadataBuilder.buildNode
+    6 com.anjunar.scalaee.validation.internal.MetadataBuilder.build$$anonfun$6
+    6 com.anjunar.scalaee.validation.internal.MetadataBuilder.buildInfo$$anonfun$1
+    6 com.anjunar.scalaee.validation.metadata.ConstraintNode.all
+    6 com.anjunar.scalaee.validation.internal.MetadataBuilder.build$$anonfun$6$$anonfun$2
+    6 com.anjunar.scalaee.reflection.runtime.AnnotationImpl$.declared
+    6 com.anjunar.scalaee.validation.internal.Engine.planOf
+    5 com.anjunar.scalaee.validation.metadata.ConstraintNode.cascadesAnywhere
+    5 com.anjunar.scalaee.validation.internal.MetadataBuilder.build$$anonfun$4$$anonfun$2
+    5 com.anjunar.scalaee.reflection.spi.SpecCodec$.derivedPropertySite$$anonfun$1
+    5 com.anjunar.scalaee.validation.internal.validators.EmailValidator$.<clinit>
+    5 com.anjunar.scalaee.reflection.spi.SpecCodec$.decodeModuleIndex
+
+## After: the first build
+564 samples in preload of the first build, 40 runs
+   39.0% reflection, running
+   28.7% validation, running
+   25.0% reflection, linking a call site
+    7.3% validation, linking a call site
+ call sites linked (the caller of linkCallSite):
+  182 java.lang.invoke.MethodHandleNatives.linkCallSite
+ first framework frame below a linked call site:
+   14 com.anjunar.scalaee.reflection.runtime.ClassDescriptorImpl.load
+   13 com.anjunar.scalaee.reflection.runtime.ClassDescriptorImpl.build
+   12 com.anjunar.scalaee.reflection.runtime.RegistryAssembly$.assemble
+   11 com.anjunar.scalaee.reflection.runtime.Registry.<init>
+   10 com.anjunar.scalaee.reflection.runtime.RegistryAssembly$.assemble$$anonfun$2
+   10 com.anjunar.scalaee.reflection.runtime.Registry.$init$$$anonfun$5
+   10 com.anjunar.scalaee.reflection.spi.SpecCodec$.decodeClass
+    8 com.anjunar.scalaee.validation.bench.Profile$.main
+    6 com.anjunar.scalaee.reflection.runtime.Loaded.<init>
+    6 com.anjunar.scalaee.validation.spi.ValueAccess$.<clinit>
+    6 com.anjunar.scalaee.validation.bench.Bench$.<clinit>
+    6 com.anjunar.scalaee.validation.internal.validators.Text$package$.compile
+    6 com.anjunar.scalaee.validation.internal.validators.EmailValidator$.<clinit>
+    6 com.anjunar.scalaee.reflection.runtime.AnnotationSupport.instanceOf
+    6 com.anjunar.scalaee.reflection.runtime.ClassDescriptorImpl.assembleEffective$$anonfun$1
+    5 com.anjunar.scalaee.reflection.internal.Discovery$.metadataModules
+    5 com.anjunar.scalaee.reflection.runtime.AnnotationImpl$.declared
+    4 com.anjunar.scalaee.reflection.runtime.Registry.forClass
+    3 com.anjunar.scalaee.reflection.runtime.Registry.$init$$$anonfun$1
+    3 com.anjunar.scalaee.reflection.runtime.Registry.$init$$$anonfun$2
+    3 com.anjunar.scalaee.reflection.runtime.ClassDescriptorImpl.assembleEffective$$anonfun$1$$anonfun$1
+    3 com.anjunar.scalaee.reflection.spi.SpecCodec$.derivedPropertySite
+    3 com.anjunar.scalaee.reflection.spi.SpecCodec$.$anonfun$19
+    2 com.anjunar.scalaee.validation.spi.Unwrapper$.<clinit>
+    2 com.anjunar.scalaee.reflection.runtime.ClassDescriptorImpl.assembleEffective

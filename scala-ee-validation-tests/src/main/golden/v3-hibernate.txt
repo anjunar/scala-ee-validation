@@ -1,0 +1,1131 @@
+# Hibernate Validator 9.1.4.Final's verdicts over phase V3's cases (V3Corpus.scala, V3Platform.scala on the JVM) and its English messages of tests' V3 samples; written by the benchmark module's Golden. Do not edit.
+v3 extras.luhn 0 invalid # Chars A79927398713
+v3 extras.luhn 1 valid # String "79927398713"
+v3 extras.luhn 2 invalid # Chars 79927398714
+v3 extras.luhnIgnore 0 valid # Chars A79927398713
+v3 extras.luhnRange 0 valid # String "123-7992739871-3"
+v3 extras.luhnRangeCheckDigit 0 valid # String "123-7992739871-3-456"
+v3 extras.mod10 0 invalid # Chars A79927398712
+v3 extras.mod10 1 valid # String "79927398712"
+v3 extras.mod10 2 invalid # Chars 79927398713
+v3 extras.mod10Ignore 0 valid # Chars A79927398712
+v3 extras.mod10Ignore 1 valid # Chars 4 007630 00011 6
+v3 extras.mod10Ignore 2 valid # Chars 1 234567 89012 8
+v3 extras.mod10Ignore 3 valid # Chars 0 40 07630 00011 6
+v3 extras.mod10Ignore 4 valid # Chars 3 07 12345 00001 0
+v3 extras.mod10Ignore 5 valid # Chars 978-85-61411-03-9
+v3 extras.mod10Ignore 6 valid # Chars 978-1-4302-1957-6
+v3 extras.mod10Range 0 valid # String "xxx-7992739871-x"
+v3 extras.mod10RangeExplicit 0 valid # String "xxx-799273987-x1x"
+v3 extras.mod10RangeCheckDigit 0 valid # String "123-7992739871-2-456"
+v3 extras.mod10Ean128 0 valid # Chars (01) 1 23 45678 90123 1
+v3 extras.mod10Identcode 0 valid # Chars 56.310 243.031 3
+v3 extras.mod10Programmatic 0 valid # String "P-79927398712"
+v3 extras.mod11 0 invalid # Chars Z54679542616
+v3 extras.mod11Ignore 0 valid # Chars Z54679542616
+v3 extras.mod11Ignore 1 valid # String "23322023583"
+v3 extras.mod11Ignore 2 valid # String "378.796.950-01"
+v3 extras.mod11Ignore 3 valid # String "331.814.296-43"
+v3 extras.mod11Ignore 4 invalid # String "23322023584"
+v3 extras.mod11Ignore 5 invalid # String "378.796.950-02"
+v3 extras.mod11Ignore 6 invalid # String "331.814.296-52"
+v3 extras.mod11IgnoreCharCheckDigit 0 valid # String "123-456-789-X"
+v3 extras.mod11Chars 0 valid # String "123456Z"
+v3 extras.mod11Chars 1 valid # String "1234575X"
+v3 extras.mod11Chars 2 invalid # String "123458Z"
+v3 extras.mod11Chars 3 invalid # String "1234557X"
+v3 extras.mod11CharsReverse 0 valid # String "059697873Z"
+v3 extras.mod11CharsReverse 1 valid # String "5754321X"
+v3 extras.mod11CharsReverse 2 invalid # String "378796950Z"
+v3 extras.mod11CharsReverse 3 invalid # String "1234557X"
+v3 extras.mod11Programmatic 0 valid # String "123-456-789-P"
+v3 extras.creditCard 0 invalid # String "1234567890123456"
+v3 extras.creditCard 1 invalid # Chars 1234567890123456
+v3 extras.creditCard 2 valid # String "541234567890125"
+v3 extras.creditCard 3 valid # Chars 541234567890125
+v3 extras.creditCard 4 valid # String "5105105105105100"
+v3 extras.creditCard 5 valid # null
+v3 extras.creditCard 6 invalid # String "text not numbers"
+v3 extras.creditCardNonDigits 0 valid # String "5412 3456 7890 125"
+v3 extras.creditCardNonDigits 1 valid # String "5412-3456-7890-125"
+v3 extras.ean13 0 invalid # String "12345678910"
+v3 extras.ean13 1 invalid # String "123456789101112"
+v3 extras.ean13 2 invalid # String "1234567891011"
+v3 extras.ean13 3 valid # String "4006381333931"
+v3 extras.ean13 4 invalid # String "1234567891011"
+v3 extras.ean13 5 valid # String "4006381333931"
+v3 extras.ean8 0 invalid # String "1234567"
+v3 extras.ean8 1 invalid # String "123456789"
+v3 extras.ean8 2 invalid # String "12345678"
+v3 extras.ean8 3 valid # String "73513537"
+v3 extras.ean8 4 invalid # String "12345678"
+v3 extras.ean8 5 valid # String "40123455"
+v3 extras.isbn10 0 valid # null
+v3 extras.isbn10 1 valid # String "99921-58-10-7"
+v3 extras.isbn10 2 valid # String "9971-5-0210-0"
+v3 extras.isbn10 3 valid # String "960-425-059-0"
+v3 extras.isbn10 4 valid # String "80-902734-1-6"
+v3 extras.isbn10 5 valid # String "0-9752298-0-X"
+v3 extras.isbn10 6 valid # String "0-85131-041-9"
+v3 extras.isbn10 7 valid # String "0-684-84328-5"
+v3 extras.isbn10 8 valid # String "1-84356-028-3"
+v3 extras.isbn10 9 valid # String "3-598-21500-2"
+v3 extras.isbn10 10 valid # String "3-598-21501-0"
+v3 extras.isbn10 11 valid # String "3-598-21502-9"
+v3 extras.isbn10 12 valid # String "3-598-21503-7"
+v3 extras.isbn10 13 valid # String "3-598-21504-5"
+v3 extras.isbn10 14 valid # String "3-598-21505-3"
+v3 extras.isbn10 15 valid # String "3-598-21506-1"
+v3 extras.isbn10 16 valid # String "3-598-21507-X"
+v3 extras.isbn10 17 valid # String "3-598-21508-8"
+v3 extras.isbn10 18 valid # String "3-598-21509-6"
+v3 extras.isbn10 19 valid # String "3-598-21510-X"
+v3 extras.isbn10 20 valid # String "3-598-21511-8"
+v3 extras.isbn10 21 valid # String "3-598-21512-6"
+v3 extras.isbn10 22 valid # String "3-598-21513-4"
+v3 extras.isbn10 23 valid # String "3-598-21514-2"
+v3 extras.isbn10 24 valid # String "3-598-21515-0"
+v3 extras.isbn10 25 valid # String "3-598-21516-9"
+v3 extras.isbn10 26 valid # String "3-598-21517-7"
+v3 extras.isbn10 27 valid # String "3-598-21518-5"
+v3 extras.isbn10 28 valid # String "3-598-21519-3"
+v3 extras.isbn10 29 valid # String "3-598-21520-7"
+v3 extras.isbn10 30 valid # String "3-598-21521-5"
+v3 extras.isbn10 31 valid # String "3-598-21522-3"
+v3 extras.isbn10 32 valid # String "3-598-21523-1"
+v3 extras.isbn10 33 valid # String "3-598-21524-X"
+v3 extras.isbn10 34 valid # String "3-598-21525-8"
+v3 extras.isbn10 35 valid # String "3-598-21526-6"
+v3 extras.isbn10 36 valid # String "3-598-21527-4"
+v3 extras.isbn10 37 valid # String "3-598-21528-2"
+v3 extras.isbn10 38 valid # String "3-598-21529-0"
+v3 extras.isbn10 39 valid # String "3-598-21530-4"
+v3 extras.isbn10 40 valid # String "3-598-21531-2"
+v3 extras.isbn10 41 valid # String "3-598-21532-0"
+v3 extras.isbn10 42 valid # String "3-598-21533-9"
+v3 extras.isbn10 43 valid # String "3-598-21534-7"
+v3 extras.isbn10 44 valid # String "3-598-21535-5"
+v3 extras.isbn10 45 valid # String "3-598-21536-3"
+v3 extras.isbn10 46 valid # String "3-598-21537-1"
+v3 extras.isbn10 47 valid # String "3-598-21538-X"
+v3 extras.isbn10 48 valid # String "3-598-21539-8"
+v3 extras.isbn10 49 valid # String "3-598-21540-1"
+v3 extras.isbn10 50 valid # String "3-598-21541-X"
+v3 extras.isbn10 51 valid # String "3-598-21542-8"
+v3 extras.isbn10 52 valid # String "3-598-21543-6"
+v3 extras.isbn10 53 valid # String "3-598-21544-4"
+v3 extras.isbn10 54 valid # String "3-598-21545-2"
+v3 extras.isbn10 55 valid # String "3-598-21546-0"
+v3 extras.isbn10 56 valid # String "3-598-21547-9"
+v3 extras.isbn10 57 valid # String "3-598-21548-7"
+v3 extras.isbn10 58 valid # String "3-598-21549-5"
+v3 extras.isbn10 59 valid # String "3-598-21550-9"
+v3 extras.isbn10 60 valid # String "3-598-21551-7"
+v3 extras.isbn10 61 valid # String "3-598-21552-5"
+v3 extras.isbn10 62 valid # String "3-598-21553-3"
+v3 extras.isbn10 63 valid # String "3-598-21554-1"
+v3 extras.isbn10 64 valid # String "3-598-21555-X"
+v3 extras.isbn10 65 valid # String "3-598-21556-8"
+v3 extras.isbn10 66 valid # String "3-598-21557-6"
+v3 extras.isbn10 67 valid # String "3-598-21558-4"
+v3 extras.isbn10 68 valid # String "3-598-21559-2"
+v3 extras.isbn10 69 valid # String "3-598-21560-6"
+v3 extras.isbn10 70 valid # String "3-598-21561-4"
+v3 extras.isbn10 71 valid # String "3-598-21562-2"
+v3 extras.isbn10 72 valid # String "3-598-21563-0"
+v3 extras.isbn10 73 valid # String "3-598-21564-9"
+v3 extras.isbn10 74 valid # String "3-598-21565-7"
+v3 extras.isbn10 75 valid # String "3-598-21566-5"
+v3 extras.isbn10 76 valid # String "3-598-21567-3"
+v3 extras.isbn10 77 valid # String "3-598-21568-1"
+v3 extras.isbn10 78 valid # String "3-598-21569-X"
+v3 extras.isbn10 79 valid # String "3-598-21570-3"
+v3 extras.isbn10 80 valid # String "3-598-21571-1"
+v3 extras.isbn10 81 valid # String "3-598-21572-X"
+v3 extras.isbn10 82 valid # String "3-598-21573-8"
+v3 extras.isbn10 83 valid # String "3-598-21574-6"
+v3 extras.isbn10 84 valid # String "3-598-21575-4"
+v3 extras.isbn10 85 valid # String "3-598-21576-2"
+v3 extras.isbn10 86 valid # String "3-598-21577-0"
+v3 extras.isbn10 87 valid # String "3-598-21578-9"
+v3 extras.isbn10 88 valid # String "3-598-21579-7"
+v3 extras.isbn10 89 valid # String "3-598-21580-0"
+v3 extras.isbn10 90 valid # String "3-598-21581-9"
+v3 extras.isbn10 91 valid # String "3-598-21582-7"
+v3 extras.isbn10 92 valid # String "3-598-21583-5"
+v3 extras.isbn10 93 valid # String "3-598-21584-3"
+v3 extras.isbn10 94 valid # String "3-598-21585-1"
+v3 extras.isbn10 95 valid # String "3-598-21586-X"
+v3 extras.isbn10 96 valid # String "3-598-21587-8"
+v3 extras.isbn10 97 valid # String "3-598-21588-6"
+v3 extras.isbn10 98 valid # String "3-598-21589-4"
+v3 extras.isbn10 99 valid # String "3-598-21590-8"
+v3 extras.isbn10 100 valid # String "3-598-21591-6"
+v3 extras.isbn10 101 valid # String "3-598-21592-4"
+v3 extras.isbn10 102 valid # String "3-598-21593-2"
+v3 extras.isbn10 103 valid # String "3-598-21594-0"
+v3 extras.isbn10 104 valid # String "3-598-21595-9"
+v3 extras.isbn10 105 valid # String "3-598-21596-7"
+v3 extras.isbn10 106 valid # String "3-598-21597-5"
+v3 extras.isbn10 107 valid # String "3-598-21598-3"
+v3 extras.isbn10 108 valid # String "3-598-21599-1"
+v3 extras.isbn10 109 invalid # String "99921-58-10-8"
+v3 extras.isbn10 110 invalid # String "9971-5-0210-1"
+v3 extras.isbn10 111 invalid # String "960-425-059-2"
+v3 extras.isbn10 112 invalid # String "80-902734-1-8"
+v3 extras.isbn10 113 invalid # String "0-9752298-0-3"
+v3 extras.isbn10 114 invalid # String "0-85131-041-X"
+v3 extras.isbn10 115 invalid # String "0-684-84328-7"
+v3 extras.isbn10 116 invalid # String "1-84356-028-1"
+v3 extras.isbn10 117 invalid # String ""
+v3 extras.isbn10 118 invalid # String "978-0-5"
+v3 extras.isbn10 119 invalid # String "978-0-55555555555555"
+v3 extras.isbn13 0 valid # null
+v3 extras.isbn13 1 valid # String "978-123-456-789-7"
+v3 extras.isbn13 2 valid # String "978-91-983989-1-5"
+v3 extras.isbn13 3 valid # String "978-988-785-411-1"
+v3 extras.isbn13 4 valid # String "978-1-56619-909-4"
+v3 extras.isbn13 5 valid # String "978-1-4028-9462-6"
+v3 extras.isbn13 6 valid # String "978-0-85131-041-1"
+v3 extras.isbn13 7 valid # String "978-0-684-84328-5"
+v3 extras.isbn13 8 valid # String "978-1-84356-028-9"
+v3 extras.isbn13 9 valid # String "978-0-54560-495-6"
+v3 extras.isbn13 10 valid # String "978-3-598-21500-1"
+v3 extras.isbn13 11 valid # String "978-3-598-21501-8"
+v3 extras.isbn13 12 valid # String "978-3-598-21502-5"
+v3 extras.isbn13 13 valid # String "978-3-598-21503-2"
+v3 extras.isbn13 14 valid # String "978-3-598-21504-9"
+v3 extras.isbn13 15 valid # String "978-3-598-21505-6"
+v3 extras.isbn13 16 valid # String "978-3-598-21506-3"
+v3 extras.isbn13 17 valid # String "978-3-598-21507-0"
+v3 extras.isbn13 18 valid # String "978-3-598-21508-7"
+v3 extras.isbn13 19 valid # String "978-3-598-21509-4"
+v3 extras.isbn13 20 valid # String "978-3-598-21510-0"
+v3 extras.isbn13 21 valid # String "978-3-598-21511-7"
+v3 extras.isbn13 22 valid # String "978-3-598-21512-4"
+v3 extras.isbn13 23 valid # String "978-3-598-21513-1"
+v3 extras.isbn13 24 valid # String "978-3-598-21514-8"
+v3 extras.isbn13 25 valid # String "978-3-598-21515-5"
+v3 extras.isbn13 26 valid # String "978-3-598-21516-2"
+v3 extras.isbn13 27 valid # String "978-3-598-21517-9"
+v3 extras.isbn13 28 valid # String "978-3-598-21518-6"
+v3 extras.isbn13 29 valid # String "978-3-598-21519-3"
+v3 extras.isbn13 30 valid # String "978-3-598-21520-9"
+v3 extras.isbn13 31 valid # String "978-3-598-21521-6"
+v3 extras.isbn13 32 valid # String "978-3-598-21522-3"
+v3 extras.isbn13 33 valid # String "978-3-598-21523-0"
+v3 extras.isbn13 34 valid # String "978-3-598-21524-7"
+v3 extras.isbn13 35 valid # String "978-3-598-21525-4"
+v3 extras.isbn13 36 valid # String "978-3-598-21526-1"
+v3 extras.isbn13 37 valid # String "978-3-598-21527-8"
+v3 extras.isbn13 38 valid # String "978-3-598-21528-5"
+v3 extras.isbn13 39 valid # String "978-3-598-21529-2"
+v3 extras.isbn13 40 valid # String "978-3-598-21530-8"
+v3 extras.isbn13 41 valid # String "978-3-598-21531-5"
+v3 extras.isbn13 42 valid # String "978-3-598-21532-2"
+v3 extras.isbn13 43 valid # String "978-3-598-21533-9"
+v3 extras.isbn13 44 valid # String "978-3-598-21534-6"
+v3 extras.isbn13 45 valid # String "978-3-598-21535-3"
+v3 extras.isbn13 46 valid # String "978-3-598-21536-0"
+v3 extras.isbn13 47 valid # String "978-3-598-21537-7"
+v3 extras.isbn13 48 valid # String "978-3-598-21538-4"
+v3 extras.isbn13 49 valid # String "978-3-598-21539-1"
+v3 extras.isbn13 50 valid # String "978-3-598-21540-7"
+v3 extras.isbn13 51 valid # String "978-3-598-21541-4"
+v3 extras.isbn13 52 valid # String "978-3-598-21542-1"
+v3 extras.isbn13 53 valid # String "978-3-598-21543-8"
+v3 extras.isbn13 54 valid # String "978-3-598-21544-5"
+v3 extras.isbn13 55 valid # String "978-3-598-21545-2"
+v3 extras.isbn13 56 valid # String "978-3-598-21546-9"
+v3 extras.isbn13 57 valid # String "978-3-598-21547-6"
+v3 extras.isbn13 58 valid # String "978-3-598-21548-3"
+v3 extras.isbn13 59 valid # String "978-3-598-21549-0"
+v3 extras.isbn13 60 valid # String "978-3-598-21550-6"
+v3 extras.isbn13 61 valid # String "978-3-598-21551-3"
+v3 extras.isbn13 62 valid # String "978-3-598-21552-0"
+v3 extras.isbn13 63 valid # String "978-3-598-21553-7"
+v3 extras.isbn13 64 valid # String "978-3-598-21554-4"
+v3 extras.isbn13 65 valid # String "978-3-598-21555-1"
+v3 extras.isbn13 66 valid # String "978-3-598-21556-8"
+v3 extras.isbn13 67 valid # String "978-3-598-21557-5"
+v3 extras.isbn13 68 valid # String "978-3-598-21558-2"
+v3 extras.isbn13 69 valid # String "978-3-598-21559-9"
+v3 extras.isbn13 70 valid # String "978-3-598-21560-5"
+v3 extras.isbn13 71 valid # String "978-3-598-21561-2"
+v3 extras.isbn13 72 valid # String "978-3-598-21562-9"
+v3 extras.isbn13 73 valid # String "978-3-598-21563-6"
+v3 extras.isbn13 74 valid # String "978-3-598-21564-3"
+v3 extras.isbn13 75 valid # String "978-3-598-21565-0"
+v3 extras.isbn13 76 valid # String "978-3-598-21566-7"
+v3 extras.isbn13 77 valid # String "978-3-598-21567-4"
+v3 extras.isbn13 78 valid # String "978-3-598-21568-1"
+v3 extras.isbn13 79 valid # String "978-3-598-21569-8"
+v3 extras.isbn13 80 valid # String "978-3-598-21570-4"
+v3 extras.isbn13 81 valid # String "978-3-598-21571-1"
+v3 extras.isbn13 82 valid # String "978-3-598-21572-8"
+v3 extras.isbn13 83 valid # String "978-3-598-21573-5"
+v3 extras.isbn13 84 valid # String "978-3-598-21574-2"
+v3 extras.isbn13 85 valid # String "978-3-598-21575-9"
+v3 extras.isbn13 86 valid # String "978-3-598-21576-6"
+v3 extras.isbn13 87 valid # String "978-3-598-21577-3"
+v3 extras.isbn13 88 valid # String "978-3-598-21578-0"
+v3 extras.isbn13 89 valid # String "978-3-598-21579-7"
+v3 extras.isbn13 90 valid # String "978-3-598-21580-3"
+v3 extras.isbn13 91 valid # String "978-3-598-21581-0"
+v3 extras.isbn13 92 valid # String "978-3-598-21582-7"
+v3 extras.isbn13 93 valid # String "978-3-598-21583-4"
+v3 extras.isbn13 94 valid # String "978-3-598-21584-1"
+v3 extras.isbn13 95 valid # String "978-3-598-21585-8"
+v3 extras.isbn13 96 valid # String "978-3-598-21586-5"
+v3 extras.isbn13 97 valid # String "978-3-598-21587-2"
+v3 extras.isbn13 98 valid # String "978-3-598-21588-9"
+v3 extras.isbn13 99 valid # String "978-3-598-21589-6"
+v3 extras.isbn13 100 valid # String "978-3-598-21590-2"
+v3 extras.isbn13 101 valid # String "978-3-598-21591-9"
+v3 extras.isbn13 102 valid # String "978-3-598-21592-6"
+v3 extras.isbn13 103 valid # String "978-3-598-21593-3"
+v3 extras.isbn13 104 valid # String "978-3-598-21594-0"
+v3 extras.isbn13 105 valid # String "978-3-598-21595-7"
+v3 extras.isbn13 106 valid # String "978-3-598-21596-4"
+v3 extras.isbn13 107 valid # String "978-3-598-21597-1"
+v3 extras.isbn13 108 valid # String "978-3-598-21598-8"
+v3 extras.isbn13 109 valid # String "978-3-598-21599-5"
+v3 extras.isbn13 110 invalid # String "978-123-456-789-6"
+v3 extras.isbn13 111 invalid # String "978-91-983989-1-4"
+v3 extras.isbn13 112 invalid # String "978-988-785-411-2"
+v3 extras.isbn13 113 invalid # String "978-1-56619-909-1"
+v3 extras.isbn13 114 invalid # String "978-1-4028-9462-0"
+v3 extras.isbn13 115 invalid # String "978-0-85131-041-5"
+v3 extras.isbn13 116 invalid # String "978-0-684-84328-1"
+v3 extras.isbn13 117 invalid # String "978-1-84356-028-1"
+v3 extras.isbn13 118 invalid # String "978-0-54560-495-4"
+v3 extras.isbn13 119 invalid # String ""
+v3 extras.isbn13 120 invalid # String "978-0-54560-4"
+v3 extras.isbn13 121 invalid # String "978-0-55555555555555"
+v3 extras.isbn13 122 valid # String "978-0-54560-495-6"
+v3 extras.isbn13 123 invalid # String "978-0-54560-495-7"
+v3 extras.isbnAny 0 valid # null
+v3 extras.isbnAny 1 valid # String "99921-58-10-7"
+v3 extras.isbnAny 2 valid # String "9971-5-0210-0"
+v3 extras.isbnAny 3 valid # String "960-425-059-0"
+v3 extras.isbnAny 4 valid # String "80-902734-1-6"
+v3 extras.isbnAny 5 valid # String "0-9752298-0-X"
+v3 extras.isbnAny 6 valid # String "978-123-456-789-7"
+v3 extras.isbnAny 7 valid # String "978-91-983989-1-5"
+v3 extras.isbnAny 8 valid # String "978-988-785-411-1"
+v3 extras.isbnAny 9 valid # String "978-1-56619-909-4"
+v3 extras.isbnAny 10 valid # String "978-1-4028-9462-6"
+v3 extras.isbnAny 11 valid # String "978-0-85131-041-1"
+v3 extras.isbnAny 12 invalid # String "978-0-85131-041-0"
+v3 extras.isbnAny 13 invalid # String "80-902734-1-8"
+v3 extras.isbnAny 14 invalid # String "978-0-85131-0401-0"
+v3 extras.isbnAny 15 invalid # String "80-902734-10-8"
+v3 extras.isbnAny 16 invalid # String "978-0-85"
+v3 extras.isbnAny 17 invalid # String "80-902734-1-877777"
+v3 extras.isbnAny 18 invalid # String "978-0-85131-0401-00074"
+v3 extras.isbnAny 19 invalid # String "80-902734-1"
+v3 mail.email 0 valid # String ""
+v3 mail.email 1 valid # null
+v3 mail.email 2 valid # String "emmanuel@hibernate.org"
+v3 mail.email 3 valid # String "emmanuel@hibernate"
+v3 mail.email 4 valid # String "emma-n_uel@hibernate"
+v3 mail.email 5 valid # String "emma+nuel@hibernate.org"
+v3 mail.email 6 valid # String "emma=nuel@hibernate.org"
+v3 mail.email 7 valid # String "emmanuel@[123.12.2.11]"
+v3 mail.email 8 valid # String "*@example.net"
+v3 mail.email 9 valid # String "fred&barny@example.com"
+v3 mail.email 10 valid # String "---@example.com"
+v3 mail.email 11 valid # String "foo-bar@example.net"
+v3 mail.email 12 valid # String "mailbox.sub1.sub2@this-domain"
+v3 mail.email 13 valid # String "prettyandsimple@example.com"
+v3 mail.email 14 valid # String "very.common@example.com"
+v3 mail.email 15 valid # String "disposable.style.email.with+symbol@example.com"
+v3 mail.email 16 valid # String "other.email-with-dash@example.com"
+v3 mail.email 17 valid # String "x@example.com"
+v3 mail.email 18 valid # String "\"much.more unusual\"@example.com"
+v3 mail.email 19 valid # String "\"very.unusual.@.unusual.com\"@example.com"
+v3 mail.email 20 valid # String "\"very.(),:;<>[]\\\".VERY.\\\"very@\\\\ \\\"very\\\".unusual\"@strange.example.com"
+v3 mail.email 21 valid # String "\"some \".\" strange \".\" part*:; \"@strange.example.com"
+v3 mail.email 22 valid # String "example-indeed@strange-example.com"
+v3 mail.email 23 valid # String "admin@mailserver1"
+v3 mail.email 24 valid # String "#!$%&'*+-/=?^_`{}|~@example.org"
+v3 mail.email 25 valid # String "\"()<>[]:,;@\\\"!#$%&'-/=?^_`{}| ~.a\"@example.org"
+v3 mail.email 26 valid # String "\" \"@example.org"
+v3 mail.email 27 valid # String "example@localhost"
+v3 mail.email 28 valid # String "example@s.solutions"
+v3 mail.email 29 valid # String "user@localserver"
+v3 mail.email 30 valid # String "user@tt"
+v3 mail.email 31 valid # String "user@[IPv6:2001:DB8::1]"
+v3 mail.email 32 valid # String "xn--80ahgue5b@xn--p-8sbkgc5ag7bhce.xn--ba-lmcq"
+v3 mail.email 33 valid # String "nothing@xn--fken-gra.no"
+v3 mail.email 34 invalid # String "emmanuel.hibernate.org"
+v3 mail.email 35 invalid # String "emma nuel@hibernate.org"
+v3 mail.email 36 invalid # String "emma(nuel@hibernate.org"
+v3 mail.email 37 invalid # String "emmanuel@"
+v3 mail.email 38 invalid # String "emma\u000anuel@hibernate.org"
+v3 mail.email 39 invalid # String "emma@nuel@hibernate.org"
+v3 mail.email 40 invalid # String "emma@nuel@.hibernate.org"
+v3 mail.email 41 invalid # String "Just a string"
+v3 mail.email 42 invalid # String "string"
+v3 mail.email 43 invalid # String "me@"
+v3 mail.email 44 invalid # String "@example.com"
+v3 mail.email 45 invalid # String "me.@example.com"
+v3 mail.email 46 invalid # String ".me@example.com"
+v3 mail.email 47 invalid # String "me@example..com"
+v3 mail.email 48 invalid # String "me\\@example.com"
+v3 mail.email 49 invalid # String "Abc.example.com"
+v3 mail.email 50 invalid # String "A@b@c@example.com"
+v3 mail.email 51 invalid # String "a\"b(c)d,e:f;g<h>i[j\\k]l@example.com"
+v3 mail.email 52 invalid # String "just\"not\"right@example.com"
+v3 mail.email 53 invalid # String "this is\"not\\allowed@example.com"
+v3 mail.email 54 invalid # String "this\\ still\\\"not\\\\allowed@example.com"
+v3 mail.email 55 invalid # String "john..doe@example.com"
+v3 mail.email 56 invalid # String "john.doe@example..com"
+v3 mail.email 57 valid # String "Test^Email@example.com"
+v3 mail.email 58 valid # Chars emmanuel@hibernate.org
+v3 mail.email 59 invalid # Chars @example.com
+v3 mail.email 60 valid # String "myname@\u00f6stereich.at"
+v3 mail.email 61 valid # String "\u03b8\u03c3\u03b5\u03c1@\u03b5\u03c7\u03b1\u03bc\u03c0\u03bb\u03b5.\u03c8\u03bf\u03bc"
+v3 mail.email 62 invalid # String "\u03b8\u03c3\u03b5\u03c1.\u03b5\u03c7\u03b1\u03bc\u03c0\u03bb\u03b5.\u03c8\u03bf\u03bc"
+v3 mail.email 63 valid # String "hardy@hibernate.org"
+v3 mail.emailNoOrg 0 invalid # String "hardy@hibernate.org"
+v3 mail.emailNoOrg 1 invalid # String "hardy@hibernate.org"
+v3 mail.email 64 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@hibernate.org"
+v3 mail.email 65 invalid # String "validation@hibernate.com@"
+v3 mail.email 66 invalid # String "validation@hibernate.com@@"
+v3 mail.email 67 invalid # String "validation@hibernate.com@@@"
+v3 mail.email 68 valid # String "a@foo.com"
+v3 mail.email 69 valid # String "aa@foo.com"
+v3 mail.email 70 valid # String "aaa@foo.com"
+v3 mail.email 71 valid # String "aaaa@foo.com"
+v3 mail.email 72 valid # String "aaaaa@foo.com"
+v3 mail.email 73 valid # String "aaaaaa@foo.com"
+v3 mail.email 74 valid # String "aaaaaaa@foo.com"
+v3 mail.email 75 valid # String "aaaaaaaa@foo.com"
+v3 mail.email 76 valid # String "aaaaaaaaa@foo.com"
+v3 mail.email 77 valid # String "aaaaaaaaaa@foo.com"
+v3 mail.email 78 valid # String "aaaaaaaaaaa@foo.com"
+v3 mail.email 79 valid # String "aaaaaaaaaaaa@foo.com"
+v3 mail.email 80 valid # String "aaaaaaaaaaaaa@foo.com"
+v3 mail.email 81 valid # String "aaaaaaaaaaaaaa@foo.com"
+v3 mail.email 82 valid # String "aaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 83 valid # String "aaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 84 valid # String "aaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 85 valid # String "aaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 86 valid # String "aaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 87 valid # String "aaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 88 valid # String "aaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 89 valid # String "aaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 90 valid # String "aaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 91 valid # String "aaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 92 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 93 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 94 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 95 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 96 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 97 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 98 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 99 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 100 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 101 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 102 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 103 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 104 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 105 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 106 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 107 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 108 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 109 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 110 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 111 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 112 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 113 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 114 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 115 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 116 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 117 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 118 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 119 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 120 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 121 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 122 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 123 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 124 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 125 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 126 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 127 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 128 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 129 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 130 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 131 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 132 invalid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@foo.com"
+v3 mail.email 133 valid # String "foo@a.com"
+v3 mail.email 134 valid # String "foo@aa.com"
+v3 mail.email 135 valid # String "foo@aaa.com"
+v3 mail.email 136 valid # String "foo@aaaa.com"
+v3 mail.email 137 valid # String "foo@aaaaa.com"
+v3 mail.email 138 valid # String "foo@aaaaaa.com"
+v3 mail.email 139 valid # String "foo@aaaaaaa.com"
+v3 mail.email 140 valid # String "foo@aaaaaaaa.com"
+v3 mail.email 141 valid # String "foo@aaaaaaaaa.com"
+v3 mail.email 142 valid # String "foo@aaaaaaaaaa.com"
+v3 mail.email 143 valid # String "foo@aaaaaaaaaaa.com"
+v3 mail.email 144 valid # String "foo@aaaaaaaaaaaa.com"
+v3 mail.email 145 valid # String "foo@aaaaaaaaaaaaa.com"
+v3 mail.email 146 valid # String "foo@aaaaaaaaaaaaaa.com"
+v3 mail.email 147 valid # String "foo@aaaaaaaaaaaaaaa.com"
+v3 mail.email 148 valid # String "foo@aaaaaaaaaaaaaaaa.com"
+v3 mail.email 149 valid # String "foo@aaaaaaaaaaaaaaaaa.com"
+v3 mail.email 150 valid # String "foo@aaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 151 valid # String "foo@aaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 152 valid # String "foo@aaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 153 valid # String "foo@aaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 154 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 155 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 156 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 157 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 158 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 159 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 160 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 161 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 162 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 163 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 164 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 165 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 166 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.com"
+v3 mail.email 167 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aa.com"
+v3 mail.email 168 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaa.com"
+v3 mail.email 169 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa.com"
+v3 mail.email 170 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaa.com"
+v3 mail.email 171 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa.com"
+v3 mail.email 172 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaa.com"
+v3 mail.email 173 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaa.com"
+v3 mail.email 174 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaa.com"
+v3 mail.email 175 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaa.com"
+v3 mail.email 176 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaa.com"
+v3 mail.email 177 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaa.com"
+v3 mail.email 178 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaa.com"
+v3 mail.email 179 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaa.com"
+v3 mail.email 180 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaa.com"
+v3 mail.email 181 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaa.com"
+v3 mail.email 182 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaa.com"
+v3 mail.email 183 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 184 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 185 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 186 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 187 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 188 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 189 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 190 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 191 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 192 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 193 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 194 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 195 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 196 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 197 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 198 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.com"
+v3 mail.email 199 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aa.com"
+v3 mail.email 200 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaa.com"
+v3 mail.email 201 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa.com"
+v3 mail.email 202 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaa.com"
+v3 mail.email 203 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa.com"
+v3 mail.email 204 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaa.com"
+v3 mail.email 205 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaa.com"
+v3 mail.email 206 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaa.com"
+v3 mail.email 207 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaa.com"
+v3 mail.email 208 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaa.com"
+v3 mail.email 209 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaa.com"
+v3 mail.email 210 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaa.com"
+v3 mail.email 211 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaa.com"
+v3 mail.email 212 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaa.com"
+v3 mail.email 213 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaa.com"
+v3 mail.email 214 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaa.com"
+v3 mail.email 215 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 216 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 217 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 218 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 219 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 220 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 221 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 222 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 223 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 224 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 225 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 226 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 227 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 228 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 229 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 230 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.com"
+v3 mail.email 231 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aa.com"
+v3 mail.email 232 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaa.com"
+v3 mail.email 233 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa.com"
+v3 mail.email 234 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaa.com"
+v3 mail.email 235 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa.com"
+v3 mail.email 236 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaa.com"
+v3 mail.email 237 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaa.com"
+v3 mail.email 238 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaa.com"
+v3 mail.email 239 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaa.com"
+v3 mail.email 240 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaa.com"
+v3 mail.email 241 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaa.com"
+v3 mail.email 242 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaa.com"
+v3 mail.email 243 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaa.com"
+v3 mail.email 244 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaa.com"
+v3 mail.email 245 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaa.com"
+v3 mail.email 246 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaa.com"
+v3 mail.email 247 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 248 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 249 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 250 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 251 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 252 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 253 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 254 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 255 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 256 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 257 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 258 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 259 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 260 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 261 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 262 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.com"
+v3 mail.email 263 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aa.com"
+v3 mail.email 264 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaa.com"
+v3 mail.email 265 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa.com"
+v3 mail.email 266 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaa.com"
+v3 mail.email 267 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa.com"
+v3 mail.email 268 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaa.com"
+v3 mail.email 269 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaa.com"
+v3 mail.email 270 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaa.com"
+v3 mail.email 271 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaa.com"
+v3 mail.email 272 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaa.com"
+v3 mail.email 273 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaa.com"
+v3 mail.email 274 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaa.com"
+v3 mail.email 275 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaa.com"
+v3 mail.email 276 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaa.com"
+v3 mail.email 277 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaa.com"
+v3 mail.email 278 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaa.com"
+v3 mail.email 279 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 280 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 281 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 282 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 283 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 284 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 285 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 286 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 287 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 288 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 289 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 290 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 291 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 292 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 293 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 294 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.com"
+v3 mail.email 295 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aa.com"
+v3 mail.email 296 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaa.com"
+v3 mail.email 297 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa.com"
+v3 mail.email 298 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaa.com"
+v3 mail.email 299 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa.com"
+v3 mail.email 300 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaa.com"
+v3 mail.email 301 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaa.com"
+v3 mail.email 302 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaa.com"
+v3 mail.email 303 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaa.com"
+v3 mail.email 304 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaa.com"
+v3 mail.email 305 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaa.com"
+v3 mail.email 306 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaa.com"
+v3 mail.email 307 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaa.com"
+v3 mail.email 308 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaa.com"
+v3 mail.email 309 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaa.com"
+v3 mail.email 310 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaa.com"
+v3 mail.email 311 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 312 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 313 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 314 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 315 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 316 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 317 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 318 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 319 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 320 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 321 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 322 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 323 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 324 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 325 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 326 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.com"
+v3 mail.email 327 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aa.com"
+v3 mail.email 328 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaa.com"
+v3 mail.email 329 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa.com"
+v3 mail.email 330 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaa.com"
+v3 mail.email 331 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa.com"
+v3 mail.email 332 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaa.com"
+v3 mail.email 333 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaa.com"
+v3 mail.email 334 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaa.com"
+v3 mail.email 335 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaa.com"
+v3 mail.email 336 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaa.com"
+v3 mail.email 337 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaa.com"
+v3 mail.email 338 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaa.com"
+v3 mail.email 339 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaa.com"
+v3 mail.email 340 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaa.com"
+v3 mail.email 341 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaa.com"
+v3 mail.email 342 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaa.com"
+v3 mail.email 343 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 344 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 345 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 346 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 347 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 348 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 349 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 350 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 351 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 352 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 353 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 354 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 355 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 356 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 357 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 358 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.com"
+v3 mail.email 359 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aa.com"
+v3 mail.email 360 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaa.com"
+v3 mail.email 361 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaa.com"
+v3 mail.email 362 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaa.com"
+v3 mail.email 363 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaa.com"
+v3 mail.email 364 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaa.com"
+v3 mail.email 365 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaa.com"
+v3 mail.email 366 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaa.com"
+v3 mail.email 367 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaa.com"
+v3 mail.email 368 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaa.com"
+v3 mail.email 369 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaa.com"
+v3 mail.email 370 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaa.com"
+v3 mail.email 371 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaa.com"
+v3 mail.email 372 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaa.com"
+v3 mail.email 373 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaa.com"
+v3 mail.email 374 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaa.com"
+v3 mail.email 375 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 376 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 377 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 378 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 379 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 380 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 381 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 382 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 383 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 384 valid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 385 invalid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 mail.email 386 invalid # String "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+v3 web.url 0 valid # null
+v3 web.url 1 valid # String "ftp://abc.de"
+v3 web.url 2 valid # String "http://foo.com/blah_blah"
+v3 web.url 3 valid # String "http://foo.com/blah_blah/"
+v3 web.url 4 valid # String "http://foo.com/blah_blah_(wikipedia)"
+v3 web.url 5 valid # String "http://foo.com/blah_blah_(wikipedia)_(again)"
+v3 web.url 6 valid # String "http://www.example.com/wpstyle/?p=364"
+v3 web.url 7 valid # String "https://www.example.com/foo/?bar=baz&inga=42&quux"
+v3 web.url 8 valid # String "http://\u272adf.ws/123"
+v3 web.url 9 valid # String "http://userid:password@example.com:8080"
+v3 web.url 10 valid # String "http://userid:password@example.com:8080/"
+v3 web.url 11 valid # String "http://userid@example.com"
+v3 web.url 12 valid # String "http://userid@example.com/"
+v3 web.url 13 valid # String "http://userid@example.com:8080"
+v3 web.url 14 valid # String "http://userid@example.com:8080/"
+v3 web.url 15 valid # String "http://userid:password@example.com"
+v3 web.url 16 valid # String "http://userid:password@example.com/"
+v3 web.url 17 valid # String "http://142.42.1.1/"
+v3 web.url 18 valid # String "http://142.42.1.1:8080/"
+v3 web.url 19 valid # String "http://\u27a1.ws/\u4a39"
+v3 web.url 20 valid # String "http://\u2318.ws"
+v3 web.url 21 valid # String "http://\u2318.ws/"
+v3 web.url 22 valid # String "http://foo.com/blah_(wikipedia)#cite-1"
+v3 web.url 23 valid # String "http://foo.com/blah_(wikipedia)_blah#cite-1"
+v3 web.url 24 valid # String "http://foo.com/unicode_(\u272a)_in_parens"
+v3 web.url 25 valid # String "http://foo.com/(something)?after=parens"
+v3 web.url 26 valid # String "http://\u263a.damowmow.com/"
+v3 web.url 27 valid # String "http://code.google.com/events/#&product=browser"
+v3 web.url 28 valid # String "http://j.mp"
+v3 web.url 29 valid # String "ftp://foo.bar/baz"
+v3 web.url 30 valid # String "http://foo.bar/?q=Test%20URL-encoded%20stuff"
+v3 web.url 31 valid # String "http://\u0645\u062b\u0627\u0644.\u0625\u062e\u062a\u0628\u0627\u0631"
+v3 web.url 32 valid # String "http://\u4f8b\u5b50.\u6d4b\u8bd5"
+v3 web.url 33 valid # String "http://\u0909\u0926\u093e\u0939\u0930\u0923.\u092a\u0930\u0940\u0915\u094d\u0937\u093e"
+v3 web.url 34 valid # String "http://-.~_!$&'()*+,;=:%40:80%2f::::::@example.com"
+v3 web.url 35 valid # String "http://1337.net"
+v3 web.url 36 valid # String "http://a.b-c.de"
+v3 web.url 37 valid # String "http://223.255.255.254"
+v3 web.url 38 valid # String "http://[2001:0db8:0a0b:12f0:0000:0000:0000:0001]"
+v3 web.url 39 valid # String "http://xn--80ahgue5b.xn--p-8sbkgc5ag7bhce.xn--ba-lmcq"
+v3 web.url 40 valid # String "http://xn--fken-gra.no"
+v3 web.url 41 valid # String "http://a.b--c.de/"
+v3 web.url 42 invalid # String "http"
+v3 web.url 43 invalid # String "ftp//abc.de"
+v3 web.url 44 invalid # String "//"
+v3 web.url 45 invalid # String "//a"
+v3 web.url 46 invalid # String "///"
+v3 web.url 47 invalid # String "///a"
+v3 web.url 48 invalid # String "foo.com"
+v3 web.url 49 invalid # String ":// should fail"
+v3 web.url 50 invalid # String "rdar://1234"
+v3 web.url 51 invalid # String "ftps://foo.bar/"
+v3 web.url 52 invalid # String "h://test"
+v3 web.url 53 invalid # String "http://"
+v3 web.url 54 valid # String "http://."
+v3 web.url 55 valid # String "http://.."
+v3 web.url 56 valid # String "http://../"
+v3 web.url 57 valid # String "http://?"
+v3 web.url 58 valid # String "http://??"
+v3 web.url 59 valid # String "http://??/"
+v3 web.url 60 valid # String "http://#"
+v3 web.url 61 invalid # String "http://##"
+v3 web.url 62 invalid # String "http://##/"
+v3 web.url 63 invalid # String "http://foo.bar?q=Spaces should be encoded"
+v3 web.url 64 valid # String "http:///a"
+v3 web.url 65 invalid # String "http:// shouldfail.com"
+v3 web.url 66 invalid # String "http://foo.bar/foo(bar)baz quux"
+v3 web.url 67 valid # String "http://-error-.invalid/"
+v3 web.url 68 valid # String "http://-a.b.co"
+v3 web.url 69 valid # String "http://a.b-.co"
+v3 web.url 70 valid # String "http://.www.foo.bar/"
+v3 web.url 71 valid # String "http://www.foo.bar./"
+v3 web.url 72 valid # String "http://.www.foo.bar./"
+v3 web.url 73 invalid # String "http://2001:0db8:0a0b:12f0:0000:0000:0000:0001"
+v3 web.url 74 invalid # Chars ftp//abc.de
+v3 web.url 75 valid # Chars ftp://abc.de
+v3 web.urlHttp 0 invalid # String "ftp://abc.de"
+v3 web.urlHttp 1 valid # String "http://abc.de"
+v3 web.urlFile 0 invalid # String "http://abc.de"
+v3 web.urlFile 1 valid # String "file://Users/foobar/tmp"
+v3 web.urlPort21 0 invalid # String "ftp://abc.de"
+v3 web.urlPort21 1 invalid # String "ftp://abc.de:1001"
+v3 web.urlPort21 2 valid # String "ftp://abc.de:21"
+v3 web.urlHost 0 invalid # String "http://fubar.com/this/is/foobar.html"
+v3 web.urlHost 1 valid # String "http://foobar.com/this/is/foobar.html"
+v3 web.urlAll 0 invalid # String "ftp://www.hibernate.org:80"
+v3 web.urlAll 1 invalid # String "http://www.hibernate.com:80"
+v3 web.urlAll 2 invalid # String "http://www.hibernate.org:81"
+v3 web.urlAll 3 valid # String "http://www.hibernate.org:80"
+v3 web.url 76 valid # String ""
+v3 web.urlRegexp 0 valid # String "http://my.domain.com/index.html"
+v3 web.urlRegexp 1 valid # String "http://my.domain.com/index.htm"
+v3 web.urlRegexp 2 invalid # String "http://my.domain.com/index"
+v3 web.urlRegexp 3 invalid # String "http://my.domain.com/index.asp"
+v3 web.urlRegexp 4 invalid # String "http://my.domain.com/index.HTML"
+v3 web.urlRegexpCaseInsensitive 0 valid # String "http://my.domain.com/index.html"
+v3 web.urlRegexpCaseInsensitive 1 valid # String "http://my.domain.com/index.htm"
+v3 web.urlRegexpCaseInsensitive 2 invalid # String "http://my.domain.com/index"
+v3 web.urlRegexpCaseInsensitive 3 invalid # String "http://my.domain.com/index.asp"
+v3 web.urlRegexpCaseInsensitive 4 valid # String "http://my.domain.com/index.HTML"
+v3 web.url 77 valid # String "http://hibernate.org"
+v3 web.url 78 valid # String "http:host.com"
+v3 durations.min100ns 0 valid # null
+v3 durations.min100ns 1 valid # Duration PT0.000001S
+v3 durations.min100ns 2 valid # Duration PT0.0000001S
+v3 durations.min100ns 3 valid # Duration PT1M40S
+v3 durations.min100ns 4 invalid # Duration PT0.00000001S
+v3 durations.min100nsExclusive 0 valid # null
+v3 durations.min100nsExclusive 1 valid # Duration PT0.000001S
+v3 durations.min100nsExclusive 2 invalid # Duration PT0.0000001S
+v3 durations.min100nsExclusive 3 valid # Duration PT1M40S
+v3 durations.min100nsExclusive 4 invalid # Duration PT0.00000001S
+v3 durations.min10s 0 valid # null
+v3 durations.min10s 1 valid # Duration PT11S
+v3 durations.min10s 2 invalid # Duration PT9S
+v3 durations.minAllExclusive 0 invalid # Duration PT24H
+v3 durations.minAllExclusive 1 valid # Duration PT48H
+v3 durations.max100ns 0 valid # null
+v3 durations.max100ns 1 valid # Duration PT0.00000001S
+v3 durations.max100ns 2 valid # Duration PT0.0000001S
+v3 durations.max100ns 3 invalid # Duration PT0.000000101S
+v3 durations.max100ns 4 invalid # Duration PT1M40S
+v3 durations.max100nsExclusive 0 valid # null
+v3 durations.max100nsExclusive 1 valid # Duration PT0.00000001S
+v3 durations.max100nsExclusive 2 invalid # Duration PT0.0000001S
+v3 durations.max100nsExclusive 3 invalid # Duration PT0.000000101S
+v3 durations.max100nsExclusive 4 invalid # Duration PT1M40S
+v3 durations.max10s 0 valid # null
+v3 durations.max10s 1 valid # Duration PT1S
+v3 durations.max10s 2 invalid # Duration PT11S
+v3 durations.maxAllExclusive 0 invalid # Duration PT48H
+v3 durations.maxAllExclusive 1 valid # Duration PT24H
+v3 future.hijrahDate@future 0 invalid # HijrahDate Hijrah-umalqura AH 1438-04-03
+v3 future.instant@future 0 invalid # Instant 2016-12-31T23:00:02Z
+v3 future.localDate@future 0 invalid # LocalDate 2017-01-01
+v3 future.localDateTime@future 0 invalid # LocalDateTime 2017-01-01T00:00:02
+v3 future.minguoDate@future 0 invalid # MinguoDate Minguo ROC 106-01-01
+v3 future.offsetDateTime@future 0 invalid # OffsetDateTime 2017-01-01T00:00:02+01:00
+v3 future.thaiBuddhistDate@future 0 invalid # ThaiBuddhistDate ThaiBuddhist BE 2560-01-01
+v3 future.year@future 0 invalid # Year 2017
+v3 future.yearMonth@future 0 invalid # YearMonth 2017-01
+v3 future.zonedDateTime@future 0 invalid # ZonedDateTime 2017-01-01T00:00:02+01:00[Europe/Berlin]
+v3 future.hijrahDate@future10s 0 valid # HijrahDate Hijrah-umalqura AH 1438-04-03
+v3 future.instant@future10s 0 valid # Instant 2016-12-31T23:00:02Z
+v3 future.localDate@future10s 0 valid # LocalDate 2017-01-01
+v3 future.localDateTime@future10s 0 valid # LocalDateTime 2017-01-01T00:00:02
+v3 future.minguoDate@future10s 0 valid # MinguoDate Minguo ROC 106-01-01
+v3 future.offsetDateTime@future10s 0 valid # OffsetDateTime 2017-01-01T00:00:02+01:00
+v3 future.thaiBuddhistDate@future10s 0 valid # ThaiBuddhistDate ThaiBuddhist BE 2560-01-01
+v3 future.year@future10s 0 valid # Year 2017
+v3 future.yearMonth@future10s 0 valid # YearMonth 2017-01
+v3 future.zonedDateTime@future10s 0 valid # ZonedDateTime 2017-01-01T00:00:02+01:00[Europe/Berlin]
+v3 futureOrPresent.hijrahDate@futureOrPresent 0 invalid # HijrahDate Hijrah-umalqura AH 1436-07-23
+v3 futureOrPresent.instant@futureOrPresent 0 invalid # Instant 2015-05-11T23:00:07Z
+v3 futureOrPresent.localDate@futureOrPresent 0 invalid # LocalDate 2015-05-12
+v3 futureOrPresent.localDateTime@futureOrPresent 0 invalid # LocalDateTime 2015-05-12T01:00:07
+v3 futureOrPresent.minguoDate@futureOrPresent 0 invalid # MinguoDate Minguo ROC 104-05-12
+v3 futureOrPresent.offsetDateTime@futureOrPresent 0 invalid # OffsetDateTime 2015-05-12T01:00:07+02:00
+v3 futureOrPresent.thaiBuddhistDate@futureOrPresent 0 invalid # ThaiBuddhistDate ThaiBuddhist BE 2558-05-12
+v3 futureOrPresent.year@futureOrPresent 0 invalid # Year 2015
+v3 futureOrPresent.yearMonth@futureOrPresent 0 invalid # YearMonth 2015-05
+v3 futureOrPresent.zonedDateTime@futureOrPresent 0 invalid # ZonedDateTime 2015-05-12T01:00:07+02:00[Europe/Berlin]
+v3 futureOrPresent.hijrahDate@futureOrPresent2y 0 valid # HijrahDate Hijrah-umalqura AH 1436-07-23
+v3 futureOrPresent.instant@futureOrPresent2y 0 valid # Instant 2015-05-11T23:00:07Z
+v3 futureOrPresent.localDate@futureOrPresent2y 0 valid # LocalDate 2015-05-12
+v3 futureOrPresent.localDateTime@futureOrPresent2y 0 valid # LocalDateTime 2015-05-12T01:00:07
+v3 futureOrPresent.minguoDate@futureOrPresent2y 0 valid # MinguoDate Minguo ROC 104-05-12
+v3 futureOrPresent.offsetDateTime@futureOrPresent2y 0 valid # OffsetDateTime 2015-05-12T01:00:07+02:00
+v3 futureOrPresent.thaiBuddhistDate@futureOrPresent2y 0 valid # ThaiBuddhistDate ThaiBuddhist BE 2558-05-12
+v3 futureOrPresent.year@futureOrPresent2y 0 valid # Year 2015
+v3 futureOrPresent.yearMonth@futureOrPresent2y 0 valid # YearMonth 2015-05
+v3 futureOrPresent.zonedDateTime@futureOrPresent2y 0 valid # ZonedDateTime 2015-05-12T01:00:07+02:00[Europe/Berlin]
+v3 past.hijrahDate@past 0 invalid # HijrahDate Hijrah-umalqura AH 1439-04-13
+v3 past.instant@past 0 invalid # Instant 2017-12-31T22:59:58Z
+v3 past.localDate@past 0 invalid # LocalDate 2017-12-31
+v3 past.localDateTime@past 0 invalid # LocalDateTime 2017-12-31T23:59:58
+v3 past.minguoDate@past 0 invalid # MinguoDate Minguo ROC 106-12-31
+v3 past.offsetDateTime@past 0 invalid # OffsetDateTime 2017-12-31T23:59:58+01:00
+v3 past.thaiBuddhistDate@past 0 invalid # ThaiBuddhistDate ThaiBuddhist BE 2560-12-31
+v3 past.year@past 0 invalid # Year 2017
+v3 past.yearMonth@past 0 invalid # YearMonth 2017-12
+v3 past.zonedDateTime@past 0 invalid # ZonedDateTime 2017-12-31T23:59:58+01:00[Europe/Berlin]
+v3 past.hijrahDate@past10s 0 valid # HijrahDate Hijrah-umalqura AH 1439-04-13
+v3 past.instant@past10s 0 valid # Instant 2017-12-31T22:59:58Z
+v3 past.localDate@past10s 0 valid # LocalDate 2017-12-31
+v3 past.localDateTime@past10s 0 valid # LocalDateTime 2017-12-31T23:59:58
+v3 past.minguoDate@past10s 0 valid # MinguoDate Minguo ROC 106-12-31
+v3 past.offsetDateTime@past10s 0 valid # OffsetDateTime 2017-12-31T23:59:58+01:00
+v3 past.thaiBuddhistDate@past10s 0 valid # ThaiBuddhistDate ThaiBuddhist BE 2560-12-31
+v3 past.year@past10s 0 valid # Year 2017
+v3 past.yearMonth@past10s 0 valid # YearMonth 2017-12
+v3 past.zonedDateTime@past10s 0 valid # ZonedDateTime 2017-12-31T23:59:58+01:00[Europe/Berlin]
+v3 pastOrPresent.hijrahDate@pastOrPresent 0 invalid # HijrahDate Hijrah-umalqura AH 1439-12-13
+v3 pastOrPresent.instant@pastOrPresent 0 invalid # Instant 2018-08-23T23:00:07Z
+v3 pastOrPresent.localDate@pastOrPresent 0 invalid # LocalDate 2018-08-24
+v3 pastOrPresent.localDateTime@pastOrPresent 0 invalid # LocalDateTime 2018-08-24T01:00:07
+v3 pastOrPresent.minguoDate@pastOrPresent 0 invalid # MinguoDate Minguo ROC 107-08-24
+v3 pastOrPresent.offsetDateTime@pastOrPresent 0 invalid # OffsetDateTime 2018-08-24T01:00:07+02:00
+v3 pastOrPresent.thaiBuddhistDate@pastOrPresent 0 invalid # ThaiBuddhistDate ThaiBuddhist BE 2561-08-24
+v3 pastOrPresent.year@pastOrPresent 0 invalid # Year 2018
+v3 pastOrPresent.yearMonth@pastOrPresent 0 invalid # YearMonth 2018-08
+v3 pastOrPresent.zonedDateTime@pastOrPresent 0 invalid # ZonedDateTime 2018-08-24T01:00:07+02:00[Europe/Berlin]
+v3 pastOrPresent.hijrahDate@pastOrPresent2y 0 valid # HijrahDate Hijrah-umalqura AH 1439-12-13
+v3 pastOrPresent.instant@pastOrPresent2y 0 valid # Instant 2018-08-23T23:00:07Z
+v3 pastOrPresent.localDate@pastOrPresent2y 0 valid # LocalDate 2018-08-24
+v3 pastOrPresent.localDateTime@pastOrPresent2y 0 valid # LocalDateTime 2018-08-24T01:00:07
+v3 pastOrPresent.minguoDate@pastOrPresent2y 0 valid # MinguoDate Minguo ROC 107-08-24
+v3 pastOrPresent.offsetDateTime@pastOrPresent2y 0 valid # OffsetDateTime 2018-08-24T01:00:07+02:00
+v3 pastOrPresent.thaiBuddhistDate@pastOrPresent2y 0 valid # ThaiBuddhistDate ThaiBuddhist BE 2561-08-24
+v3 pastOrPresent.year@pastOrPresent2y 0 valid # Year 2018
+v3 pastOrPresent.yearMonth@pastOrPresent2y 0 valid # YearMonth 2018-08
+v3 pastOrPresent.zonedDateTime@pastOrPresent2y 0 valid # ZonedDateTime 2018-08-24T01:00:07+02:00[Europe/Berlin]
+v3 past.hijrahDate@edge 0 valid # HijrahDate Hijrah-umalqura AH 1448-06-24
+v3 past.hijrahDate@edge 1 invalid # HijrahDate Hijrah-umalqura AH 1448-06-25
+v3 past.hijrahDate@edge 2 invalid # HijrahDate Hijrah-umalqura AH 1448-06-26
+v3 past.instant@edge 0 valid # Instant 2026-12-05T09:15:30.499999999Z
+v3 past.instant@edge 1 invalid # Instant 2026-12-05T09:15:30.500Z
+v3 past.instant@edge 2 invalid # Instant 2026-12-05T09:15:30.500000001Z
+v3 past.localDate@edge 0 valid # LocalDate 2026-12-04
+v3 past.localDate@edge 1 invalid # LocalDate 2026-12-05
+v3 past.localDate@edge 2 invalid # LocalDate 2026-12-06
+v3 past.localDateTime@edge 0 valid # LocalDateTime 2026-12-05T10:15:30.499999999
+v3 past.localDateTime@edge 1 invalid # LocalDateTime 2026-12-05T10:15:30.500
+v3 past.localDateTime@edge 2 invalid # LocalDateTime 2026-12-05T10:15:30.500000001
+v3 past.localTime@edge 0 valid # LocalTime 10:15:30.499999999
+v3 past.localTime@edge 1 invalid # LocalTime 10:15:30.500
+v3 past.localTime@edge 2 invalid # LocalTime 10:15:30.500000001
+v3 past.minguoDate@edge 0 valid # MinguoDate Minguo ROC 115-12-04
+v3 past.minguoDate@edge 1 invalid # MinguoDate Minguo ROC 115-12-05
+v3 past.minguoDate@edge 2 invalid # MinguoDate Minguo ROC 115-12-06
+v3 past.monthDay@edge 0 valid # MonthDay --12-04
+v3 past.monthDay@edge 1 invalid # MonthDay --12-05
+v3 past.monthDay@edge 2 invalid # MonthDay --12-06
+v3 past.offsetDateTime@edge 0 valid # OffsetDateTime 2026-12-05T10:15:30.499999999+01:00
+v3 past.offsetDateTime@edge 1 invalid # OffsetDateTime 2026-12-05T10:15:30.500+01:00
+v3 past.offsetDateTime@edge 2 invalid # OffsetDateTime 2026-12-05T10:15:30.500000001+01:00
+v3 past.offsetTime@edge 0 valid # OffsetTime 10:15:30.499999999+01:00
+v3 past.offsetTime@edge 1 invalid # OffsetTime 10:15:30.500+01:00
+v3 past.offsetTime@edge 2 invalid # OffsetTime 10:15:30.500000001+01:00
+v3 past.thaiBuddhistDate@edge 0 valid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-04
+v3 past.thaiBuddhistDate@edge 1 invalid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-05
+v3 past.thaiBuddhistDate@edge 2 invalid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-06
+v3 past.year@edge 0 valid # Year 2025
+v3 past.year@edge 1 invalid # Year 2026
+v3 past.year@edge 2 invalid # Year 2027
+v3 past.yearMonth@edge 0 valid # YearMonth 2026-11
+v3 past.yearMonth@edge 1 invalid # YearMonth 2026-12
+v3 past.yearMonth@edge 2 invalid # YearMonth 2027-01
+v3 past.zonedDateTime@edge 0 valid # ZonedDateTime 2026-12-05T10:15:30.499999999+01:00[Europe/Berlin]
+v3 past.zonedDateTime@edge 1 invalid # ZonedDateTime 2026-12-05T10:15:30.500+01:00[Europe/Berlin]
+v3 past.zonedDateTime@edge 2 invalid # ZonedDateTime 2026-12-05T10:15:30.500000001+01:00[Europe/Berlin]
+v3 pastOrPresent.hijrahDate@edge 0 valid # HijrahDate Hijrah-umalqura AH 1448-06-24
+v3 pastOrPresent.hijrahDate@edge 1 valid # HijrahDate Hijrah-umalqura AH 1448-06-25
+v3 pastOrPresent.hijrahDate@edge 2 invalid # HijrahDate Hijrah-umalqura AH 1448-06-26
+v3 pastOrPresent.instant@edge 0 valid # Instant 2026-12-05T09:15:30.499999999Z
+v3 pastOrPresent.instant@edge 1 valid # Instant 2026-12-05T09:15:30.500Z
+v3 pastOrPresent.instant@edge 2 invalid # Instant 2026-12-05T09:15:30.500000001Z
+v3 pastOrPresent.localDate@edge 0 valid # LocalDate 2026-12-04
+v3 pastOrPresent.localDate@edge 1 valid # LocalDate 2026-12-05
+v3 pastOrPresent.localDate@edge 2 invalid # LocalDate 2026-12-06
+v3 pastOrPresent.localDateTime@edge 0 valid # LocalDateTime 2026-12-05T10:15:30.499999999
+v3 pastOrPresent.localDateTime@edge 1 valid # LocalDateTime 2026-12-05T10:15:30.500
+v3 pastOrPresent.localDateTime@edge 2 invalid # LocalDateTime 2026-12-05T10:15:30.500000001
+v3 pastOrPresent.localTime@edge 0 valid # LocalTime 10:15:30.499999999
+v3 pastOrPresent.localTime@edge 1 valid # LocalTime 10:15:30.500
+v3 pastOrPresent.localTime@edge 2 invalid # LocalTime 10:15:30.500000001
+v3 pastOrPresent.minguoDate@edge 0 valid # MinguoDate Minguo ROC 115-12-04
+v3 pastOrPresent.minguoDate@edge 1 valid # MinguoDate Minguo ROC 115-12-05
+v3 pastOrPresent.minguoDate@edge 2 invalid # MinguoDate Minguo ROC 115-12-06
+v3 pastOrPresent.monthDay@edge 0 valid # MonthDay --12-04
+v3 pastOrPresent.monthDay@edge 1 valid # MonthDay --12-05
+v3 pastOrPresent.monthDay@edge 2 invalid # MonthDay --12-06
+v3 pastOrPresent.offsetDateTime@edge 0 valid # OffsetDateTime 2026-12-05T10:15:30.499999999+01:00
+v3 pastOrPresent.offsetDateTime@edge 1 valid # OffsetDateTime 2026-12-05T10:15:30.500+01:00
+v3 pastOrPresent.offsetDateTime@edge 2 invalid # OffsetDateTime 2026-12-05T10:15:30.500000001+01:00
+v3 pastOrPresent.offsetTime@edge 0 valid # OffsetTime 10:15:30.499999999+01:00
+v3 pastOrPresent.offsetTime@edge 1 valid # OffsetTime 10:15:30.500+01:00
+v3 pastOrPresent.offsetTime@edge 2 invalid # OffsetTime 10:15:30.500000001+01:00
+v3 pastOrPresent.thaiBuddhistDate@edge 0 valid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-04
+v3 pastOrPresent.thaiBuddhistDate@edge 1 valid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-05
+v3 pastOrPresent.thaiBuddhistDate@edge 2 invalid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-06
+v3 pastOrPresent.year@edge 0 valid # Year 2025
+v3 pastOrPresent.year@edge 1 valid # Year 2026
+v3 pastOrPresent.year@edge 2 invalid # Year 2027
+v3 pastOrPresent.yearMonth@edge 0 valid # YearMonth 2026-11
+v3 pastOrPresent.yearMonth@edge 1 valid # YearMonth 2026-12
+v3 pastOrPresent.yearMonth@edge 2 invalid # YearMonth 2027-01
+v3 pastOrPresent.zonedDateTime@edge 0 valid # ZonedDateTime 2026-12-05T10:15:30.499999999+01:00[Europe/Berlin]
+v3 pastOrPresent.zonedDateTime@edge 1 valid # ZonedDateTime 2026-12-05T10:15:30.500+01:00[Europe/Berlin]
+v3 pastOrPresent.zonedDateTime@edge 2 invalid # ZonedDateTime 2026-12-05T10:15:30.500000001+01:00[Europe/Berlin]
+v3 future.hijrahDate@edge 0 invalid # HijrahDate Hijrah-umalqura AH 1448-06-24
+v3 future.hijrahDate@edge 1 invalid # HijrahDate Hijrah-umalqura AH 1448-06-25
+v3 future.hijrahDate@edge 2 valid # HijrahDate Hijrah-umalqura AH 1448-06-26
+v3 future.instant@edge 0 invalid # Instant 2026-12-05T09:15:30.499999999Z
+v3 future.instant@edge 1 invalid # Instant 2026-12-05T09:15:30.500Z
+v3 future.instant@edge 2 valid # Instant 2026-12-05T09:15:30.500000001Z
+v3 future.localDate@edge 0 invalid # LocalDate 2026-12-04
+v3 future.localDate@edge 1 invalid # LocalDate 2026-12-05
+v3 future.localDate@edge 2 valid # LocalDate 2026-12-06
+v3 future.localDateTime@edge 0 invalid # LocalDateTime 2026-12-05T10:15:30.499999999
+v3 future.localDateTime@edge 1 invalid # LocalDateTime 2026-12-05T10:15:30.500
+v3 future.localDateTime@edge 2 valid # LocalDateTime 2026-12-05T10:15:30.500000001
+v3 future.localTime@edge 0 invalid # LocalTime 10:15:30.499999999
+v3 future.localTime@edge 1 invalid # LocalTime 10:15:30.500
+v3 future.localTime@edge 2 valid # LocalTime 10:15:30.500000001
+v3 future.minguoDate@edge 0 invalid # MinguoDate Minguo ROC 115-12-04
+v3 future.minguoDate@edge 1 invalid # MinguoDate Minguo ROC 115-12-05
+v3 future.minguoDate@edge 2 valid # MinguoDate Minguo ROC 115-12-06
+v3 future.monthDay@edge 0 invalid # MonthDay --12-04
+v3 future.monthDay@edge 1 invalid # MonthDay --12-05
+v3 future.monthDay@edge 2 valid # MonthDay --12-06
+v3 future.offsetDateTime@edge 0 invalid # OffsetDateTime 2026-12-05T10:15:30.499999999+01:00
+v3 future.offsetDateTime@edge 1 invalid # OffsetDateTime 2026-12-05T10:15:30.500+01:00
+v3 future.offsetDateTime@edge 2 valid # OffsetDateTime 2026-12-05T10:15:30.500000001+01:00
+v3 future.offsetTime@edge 0 invalid # OffsetTime 10:15:30.499999999+01:00
+v3 future.offsetTime@edge 1 invalid # OffsetTime 10:15:30.500+01:00
+v3 future.offsetTime@edge 2 valid # OffsetTime 10:15:30.500000001+01:00
+v3 future.thaiBuddhistDate@edge 0 invalid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-04
+v3 future.thaiBuddhistDate@edge 1 invalid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-05
+v3 future.thaiBuddhistDate@edge 2 valid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-06
+v3 future.year@edge 0 invalid # Year 2025
+v3 future.year@edge 1 invalid # Year 2026
+v3 future.year@edge 2 valid # Year 2027
+v3 future.yearMonth@edge 0 invalid # YearMonth 2026-11
+v3 future.yearMonth@edge 1 invalid # YearMonth 2026-12
+v3 future.yearMonth@edge 2 valid # YearMonth 2027-01
+v3 future.zonedDateTime@edge 0 invalid # ZonedDateTime 2026-12-05T10:15:30.499999999+01:00[Europe/Berlin]
+v3 future.zonedDateTime@edge 1 invalid # ZonedDateTime 2026-12-05T10:15:30.500+01:00[Europe/Berlin]
+v3 future.zonedDateTime@edge 2 valid # ZonedDateTime 2026-12-05T10:15:30.500000001+01:00[Europe/Berlin]
+v3 futureOrPresent.hijrahDate@edge 0 invalid # HijrahDate Hijrah-umalqura AH 1448-06-24
+v3 futureOrPresent.hijrahDate@edge 1 valid # HijrahDate Hijrah-umalqura AH 1448-06-25
+v3 futureOrPresent.hijrahDate@edge 2 valid # HijrahDate Hijrah-umalqura AH 1448-06-26
+v3 futureOrPresent.instant@edge 0 invalid # Instant 2026-12-05T09:15:30.499999999Z
+v3 futureOrPresent.instant@edge 1 valid # Instant 2026-12-05T09:15:30.500Z
+v3 futureOrPresent.instant@edge 2 valid # Instant 2026-12-05T09:15:30.500000001Z
+v3 futureOrPresent.localDate@edge 0 invalid # LocalDate 2026-12-04
+v3 futureOrPresent.localDate@edge 1 valid # LocalDate 2026-12-05
+v3 futureOrPresent.localDate@edge 2 valid # LocalDate 2026-12-06
+v3 futureOrPresent.localDateTime@edge 0 invalid # LocalDateTime 2026-12-05T10:15:30.499999999
+v3 futureOrPresent.localDateTime@edge 1 valid # LocalDateTime 2026-12-05T10:15:30.500
+v3 futureOrPresent.localDateTime@edge 2 valid # LocalDateTime 2026-12-05T10:15:30.500000001
+v3 futureOrPresent.localTime@edge 0 invalid # LocalTime 10:15:30.499999999
+v3 futureOrPresent.localTime@edge 1 valid # LocalTime 10:15:30.500
+v3 futureOrPresent.localTime@edge 2 valid # LocalTime 10:15:30.500000001
+v3 futureOrPresent.minguoDate@edge 0 invalid # MinguoDate Minguo ROC 115-12-04
+v3 futureOrPresent.minguoDate@edge 1 valid # MinguoDate Minguo ROC 115-12-05
+v3 futureOrPresent.minguoDate@edge 2 valid # MinguoDate Minguo ROC 115-12-06
+v3 futureOrPresent.monthDay@edge 0 invalid # MonthDay --12-04
+v3 futureOrPresent.monthDay@edge 1 valid # MonthDay --12-05
+v3 futureOrPresent.monthDay@edge 2 valid # MonthDay --12-06
+v3 futureOrPresent.offsetDateTime@edge 0 invalid # OffsetDateTime 2026-12-05T10:15:30.499999999+01:00
+v3 futureOrPresent.offsetDateTime@edge 1 valid # OffsetDateTime 2026-12-05T10:15:30.500+01:00
+v3 futureOrPresent.offsetDateTime@edge 2 valid # OffsetDateTime 2026-12-05T10:15:30.500000001+01:00
+v3 futureOrPresent.offsetTime@edge 0 invalid # OffsetTime 10:15:30.499999999+01:00
+v3 futureOrPresent.offsetTime@edge 1 valid # OffsetTime 10:15:30.500+01:00
+v3 futureOrPresent.offsetTime@edge 2 valid # OffsetTime 10:15:30.500000001+01:00
+v3 futureOrPresent.thaiBuddhistDate@edge 0 invalid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-04
+v3 futureOrPresent.thaiBuddhistDate@edge 1 valid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-05
+v3 futureOrPresent.thaiBuddhistDate@edge 2 valid # ThaiBuddhistDate ThaiBuddhist BE 2569-12-06
+v3 futureOrPresent.year@edge 0 invalid # Year 2025
+v3 futureOrPresent.year@edge 1 valid # Year 2026
+v3 futureOrPresent.year@edge 2 valid # Year 2027
+v3 futureOrPresent.yearMonth@edge 0 invalid # YearMonth 2026-11
+v3 futureOrPresent.yearMonth@edge 1 valid # YearMonth 2026-12
+v3 futureOrPresent.yearMonth@edge 2 valid # YearMonth 2027-01
+v3 futureOrPresent.zonedDateTime@edge 0 invalid # ZonedDateTime 2026-12-05T10:15:30.499999999+01:00[Europe/Berlin]
+v3 futureOrPresent.zonedDateTime@edge 1 valid # ZonedDateTime 2026-12-05T10:15:30.500+01:00[Europe/Berlin]
+v3 futureOrPresent.zonedDateTime@edge 2 valid # ZonedDateTime 2026-12-05T10:15:30.500000001+01:00[Europe/Berlin]
+v3 jvm.normalized 0 valid # null
+v3 jvm.normalized 1 valid # String ""
+v3 jvm.normalized 2 valid # String "foobar"
+v3 jvm.normalized 3 valid # String "\ufe64script\ufe65"
+v3 jvm.normalized 4 valid # Chars foobar
+v3 jvm.normalized 5 valid # Chars ﹤script﹥
+v3 jvm.normalizedNfc 0 valid # String "foobar"
+v3 jvm.normalizedNfc 1 valid # String "\ufe64script\ufe65"
+v3 jvm.normalizedNfkc 0 valid # String "foobar"
+v3 jvm.normalizedNfkc 1 invalid # String "\ufe64script\ufe65"
+v3 jvm.normalizedNfd 0 valid # String "foobar"
+v3 jvm.normalizedNfd 1 valid # String "\ufe64script\ufe65"
+v3 jvm.normalizedNfkd 0 valid # String "foobar"
+v3 jvm.normalizedNfkd 1 invalid # String "\ufe64script\ufe65"
+v3 jvm.futureJapaneseDate@future 0 invalid # JapaneseDate Japanese Heisei 29-01-01
+v3 jvm.futureJapaneseDate@future10s 0 valid # JapaneseDate Japanese Heisei 29-01-01
+v3 jvm.futureOrPresentJapaneseDate@futureOrPresent 0 invalid # JapaneseDate Japanese Heisei 27-05-12
+v3 jvm.futureOrPresentJapaneseDate@futureOrPresent2y 0 valid # JapaneseDate Japanese Heisei 27-05-12
+v3 jvm.pastJapaneseDate@past 0 invalid # JapaneseDate Japanese Heisei 29-12-31
+v3 jvm.pastJapaneseDate@past10s 0 valid # JapaneseDate Japanese Heisei 29-12-31
+v3 jvm.pastOrPresentJapaneseDate@pastOrPresent 0 invalid # JapaneseDate Japanese Heisei 30-08-24
+v3 jvm.pastOrPresentJapaneseDate@pastOrPresent2y 0 valid # JapaneseDate Japanese Heisei 30-08-24
+v3 jvm.pastJapaneseDate@edge 0 valid # JapaneseDate Japanese Reiwa 8-12-04
+v3 jvm.pastJapaneseDate@edge 1 invalid # JapaneseDate Japanese Reiwa 8-12-05
+v3 jvm.pastJapaneseDate@edge 2 invalid # JapaneseDate Japanese Reiwa 8-12-06
+v3 jvm.pastOrPresentJapaneseDate@edge 0 valid # JapaneseDate Japanese Reiwa 8-12-04
+v3 jvm.pastOrPresentJapaneseDate@edge 1 valid # JapaneseDate Japanese Reiwa 8-12-05
+v3 jvm.pastOrPresentJapaneseDate@edge 2 invalid # JapaneseDate Japanese Reiwa 8-12-06
+v3 jvm.futureJapaneseDate@edge 0 invalid # JapaneseDate Japanese Reiwa 8-12-04
+v3 jvm.futureJapaneseDate@edge 1 invalid # JapaneseDate Japanese Reiwa 8-12-05
+v3 jvm.futureJapaneseDate@edge 2 valid # JapaneseDate Japanese Reiwa 8-12-06
+v3 jvm.futureOrPresentJapaneseDate@edge 0 invalid # JapaneseDate Japanese Reiwa 8-12-04
+v3 jvm.futureOrPresentJapaneseDate@edge 1 valid # JapaneseDate Japanese Reiwa 8-12-05
+v3 jvm.futureOrPresentJapaneseDate@edge 2 valid # JapaneseDate Japanese Reiwa 8-12-06
+v3msg msgMin must be longer than or equal to 30 days 12 hours 50 minutes
+v3msg msgMinExclusive must be longer than 30 days 12 hours 50 minutes
+v3msg msgMinZero must be longer than or equal to 0
+v3msg msgMinZeroExclusive must be longer than 0
+v3msg msgMax must be shorter than or equal to 1 day 100 nanos
+v3msg msgMaxExclusive must be shorter than 1 day 100 nanos
+v3msg msgMaxZero must be shorter than or equal to 0
+v3msg msgMaxZeroExclusive must be shorter than 0
+v3msg luhn the check digit for 79927398714 is invalid, Luhn Modulo 10 checksum failed
+v3msg mod10 the check digit for 79927398713 is invalid, Modulo 10 checksum failed
+v3msg mod11Chars the check digit for 123458Z is invalid, Modulo 11 checksum failed
+v3msg creditCard invalid credit card number
+v3msg ean8 invalid EAN8 barcode
+v3msg isbn13 invalid ISBN

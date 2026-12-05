@@ -1,0 +1,100 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (28456 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] running (fork) ap0.oracle.Oracle 
+Dez. 04, 2026 4:11:52 PM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 9.1.4.Final
+Dez. 04, 2026 4:11:52 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 4:11:52 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 4:11:52 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 4:11:52 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+x2 gt-capacity-invalid capacity @Min
+x2 gt-capacity-invalid minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-choices fields[0].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-condition-choice fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-condition-later fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-source fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-value fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-consent-duplicate consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-consent-link consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-field-duplicate fields[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-key-pattern fields[0].key @Pattern
+x2 gt-many consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-many consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-many fields[1].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-many fields[2].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[3].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-many minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum-invalid minimum @Min
+x2 gt-reserved fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-url meetingUrl @Pattern
+x2 rd-bytes goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-lists goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-umlaut goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-capabilities capabilityIds Use distinct capability references.
+x2 rd-capability-long capabilityIds Entries must be nonempty and remain within their text limit.
+x2 rd-entries scenarios Entries must be nonempty and remain within their text limit.
+x2 rd-entries-assumptions assumptions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-criteria acceptanceCriteria Entries must be nonempty and remain within their text limit.
+x2 rd-entries-dependencies dependencies Entries must be nonempty and remain within their text limit.
+x2 rd-entries-long openQuestions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-null nonGoals Entries must be nonempty and remain within their text limit.
+x2 rd-goal-null goal @NotNull
+x2 rd-knowledge knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-knowledge-hash knowledgeReferences[0].contentHash @Pattern
+x2 rd-knowledge-null knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-lists-null capabilityIds @NotNull
+x2 rd-lists-null knowledgeReferences @NotNull
+x2 rd-lists-null relatedRequirements @NotNull
+x2 rd-lists-null scenarios @NotNull
+x2 rd-locale locale @Pattern
+x2 rd-ready-blank-title status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-missing status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-null-goal goal @NotNull
+x2 rd-ready-null-goal status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-short status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-related-duplicate relatedRequirements Use distinct other requirement references.
+x2 rd-related-null relatedRequirements Use distinct other requirement references.
+x2 rd-related-self relatedRequirements Use distinct other requirement references.
+x2 rd-status status @Pattern
+x2 se-all endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-all fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-all fields[2].key @Pattern
+x2 se-all timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-all title @NotBlank
+x2 se-all title @Size
+x2 se-field-key fields[0].key @Pattern
+x2 se-keys fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-keys-null fields[1].key @NotBlank
+x2 se-order endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-start-null startsAt @NotNull
+x2 se-title title @Size
+x2 se-zone timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-blank timeZone @NotBlank
+x2 se-zone-blank timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-null timeZone @NotBlank
+x2 se-zone-null timeZone {com.anjunar.stack.validation.time-zone}
+[success] elapsed time: 1 s, cache 100%, 9 disk cache hits
+[info] running (fork) ap0.bench.X2 
+Dez. 04, 2026 4:11:53 PM org.hibernate.validator.internal.util.Version <clinit>
+INFO: HV000001: Hibernate Validator 9.1.4.Final
+Dez. 04, 2026 4:11:53 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 4:11:53 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: consents
+Dez. 04, 2026 4:11:53 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: fields
+Dez. 04, 2026 4:11:54 PM org.hibernate.validator.internal.metadata.aggregated.CascadingMetaDataBuilder build
+WARN: HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: knowledgeReferences
+x2 fixtures=61 failing=50 passing=11 hibernate=68 ours-always=68 ours-default=66
+x2 IDENTICAL (CrossPropertyMode.Always)
+x2 skipped-by-default gt-capacity-invalid minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 skipped-by-default rd-ready-null-goal status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+[success] elapsed time: 2 s, cache 100%, 34 disk cache hits

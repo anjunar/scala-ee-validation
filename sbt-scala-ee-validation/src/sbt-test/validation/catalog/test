@@ -1,0 +1,8 @@
+# Generated from the resources, named by a resource, every key found by the check.
+> validationCheck
+> checkGenerated
+# The same messages from the generated object and from PropertiesCatalog; the application's before the built-ins.
+> run 1
+# A changed file is generated again.
+$ copy-file changes/ValidationMessages_de.properties src/main/resources/ValidationMessages_de.properties
+> run 2

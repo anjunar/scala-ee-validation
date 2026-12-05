@@ -1,0 +1,408 @@
+platform native
+check ok booking-valid
+check ok booking-simple
+check ok booking-order
+check ok overrides-attribute
+check ok overrides-attribute-message
+check ok tagged-valid
+check ok tagged-nested
+check ok cycle-from-a
+check ok cycle-from-n
+check ok option-none
+check ok option-some
+check ok option-null
+check ok cross-greater
+check ok cross-label-en
+check ok cross-label-de
+check ok cross-skip
+check ok cross-skip-reported
+check ok cross-always
+check ok rule
+check ok rule-message
+check ok rule-absent-dependency
+check ok required-when
+check ok required-when-message
+check ok cross-builtins
+check ok cross-absent-dependency
+check ok groups-default
+check ok groups-inherit-default
+check ok sequence-stops
+check ok sequence-next
+check ok report-as-single
+check ok v107-cyclic-sequence
+check ok message-de
+check ok message-chain-de-ch
+check ok message-default-locale
+check ok message-escape
+check ok message-resolver
+check ok message-render
+check ok failfast-first
+check ok failfast-per-property
+check ok validate-property
+check ok validate-property-silent-dependency
+check ok validate-property-by-name
+check ok validate-value
+check ok validate-value-skips-cross
+check ok validate-affected
+check ok validate-affected-evaluated
+check ok validate-changes-set
+check ok validate-changes-merge
+check ok validate-changes-new-object
+check ok validate-changes-all
+check ok validated
+check ok validate-null
+check ok extension
+check ok registered-validator
+check ok extension-missing
+check ok property-names
+check ok traversal
+check ok metadata-constraints
+check ok metadata-dependents
+check ok metadata-rule-dependencies
+check ok v105-unknown-dependency
+check ok v106-rule-owner
+check ok v109-size-bounds
+check ok v110-pattern
+check ok v104-no-validator
+check ok v101-no-message
+check ok rule-sealed
+check ok a-v1-validator-array
+check ok a-v2-case-class-order
+check ok a-v2-body-order
+info a-v2 Article properties title body id createdBy
+check ok a-v2-inherited-order
+check ok a-v3-constructor-parameter-annotation
+check ok a-v4-nested-instances
+check ok a-v5-rule-dependencies
+check ok x4-changes-reject-without-write
+check ok x4-affected-exactly-dependents
+check ok anjunar-valid-fixtures
+check ok anjunar-skip-subset
+x2 gt-capacity-invalid capacity @Min
+x2 gt-capacity-invalid minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-choices fields[0].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-condition-choice fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-condition-later fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-source fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2 gt-condition-value fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-consent-duplicate consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-consent-link consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-field-duplicate fields[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-key-pattern fields[0].key @Pattern
+x2 gt-many consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2 gt-many consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-many fields[1].options {com.anjunar.stack.validation.form-choices-required}
+x2 gt-many fields[2].key {com.anjunar.stack.validation.form-key-duplicate}
+x2 gt-many fields[3].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2 gt-many minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 gt-minimum-invalid minimum @Min
+x2 gt-reserved fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2 gt-url meetingUrl @Pattern
+x2 rd-bytes goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-lists goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-bytes-umlaut goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2 rd-capabilities capabilityIds Use distinct capability references.
+x2 rd-capability-long capabilityIds Entries must be nonempty and remain within their text limit.
+x2 rd-entries scenarios Entries must be nonempty and remain within their text limit.
+x2 rd-entries-assumptions assumptions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-criteria acceptanceCriteria Entries must be nonempty and remain within their text limit.
+x2 rd-entries-dependencies dependencies Entries must be nonempty and remain within their text limit.
+x2 rd-entries-long openQuestions Entries must be nonempty and remain within their text limit.
+x2 rd-entries-null nonGoals Entries must be nonempty and remain within their text limit.
+x2 rd-goal-null goal @NotNull
+x2 rd-knowledge knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-knowledge-hash knowledgeReferences[0].contentHash @Pattern
+x2 rd-knowledge-null knowledgeReferences Use distinct, nonnull document and language references.
+x2 rd-lists-null capabilityIds @NotNull
+x2 rd-lists-null knowledgeReferences @NotNull
+x2 rd-lists-null relatedRequirements @NotNull
+x2 rd-lists-null scenarios @NotNull
+x2 rd-locale locale @Pattern
+x2 rd-ready-blank-title status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-missing status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-null-goal goal @NotNull
+x2 rd-ready-null-goal status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-ready-short status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2 rd-related-duplicate relatedRequirements Use distinct other requirement references.
+x2 rd-related-null relatedRequirements Use distinct other requirement references.
+x2 rd-related-self relatedRequirements Use distinct other requirement references.
+x2 rd-status status @Pattern
+x2 se-all endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-all fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-all fields[2].key @Pattern
+x2 se-all timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-all title @NotBlank
+x2 se-all title @Size
+x2 se-field-key fields[0].key @Pattern
+x2 se-keys fields {com.anjunar.stack.validation.unique-field-keys}
+x2 se-keys-null fields[1].key @NotBlank
+x2 se-order endsAt {com.anjunar.stack.validation.event-time-order}
+x2 se-start-null startsAt @NotNull
+x2 se-title title @Size
+x2 se-zone timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-blank timeZone @NotBlank
+x2 se-zone-blank timeZone {com.anjunar.stack.validation.time-zone}
+x2 se-zone-null timeZone @NotBlank
+x2 se-zone-null timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip gt-capacity-invalid capacity @Min
+x2-skip gt-choices fields[0].options {com.anjunar.stack.validation.form-choices-required}
+x2-skip gt-condition-choice fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2-skip gt-condition-later fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2-skip gt-condition-source fields[0].conditionKey {com.anjunar.stack.validation.form-condition-source}
+x2-skip gt-condition-value fields[1].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2-skip gt-consent-duplicate consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-consent-link consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2-skip gt-field-duplicate fields[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-key-pattern fields[0].key @Pattern
+x2-skip gt-many consents[0].text {com.anjunar.stack.validation.group-consent-link}
+x2-skip gt-many consents[1].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-many fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2-skip gt-many fields[1].options {com.anjunar.stack.validation.form-choices-required}
+x2-skip gt-many fields[2].key {com.anjunar.stack.validation.form-key-duplicate}
+x2-skip gt-many fields[3].conditionValue {com.anjunar.stack.validation.form-condition-value}
+x2-skip gt-many minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2-skip gt-minimum minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2-skip gt-minimum-invalid minimum @Min
+x2-skip gt-reserved fields[0].key {com.anjunar.stack.validation.group-key-reserved}
+x2-skip gt-url meetingUrl @Pattern
+x2-skip rd-bytes goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2-skip rd-bytes-lists goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2-skip rd-bytes-umlaut goal All requirement text together must remain within 8000 UTF-8 bytes.
+x2-skip rd-capabilities capabilityIds Use distinct capability references.
+x2-skip rd-capability-long capabilityIds Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries scenarios Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-assumptions assumptions Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-criteria acceptanceCriteria Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-dependencies dependencies Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-long openQuestions Entries must be nonempty and remain within their text limit.
+x2-skip rd-entries-null nonGoals Entries must be nonempty and remain within their text limit.
+x2-skip rd-goal-null goal @NotNull
+x2-skip rd-knowledge knowledgeReferences Use distinct, nonnull document and language references.
+x2-skip rd-knowledge-hash knowledgeReferences[0].contentHash @Pattern
+x2-skip rd-knowledge-null knowledgeReferences Use distinct, nonnull document and language references.
+x2-skip rd-lists-null capabilityIds @NotNull
+x2-skip rd-lists-null knowledgeReferences @NotNull
+x2-skip rd-lists-null relatedRequirements @NotNull
+x2-skip rd-lists-null scenarios @NotNull
+x2-skip rd-locale locale @Pattern
+x2-skip rd-ready-blank-title status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2-skip rd-ready-missing status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2-skip rd-ready-null-goal goal @NotNull
+x2-skip rd-ready-short status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+x2-skip rd-related-duplicate relatedRequirements Use distinct other requirement references.
+x2-skip rd-related-null relatedRequirements Use distinct other requirement references.
+x2-skip rd-related-self relatedRequirements Use distinct other requirement references.
+x2-skip rd-status status @Pattern
+x2-skip se-all endsAt {com.anjunar.stack.validation.event-time-order}
+x2-skip se-all fields {com.anjunar.stack.validation.unique-field-keys}
+x2-skip se-all fields[2].key @Pattern
+x2-skip se-all timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip se-all title @NotBlank
+x2-skip se-all title @Size
+x2-skip se-field-key fields[0].key @Pattern
+x2-skip se-keys fields {com.anjunar.stack.validation.unique-field-keys}
+x2-skip se-keys-null fields[1].key @NotBlank
+x2-skip se-order endsAt {com.anjunar.stack.validation.event-time-order}
+x2-skip se-start-null startsAt @NotNull
+x2-skip se-title title @Size
+x2-skip se-zone timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip se-zone-blank timeZone @NotBlank
+x2-skip se-zone-blank timeZone {com.anjunar.stack.validation.time-zone}
+x2-skip se-zone-null timeZone @NotBlank
+x2-skip se-zone-null timeZone {com.anjunar.stack.validation.time-zone}
+msg gt-capacity-invalid capacity: muss größer oder gleich 1 sein
+msg gt-capacity-invalid minimum: Die Mindestzahl kann nicht größer sein als die Zahl der Plätze
+msg gt-choices fields[0].options: Eine Auswahl braucht mindestens eine Option
+msg gt-condition-choice fields[1].conditionValue: Der Bedingungswert muss true, false oder eine Option des Feldes sein
+msg gt-condition-later fields[0].conditionKey: Die Bedingung muss sich auf ein früheres Ja/Nein- oder Auswahlfeld beziehen
+msg gt-condition-source fields[0].conditionKey: Die Bedingung muss sich auf ein früheres Ja/Nein- oder Auswahlfeld beziehen
+msg gt-condition-value fields[1].conditionValue: Der Bedingungswert muss true, false oder eine Option des Feldes sein
+msg gt-consent-duplicate consents[1].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-consent-link consents[0].text: Ein Link darf nur zu einer Seite der Site (/...) oder zu einer https-Adresse führen
+msg gt-field-duplicate fields[1].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-key-pattern fields[0].key: muss mit "^$|^[a-z][a-z0-9]*(-[a-z0-9]+)*$" übereinstimmen
+msg gt-many consents[0].text: Ein Link darf nur zu einer Seite der Site (/...) oder zu einer https-Adresse führen
+msg gt-many consents[1].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-many fields[0].key: Name und E-Mail fragt jede Anmeldung selbst ab
+msg gt-many fields[1].options: Eine Auswahl braucht mindestens eine Option
+msg gt-many fields[2].key: Ein anderes Feld verwendet diesen Schlüssel bereits
+msg gt-many fields[3].conditionValue: Der Bedingungswert muss true, false oder eine Option des Feldes sein
+msg gt-many minimum: Die Mindestzahl kann nicht größer sein als die Zahl der Plätze
+msg gt-minimum minimum: Die Mindestzahl kann nicht größer sein als die Zahl der Plätze
+msg gt-minimum-invalid minimum: muss größer oder gleich 1 sein
+msg gt-reserved fields[0].key: Name und E-Mail fragt jede Anmeldung selbst ab
+msg gt-url meetingUrl: muss mit "^https://\S+$" übereinstimmen
+msg rd-bytes goal: All requirement text together must remain within 8000 UTF-8 bytes.
+msg rd-bytes-lists goal: All requirement text together must remain within 8000 UTF-8 bytes.
+msg rd-bytes-umlaut goal: All requirement text together must remain within 8000 UTF-8 bytes.
+msg rd-capabilities capabilityIds: Use distinct capability references.
+msg rd-capability-long capabilityIds: Entries must be nonempty and remain within their text limit.
+msg rd-entries scenarios: Entries must be nonempty and remain within their text limit.
+msg rd-entries-assumptions assumptions: Entries must be nonempty and remain within their text limit.
+msg rd-entries-criteria acceptanceCriteria: Entries must be nonempty and remain within their text limit.
+msg rd-entries-dependencies dependencies: Entries must be nonempty and remain within their text limit.
+msg rd-entries-long openQuestions: Entries must be nonempty and remain within their text limit.
+msg rd-entries-null nonGoals: Entries must be nonempty and remain within their text limit.
+msg rd-goal-null goal: darf nicht null sein
+msg rd-knowledge knowledgeReferences: Use distinct, nonnull document and language references.
+msg rd-knowledge-hash knowledgeReferences[0].contentHash: muss mit "[a-f0-9]{64}" übereinstimmen
+msg rd-knowledge-null knowledgeReferences: Use distinct, nonnull document and language references.
+msg rd-lists-null capabilityIds: darf nicht null sein
+msg rd-lists-null knowledgeReferences: darf nicht null sein
+msg rd-lists-null relatedRequirements: darf nicht null sein
+msg rd-lists-null scenarios: darf nicht null sein
+msg rd-locale locale: muss mit "[a-z]{2}" übereinstimmen
+msg rd-ready-blank-title status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-ready-missing status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-ready-null-goal goal: darf nicht null sein
+msg rd-ready-null-goal status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-ready-short status: Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+msg rd-related-duplicate relatedRequirements: Use distinct other requirement references.
+msg rd-related-null relatedRequirements: Use distinct other requirement references.
+msg rd-related-self relatedRequirements: Use distinct other requirement references.
+msg rd-status status: muss mit "DRAFT|READY_FOR_REVIEW" übereinstimmen
+msg se-all endsAt: Ein Termin darf nicht vor seinem Beginn enden
+msg se-all fields: Felder müssen unterschiedliche Schlüssel haben
+msg se-all fields[2].key: muss mit "^[a-z0-9]+(-[a-z0-9]+)*$" übereinstimmen
+msg se-all timeZone: Wähle eine gültige Zeitzone
+msg se-all title: Größe muss zwischen 2 und 160 sein
+msg se-all title: darf nicht leer sein
+msg se-field-key fields[0].key: muss mit "^[a-z0-9]+(-[a-z0-9]+)*$" übereinstimmen
+msg se-keys fields: Felder müssen unterschiedliche Schlüssel haben
+msg se-keys-null fields[1].key: darf nicht leer sein
+msg se-order endsAt: Ein Termin darf nicht vor seinem Beginn enden
+msg se-start-null startsAt: darf nicht null sein
+msg se-title title: Größe muss zwischen 2 und 160 sein
+msg se-zone timeZone: Wähle eine gültige Zeitzone
+msg se-zone-blank timeZone: Wähle eine gültige Zeitzone
+msg se-zone-blank timeZone: darf nicht leer sein
+msg se-zone-null timeZone: Wähle eine gültige Zeitzone
+msg se-zone-null timeZone: darf nicht leer sein
+check ok decimal-min
+check ok decimal-min-exclusive
+check ok decimal-max
+check ok decimal-max-exclusive
+check ok decimal-shortest-form
+check ok sign
+check ok digits
+check ok min-max-exact
+check ok range
+check ok range-single-violation
+check ok length
+check ok code-point-length
+check ok size-containers
+check ok not-empty
+check ok not-blank
+check ok null-assert
+check ok pattern-flags
+check ok email
+check ok email-regexp
+check ok url
+check ok url-parts
+check ok url-regexp
+check ok uuid
+check ok uuid-options
+check ok unique-elements
+check ok unique-elements-duplicates
+check ok option-and-new-built-ins
+check ok each-on-map-values
+check ok message-decimal-inclusive
+check ok message-decimal-exclusive
+check ok message-range
+check ok message-digits
+check ok message-or-equal
+check ok message-number-format
+check ok catalog-complete
+check ok catalog-english-not-default
+check ok catalog-default-locale
+check ok equal-to
+check ok not-equal-to
+check ok equal-to-absent
+check ok equal-to-label
+check ok validated-by-class
+check ok validated-by-class-once-per-factory
+check ok validated-by-class-per-factory
+check ok validator-factory-release
+check ok closed-factory
+check ok closed-factory-metadata
+check ok preload-and-annotation-type
+check ok metadata-containers
+check ok metadata-composition
+check ok e-violation-or-throw
+check ok e-definition-v108-cycle
+check ok e-definition-v113-override
+check ok e-declaration-v109-length
+check ok e-declaration-v109-digits
+check ok e-declaration-v109-decimal
+check ok e-declaration-v109-range
+check ok e-declaration-v109-uuid
+check ok e-declaration-v110-flags
+check ok e-validation-v201-undescribed
+check ok e-declaration-v102-class-level
+check ok e-declaration-v114-not-readable
+check ok e-merge-into-absent
+check ok merge-into-option
+check ok builtins-golden-complete
+check ok builtins-hibernate
+check ok builtins-deviations-used
+builtins 668 inputs, 19 deviations from Hibernate on purpose
+check ok shortest-decimal
+check ok x2-golden
+check ok v3-golden-complete
+check ok v3-hibernate-tests
+check ok v3-hibernate-golden
+check ok v3-transcription
+v3 1082 inputs in 193 cases: 903 with the verdict of a Hibernate test, 23 that only Hibernate's own verdict judges, 156 edge cases of this project; 0 deviations from Hibernate on purpose
+v3-platform jvm: 34 inputs of @Normalized and JapaneseDate, 22 with the verdict of a Hibernate test, 12 edge cases
+check ok v3-duration-messages
+v3msg de msgMin: muss mindestens 30 Tage 12 Stunden 50 Minuten lang sein
+v3msg de msgMinExclusive: muss länger als 30 Tage 12 Stunden 50 Minuten sein
+v3msg de msgMinZero: muss mindestens 0 lang sein
+v3msg de msgMinZeroExclusive: muss länger als 0 sein
+v3msg de msgMax: darf höchstens 1 Tag 100 Nanosekunden lang sein
+v3msg de msgMaxExclusive: muss kürzer als 1 Tag 100 Nanosekunden sein
+v3msg de msgMaxZero: darf höchstens 0 lang sein
+v3msg de msgMaxZeroExclusive: muss kürzer als 0 sein
+check ok v3-extras-messages
+v3msg de luhn: die Prüfziffer von 79927398714 ist ungültig, die Luhn-Modulo-10-Prüfsumme stimmt nicht
+v3msg de mod10: die Prüfziffer von 79927398713 ist ungültig, die Modulo-10-Prüfsumme stimmt nicht
+v3msg de mod11Chars: die Prüfziffer von 123458Z ist ungültig, die Modulo-11-Prüfsumme stimmt nicht
+v3msg de creditCard: ungültige Kreditkartennummer
+v3msg de ean8: ungültiger EAN8-Barcode
+v3msg de isbn13: ungültige ISBN
+v3msg past: must be a past date / muss ein Datum in der Vergangenheit sein
+v3msg pastOrPresent: must be a date in the past or in the present / muss ein Datum in der Vergangenheit oder in der Gegenwart sein
+v3msg future: must be a future date / muss ein Datum in der Zukunft sein
+v3msg futureOrPresent: must be a date in the present or in the future / muss ein Datum in der Gegenwart oder in der Zukunft sein
+check ok v3-v109-luhn-start
+check ok v3-v109-luhn-end
+check ok v3-v109-luhn-range
+check ok v3-v109-luhn-check-digit
+check ok v3-v109-mod10-start
+check ok v3-v109-mod10-end
+check ok v3-v109-mod10-range
+check ok v3-v109-mod10-check-digit
+check ok v3-v109-mod10-multiplier
+check ok v3-v109-mod10-weight
+check ok v3-v109-mod11-start
+check ok v3-v109-mod11-end
+check ok v3-v109-mod11-range
+check ok v3-v109-mod11-check-digit
+check ok v3-v109-mod11-treat-check
+check ok v3-v109-duration-overflow
+check ok v3-clock-default-system
+check ok v3-time-order-valid
+v3 time-order birthday: must be a past date
+v3 time-order endDate: after 2026-12-05
+v3 time-order endDateTime: from 2026-12-05T10:15
+v3 time-order endInstant: after 2026-12-05T09:15:30Z
+v3 time-order endZoned: after 2026-12-05T10:15+01:00[Europe/Berlin]
+v3 time-order spent: below PT8H
+check ok v3-time-order-broken
+check ok idna-golden-complete
+check ok idna-jdk
+check ok idna-deviations-used
+idna 56 domains, 11 deviations from the JDK, documented
+summary 175 passed, 0 failed

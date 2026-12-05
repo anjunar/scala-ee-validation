@@ -1,0 +1,405 @@
+package com.anjunar.scalaee.validation.internal
+
+import com.anjunar.scalaee.reflection.{Reflection, TypeToken, Property as MemberProperty}
+import com.anjunar.scalaee.validation.*
+import com.anjunar.scalaee.validation.metadata.*
+import com.anjunar.scalaee.validation.spi.*
+
+import java.util.concurrent.ConcurrentHashMap
+import scala.annotation.StaticAnnotation
+import scala.collection.mutable
+import scala.collection.mutable.ArrayBuffer
+
+/** What a factory holds: the metadata cache and the SPIs (ARCHITECTURE.md 6.8, 12.4). Immutable apart from the cache. */
+private[validation] final class Engine(
+    builder: MetadataBuilder,
+    val access: ValueAccess,
+    val traversal: TraversalPolicy,
+    val unwrapper: Unwrapper,
+    val names: PropertyNameProvider,
+    val interpolator: Interpolator,
+    val defaultLocale: LocaleTag,
+    val resolver: Option[LocaleResolver],
+    val extensions: Map[ExtensionKey[?], Any],
+    val crossMode: CrossPropertyMode
+):
+  private val cache     = new ConcurrentHashMap[Class[?], ClassConstraints[?]]()
+  private val sequences = new ConcurrentHashMap[Class[?], Option[Vector[Class[?]]]]()
+
+  /** Built once per class, at the first validation that reaches it, and cached; metadata only, never objects (6.8). */
+  def metadataOf(cls: Class[?]): ClassConstraints[?] =
+    val hit = cache.get(cls)
+    if hit != null then hit
+    else
+      val d = Reflection.registry
+        .forClass(cls.asInstanceOf[Class[Any]])
+        .getOrElse(throw new ValidationException(s"V201: ${cls.getName} is not described by Scala EE Reflection, so it cannot be validated"))
+      val built = builder.build(d)
+      val prev  = cache.putIfAbsent(cls, built)
+      if prev != null then prev else built
+
+  /** The groups of a sequence, flattened; `None` for a plain group (4.5). */
+  def sequenceOf(group: Class[?]): Option[Vector[Class[?]]] =
+    val hit = sequences.get(group)
+    if hit != null then hit
+    else
+      val built = members(group).map(flatten(group, _, Set(group)))
+      sequences.putIfAbsent(group, built)
+      built
+
+  private def members(group: Class[?]): Option[Vector[Class[?]]] =
+    Reflection.registry.forClass(group.asInstanceOf[Class[Any]]).flatMap(_.annotation[GroupSequence]).map(_.value.toVector)
+
+  private def flatten(owner: Class[?], ms: Vector[Class[?]], seen: Set[Class[?]]): Vector[Class[?]] = ms.flatMap { m =>
+    if seen(m) then throw new GroupDefinitionException(s"V107: the group sequence ${owner.getName} is cyclic through ${m.getName}")
+    members(m) match
+      case Some(inner) => flatten(m, inner, seen + m)
+      case None        => Vector(m)
+  }
+
+private[validation] object Engine:
+  /** The catalog key of `{propertyLabel}`: `<fully qualified class>.<property>` (8.5). */
+  def labelKey(v: Violation): Option[String] = labelKey(v.parameters, v.leaf)
+
+  def labelKey(parameters: Map[String, Any], leaf: AnyRef): Option[String] = parameters.get("property") match
+    case Some(p: String) if leaf != null => Some(s"${className(leaf)}.$p")
+    case _                               => None
+
+  def className(value: Any): String = value match
+    case null      => "null"
+    case r: AnyRef => Reflection.ofInstance(r).map(_.fullName).getOrElse(r.getClass.getName)
+    case other     => other.getClass.getName
+
+  /** The elements of a container with their path nodes: `Option` content, collection elements, map values (6.3, 6.4). */
+  def elements(v: Any): Vector[(Vector[PathNode], Any)] = v match
+    case null | None                   => Vector.empty
+    case Some(x)                       => Vector(Vector.empty -> x)
+    case m: scala.collection.Map[?, ?] => m.iterator.map((k, x) => Vector(PathNode.Key(k)) -> x).toVector
+    case m: java.util.Map[?, ?]        => javaEntries(m).map((k, x) => Vector(PathNode.Key(k)) -> x)
+    case i: Iterable[?]                => i.iterator.zipWithIndex.map((x, n) => Vector(PathNode.Index(n)) -> x).toVector
+    case c: java.util.Collection[?]    => javaElements(c).zipWithIndex.map((x, n) => Vector(PathNode.Index(n)) -> x)
+    case a: Array[?]                   => a.iterator.zipWithIndex.map((x, n) => Vector(PathNode.Index(n)) -> x).toVector
+    case _                             => Vector.empty
+
+  /** What `@Valid` cascades into: the elements of a container, or the value itself. */
+  def targets(v: Any): Vector[(Vector[PathNode], Any)] = v match
+    case null | None => Vector.empty
+    case _: Some[?] | _: Iterable[?] | _: java.util.Collection[?] | _: java.util.Map[?, ?] | _: Array[?] => elements(v)
+    case x => Vector(Vector.empty -> x)
+
+  def keys(v: Any): Vector[Any] = v match
+    case m: scala.collection.Map[?, ?] => m.keys.toVector
+    case m: java.util.Map[?, ?]        => javaEntries(m).map(_._1)
+    case _                             => Vector.empty
+
+  def entries(v: Any): Vector[(Any, Any)] = v match
+    case m: scala.collection.Map[?, ?] => m.toVector
+    case m: java.util.Map[?, ?]        => javaEntries(m)
+    case _                             => Vector.empty
+
+  private def javaElements(c: java.util.Collection[?]): Vector[Any] =
+    val b  = Vector.newBuilder[Any]
+    val it = c.iterator()
+    while it.hasNext do b += it.next()
+    b.result()
+
+  private def javaEntries(m: java.util.Map[?, ?]): Vector[(Any, Any)] =
+    val b  = Vector.newBuilder[(Any, Any)]
+    val it = m.entrySet().iterator()
+    while it.hasNext do
+      val e = it.next()
+      b += (e.getKey -> e.getValue)
+    b.result()
+
+/** Which constraints of one object a call evaluates (5.6, 5.9, 6.1). */
+private[internal] final case class Selection(
+    reportSimple: String => Boolean,                         // level 1, reported
+    silentSimple: String => Boolean,                         // level 1, only to decide skips (5.6, partial calls)
+    cross: (String, ConstraintDescriptor) => Boolean,        // level 2
+    cascadeInto: String => Option[ClassConstraints[?] => Selection]
+)
+
+private[internal] object Selection:
+  val all: ClassConstraints[?] => Selection = _ => everything
+  lazy val everything: Selection            = Selection(_ => true, _ => false, (_, _) => true, _ => Some(all))
+
+  /** The constraints affected by a change of `changed`: their own, every dependent, and the simple constraints of the
+    * dependents' dependencies, silently (5.6, 5.9).
+    */
+  def affected(meta: ClassConstraints[?], changed: Set[String], into: String => Option[ClassConstraints[?] => Selection]): Selection =
+    val run  = changed.flatMap(meta.dependents).filter(_._2.crossProperty)
+    val deps = run.flatMap(_._2.dependencies)
+    Selection(changed, n => deps(n) && !changed(n), (p, c) => run((p, c)), into)
+
+  def property(meta: ClassConstraints[?], name: String): Selection =
+    val own  = meta.property(name).toVector.flatMap(_.constraints).filter(_.crossProperty)
+    val deps = own.flatMap(_.dependencies).toSet
+    Selection(_ == name, n => deps(n) && n != name, (p, _) => p == name, _ => None)
+
+  /** `validateChanges` with `Affected`: the changed properties and their dependents; a new value is validated whole if
+    * it cascades, a merged object by its own changes (6.1).
+    */
+  def changes(meta: ClassConstraints[?], cs: Map[String, Change]): Selection =
+    affected(
+      meta,
+      cs.keySet,
+      name =>
+        cs.get(name) match
+          case Some(Change.Set(_))     => Some(all)
+          case Some(Change.Merge(sub)) => Some(m => changes(m, sub))
+          case None                    => None
+    )
+
+/** A custom violation added through the context (6.6). */
+private final case class Custom(template: String, nodes: Vector[PathNode], parameters: Map[String, Any])
+
+private final class Context(extensions: Map[ExtensionKey[?], Any]) extends ConstraintContext:
+  var parameters: Map[String, Any] = Map.empty
+  val custom                       = ArrayBuffer.empty[Custom]
+
+  def parameter(name: String, value: Any): ConstraintContext = { parameters = parameters.updated(name, value); this }
+  def extension[E](key: ExtensionKey[E]): E =
+    extensions.getOrElse(key, throw new ValidationException(s"no extension $key is registered on the factory")).asInstanceOf[E]
+  def violation(messageTemplate: String): ViolationBuilder = new ViolationBuilder:
+    private val nodes  = Vector.newBuilder[PathNode]
+    private var params = Map.empty[String, Any]
+    def atIndex(index: Int): ViolationBuilder                 = { nodes += PathNode.Index(index); this }
+    def atKey(key: Any): ViolationBuilder                     = { nodes += PathNode.Key(key); this }
+    def property(name: String): ViolationBuilder              = { nodes += PathNode.Property(name); this }
+    def parameter(name: String, value: Any): ViolationBuilder = { params = params.updated(name, value); this }
+    def add(): Unit                                           = custom += Custom(messageTemplate, nodes.result(), params)
+
+/** One call: the routine of 6.2 with its result. Not thread-safe; one per call. */
+private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: FailFast, rootClass: String):
+  private val out       = ArrayBuffer.empty[Violation]
+  private val skipped   = ArrayBuffer.empty[Skipped]
+  private val evaluated = ArrayBuffer.empty[Evaluated]
+  private val done      = mutable.HashSet.empty[(ConstraintDescriptor, Path)]
+  private val violated  = mutable.HashSet.empty[Path]
+  private var stopped   = false
+  private var overlays  = List.empty[(AnyRef, Map[String, Change])]
+
+  def result: Violations = Violations(out.toVector, skipped.toVector, evaluated.toVector)
+
+  /** The requested plain groups in one pass, then each sequence group by group until one fails (4.5, 6.2). */
+  def passes(groups: Seq[Class[?]])(body: Vector[Class[?]] => Unit): Unit =
+    val requested = if groups.isEmpty then Vector(classOf[Default]) else groups.toVector
+    val plain     = requested.filter(engine.sequenceOf(_).isEmpty)
+    if plain.nonEmpty then body(plain)
+    for g <- requested; seq <- engine.sequenceOf(g) do
+      var i = 0
+      var failedStep = false
+      while i < seq.size && !failedStep && !stopped do
+        val before = out.size
+        body(Vector(seq(i)))
+        failedStep = out.size > before
+        i += 1
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // Pending changes (validateChanges): overlays by identity
+
+  def overlay(target: AnyRef, changes: Map[String, Change]): Unit =
+    overlays = (target, changes) :: overlays
+    val meta = engine.metadataOf(target.getClass)
+    for (name, change) <- changes do
+      val member = meta.member(name).getOrElse(throw new IllegalArgumentException(s"${Engine.className(target)} has no property $name"))
+      change match
+        case Change.Merge(sub) =>
+          engine.access.get(target, member) match
+            case Some(nested: AnyRef) => overlay(engine.unwrapper.unwrap(nested), sub) // the content of an Option
+            case nested: AnyRef if nested != None => overlay(engine.unwrapper.unwrap(nested), sub)
+            case _              => throw new IllegalArgumentException(s"cannot merge into ${Engine.className(target)}.$name: it holds no object")
+        case Change.Set(_) => ()
+
+  private def read(target: AnyRef, name: String, member: MemberProperty[?, ?]): Any =
+    overlays.collectFirst { case (o, cs) if o eq target => cs.get(name) }.flatten match
+      case Some(Change.Set(v)) => v
+      case _                   => engine.access.get(target, member)
+
+  private def valuesOf(target: AnyRef, meta: ClassConstraints[?]): PropertyValues = name =>
+    read(target, name, meta.member(name).getOrElse(throw new IllegalArgumentException(s"${Engine.className(target)} has no property $name")))
+
+  // ---------------------------------------------------------------------------------------------------------------
+  // The routine (6.2)
+
+  private def applies(c: ConstraintDescriptor, groups: Vector[Class[?]]): Boolean =
+    groups.exists(g => c.groups.exists(_.isAssignableFrom(g)))
+
+  def visit(obj: AnyRef, path: Path, onPath: List[AnyRef], groups: Vector[Class[?]], select: ClassConstraints[?] => Selection): Unit =
+    if stopped then return
+    val target = engine.unwrapper.unwrap(obj)
+    if onPath.exists(_ eq target) then return // the cycle rule of BV 5.7.1
+    val meta   = engine.metadataOf(target.getClass)
+    val sel    = select(meta)
+    val props  = meta.properties
+    val failed = mutable.HashSet.empty[String]
+    def pathOf(name: String) = path / engine.names.name(meta.descriptor, name)
+
+    // level 1: simple constraints, with their container elements
+    for pc <- props if !stopped do
+      val report = sel.reportSimple(pc.name)
+      if (report || sel.silentSimple(pc.name)) && engine.traversal.isReachable(target, pc.name) then
+        if simple(pc.node, read(target, pc.name, pc.member), pathOf(pc.name), target, groups, report) then failed += pc.name
+
+    // level 2: cross-property constraints, skipped while a dependency failed at level 1 (5.6)
+    lazy val values = valuesOf(target, meta)
+    for pc <- props if !stopped do
+      val cross = pc.constraints.filter(c => c.crossProperty && applies(c, groups) && sel.cross(pc.name, c))
+      if cross.nonEmpty && engine.traversal.isReachable(target, pc.name) then
+        val value = read(target, pc.name, pc.member)
+        val p     = pathOf(pc.name)
+        for c <- cross if !stopped do
+          if engine.crossMode == CrossPropertyMode.SkipOnDependencyViolation && c.dependencies.exists(failed) then skipped += Skipped(p, c)
+          else evaluate(c, value, p, target, values, report = true)
+
+    // level 3: cascades
+    for pc <- props if !stopped && pc.node.cascadesAnywhere do
+      sel.cascadeInto(pc.name).foreach { child =>
+        if engine.traversal.isReachable(target, pc.name) && engine.traversal.isCascadable(target, pc.name) then
+          cascade(pc.node, read(target, pc.name, pc.member), pathOf(pc.name), target :: onPath, groups, child)
+      }
+
+  /** `validateValue`: the simple constraints of one property against a candidate; cross-property ones are skipped. */
+  def value(meta: ClassConstraints[?], name: String, candidate: Any, groups: Vector[Class[?]]): Unit =
+    meta.property(name).foreach { pc =>
+      val p = Path.root / engine.names.name(meta.descriptor, name)
+      simple(pc.node, candidate, p, null, groups, report = true)
+      pc.constraints.filter(c => c.crossProperty && applies(c, groups)).foreach(c => skipped += Skipped(p, c))
+    }
+
+  private def simple(node: ConstraintNode, value: Any, path: Path, leaf: AnyRef, groups: Vector[Class[?]], report: Boolean): Boolean =
+    var failed = false
+    for c <- node.constraints if !stopped && !c.crossProperty && applies(c, groups) do
+      if evaluate(c, value, path, leaf, null, report) then failed = true
+    for en <- node.each; (sub, v) <- Engine.elements(value) if !stopped do
+      if simple(en, v, path ++ sub, leaf, groups, report) then failed = true
+    for kn <- node.eachKey; k <- Engine.keys(value) if !stopped do
+      if simple(kn, k, path.atMapKey(k), leaf, groups, report) then failed = true
+    for vn <- node.eachValue; (k, v) <- Engine.entries(value) if !stopped do
+      if simple(vn, v, path.atKey(k), leaf, groups, report) then failed = true
+    failed
+
+  private def cascade(node: ConstraintNode, value: Any, path: Path, onPath: List[AnyRef], groups: Vector[Class[?]], select: ClassConstraints[?] => Selection): Unit =
+    if node.cascades then
+      for (sub, v) <- Engine.targets(value) if !stopped do
+        v match
+          case r: AnyRef => visit(r, path ++ sub, onPath, groups, select)
+          case _         => ()
+    for en <- node.each; (sub, v) <- Engine.elements(value) if !stopped do cascade(en, v, path ++ sub, onPath, groups, select)
+    for kn <- node.eachKey; k <- Engine.keys(value) if !stopped do cascade(kn, k, path.atMapKey(k), onPath, groups, select)
+    for vn <- node.eachValue; (k, v) <- Engine.entries(value) if !stopped do cascade(vn, v, path.atKey(k), onPath, groups, select)
+
+  /** Evaluates one declaration; true if it failed. A silent evaluation only answers (5.6, partial calls). */
+  private def evaluate(c: ConstraintDescriptor, value: Any, path: Path, leaf: AnyRef, values: PropertyValues, report: Boolean): Boolean =
+    if !report then check(c, value, path, leaf, values).nonEmpty
+    else
+      val key = (c, path)
+      if done(key) then false // evaluated in an earlier step of this call (6.2)
+      else if failFast == FailFast.FirstPerProperty && violated(path) then true
+      else
+        done += key
+        evaluated += Evaluated(path, c)
+        val vs = check(c, value, path, leaf, values)
+        vs.foreach(add)
+        vs.nonEmpty
+
+  private def add(v: Violation): Unit =
+    if !stopped && !(failFast == FailFast.FirstPerProperty && violated(v.path)) then
+      violated += v.path
+      out += v
+      if failFast == FailFast.FirstViolation then stopped = true
+
+  /** A declaration with its composing constraints (4.3). */
+  private def check(c: ConstraintDescriptor, value: Any, path: Path, leaf: AnyRef, values: PropertyValues): Vector[Violation] =
+    if c.composing.isEmpty then run(c, value, path, leaf, values)
+    else
+      val parts = c.composing.flatMap(check(_, value, path, leaf, values))
+      val own   = run(c, value, path, leaf, values)
+      if !c.reportAsSingleViolation then parts ++ own
+      else if parts.isEmpty && own.isEmpty then Vector.empty
+      else Vector(violation(c, c.messageTemplate, path, c.attributes, value, leaf))
+
+  private type VV = ConstraintValidator[StaticAnnotation, Any]
+  private type XV = CrossPropertyValidator[StaticAnnotation, Any]
+
+  /** Runs the declaration's validator: chosen by the value's class for a present value (4.2). */
+  private def run(c: ConstraintDescriptor, value: Any, path: Path, leaf: AnyRef, values: PropertyValues): Vector[Violation] =
+    if c.validators.isEmpty then return Vector.empty
+    val ctx = new Context(engine.extensions)
+    def absent(none: Boolean): Boolean = c.validators.head match
+      case v: ConstraintValidator[?, ?]    => if none then v.asInstanceOf[VV].isValidNone(c.annotation) else v.asInstanceOf[VV].isValidAbsent(c.annotation)
+      case v: CrossPropertyValidator[?, ?] => v.asInstanceOf[XV].isValidAbsent(c.annotation, values, ctx)
+    def present(x: Any): Boolean =
+      val i = c.validators.indexWhere(_.accepts(x))
+      if i < 0 then
+        throw new ConstraintDeclarationException(s"V104: no validator of $c accepts a ${x.getClass.getName} (at ${path.render} of $rootClass)")
+      c.validators(i) match
+        case v: ConstraintValidator[?, ?]    => v.asInstanceOf[VV].checkPrepared(x, c.annotation, c.prepared(i), ctx)
+        case v: CrossPropertyValidator[?, ?] => v.asInstanceOf[XV].isValid(x, c.annotation, values, ctx)
+    val ok = value match
+      case null       => absent(none = false)
+      case None       => absent(none = true)
+      case Some(null) => absent(none = false)
+      case Some(x)    => present(x)
+      case x          => present(x)
+    if ok then Vector.empty
+    else
+      val parameters = c.attributes ++ ctx.parameters
+      if ctx.custom.nonEmpty then
+        ctx.custom.toVector.map(cv => violation(c, cv.template, path ++ cv.nodes, parameters ++ cv.parameters, value, leaf))
+      else Vector(violation(c, c.messageTemplate, path, parameters, value, leaf))
+
+  private def violation(c: ConstraintDescriptor, template: String, path: Path, parameters: Map[String, Any], value: Any, leaf: AnyRef): Violation =
+    val message = engine.interpolator.interpolate(template, parameters, locale, Engine.labelKey(parameters, leaf))
+    Violation(path, c, template, parameters, message, value, rootClass, leaf)
+
+/** The validator (12.1). */
+private[validation] final class ValidatorImpl(engine: Engine, locale: Option[LocaleTag], failFast: FailFast) extends Validator:
+
+  private def start(root: Any): Run =
+    if root == null then throw new IllegalArgumentException("cannot validate null")
+    val l = locale.orElse(engine.resolver.flatMap(_.locale())).getOrElse(engine.defaultLocale)
+    new Run(engine, l, failFast, Engine.className(root))
+
+  private def target(value: Any): AnyRef = engine.unwrapper.unwrap(value.asInstanceOf[AnyRef])
+
+  private def requireProperty(meta: ClassConstraints[?], name: String): Unit =
+    if meta.member(name).isEmpty then throw new IllegalArgumentException(s"${meta.descriptor.fullName} has no property $name")
+
+  def validate[T](value: T, groups: Class[?]*): Violations =
+    val r = start(value)
+    r.passes(groups)(g => r.visit(target(value), Path.root, Nil, g, Selection.all))
+    r.result
+
+  def validateProperty[T](value: T, property: String, groups: Class[?]*): Violations =
+    val r = start(value)
+    requireProperty(engine.metadataOf(target(value).getClass), property)
+    r.passes(groups)(g => r.visit(target(value), Path.root, Nil, g, m => Selection.property(m, property)))
+    r.result
+
+  def validateValue[T](property: String, candidate: Any, groups: Class[?]*)(using TypeToken[T]): Violations =
+    val d    = Reflection.of[T]
+    val meta = engine.metadataOf(d.runtimeClass)
+    requireProperty(meta, property)
+    val r = new Run(engine, locale.orElse(engine.resolver.flatMap(_.locale())).getOrElse(engine.defaultLocale), failFast, d.fullName)
+    r.passes(groups)(g => r.value(meta, property, candidate, g))
+    r.result
+
+  def validateChanges[T](value: T, changes: Map[String, Change], scope: ChangeScope, groups: Class[?]*): Violations =
+    val r = start(value)
+    r.overlay(target(value), changes)
+    val select: ClassConstraints[?] => Selection = scope match
+      case ChangeScope.All      => Selection.all
+      case ChangeScope.Affected => m => Selection.changes(m, changes)
+    r.passes(groups)(g => r.visit(target(value), Path.root, Nil, g, select))
+    r.result
+
+  def validateAffected[T](value: T, changed: Set[String], groups: Class[?]*): Violations =
+    val r    = start(value)
+    val meta = engine.metadataOf(target(value).getClass)
+    changed.foreach(requireProperty(meta, _))
+    r.passes(groups)(g => r.visit(target(value), Path.root, Nil, g, m => Selection.affected(m, changed, _ => None)))
+    r.result
+
+  def withLocale(l: LocaleTag): Validator    = new ValidatorImpl(engine, Some(l), failFast)
+  def withFailFast(mode: FailFast): Validator = new ValidatorImpl(engine, locale, mode)

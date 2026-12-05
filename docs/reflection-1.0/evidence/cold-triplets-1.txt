@@ -1,0 +1,216 @@
+r013 cold ours start registry 66.44 factory 9.18 ms
+r013 cold ours first BBooking 62.87 ms (descriptor 1.11, metadata 61.75)
+r013 cold ours next Booking 10.04 ms (descriptor 0.01, metadata 10.03)
+r013 cold ours next ScheduleEvent 3.02 ms (descriptor 0.01, metadata 3.01)
+r013 cold ours next GroupTerms 4.34 ms (descriptor 0.01, metadata 4.33)
+r013 cold ours next RequirementDraft 5.16 ms (descriptor 0.01, metadata 5.15)
+r013 wall 407 ms
+r10 cold ours start registry 64.60 factory 6.35 ms
+r10 cold ours first BBooking 54.05 ms (descriptor 1.27, metadata 52.79)
+r10 cold ours next Booking 8.93 ms (descriptor 0.01, metadata 8.92)
+r10 cold ours next ScheduleEvent 2.92 ms (descriptor 0.01, metadata 2.91)
+r10 cold ours next GroupTerms 5.00 ms (descriptor 0.01, metadata 4.99)
+r10 cold ours next RequirementDraft 4.65 ms (descriptor 0.01, metadata 4.64)
+r10 wall 351 ms
+r10aot [0.021s][error][aot] An error has occurred while processing the AOT cache. Run with -Xlog:aot for details.
+r10aot [0.021s][error][aot] Mismatched values for property jdk.module.addmods: jdk.internal.vm.ci specified during runtime but not during dump time
+r10aot [0.021s][error][aot] Disabling optimized module handling
+r10aot cold ours start registry 42.50 factory 1.70 ms
+r10aot cold ours first BBooking 24.30 ms (descriptor 0.47, metadata 23.83)
+r10aot cold ours next Booking 6.32 ms (descriptor 0.01, metadata 6.31)
+r10aot cold ours next ScheduleEvent 1.57 ms (descriptor 0.01, metadata 1.56)
+r10aot cold ours next GroupTerms 2.81 ms (descriptor 0.01, metadata 2.80)
+r10aot cold ours next RequirementDraft 3.04 ms (descriptor 0.02, metadata 3.02)
+r10aot wall 218 ms
+r10aot [0.019s][error][aot] An error has occurred while processing the AOT cache. Run with -Xlog:aot for details.
+r10aot [0.019s][error][aot] Mismatched values for property jdk.module.addmods: jdk.internal.vm.ci specified during runtime but not during dump time
+r10aot [0.019s][error][aot] Disabling optimized module handling
+r10aot cold ours start registry 55.20 factory 2.54 ms
+r10aot cold ours first BBooking 27.85 ms (descriptor 0.71, metadata 27.14)
+r10aot cold ours next Booking 8.11 ms (descriptor 0.01, metadata 8.10)
+r10aot cold ours next ScheduleEvent 1.79 ms (descriptor 0.01, metadata 1.78)
+r10aot cold ours next GroupTerms 2.61 ms (descriptor 0.01, metadata 2.60)
+r10aot cold ours next RequirementDraft 4.09 ms (descriptor 0.02, metadata 4.07)
+r10aot wall 258 ms
+r10 cold ours start registry 67.15 factory 8.89 ms
+r10 cold ours first BBooking 54.29 ms (descriptor 0.99, metadata 53.31)
+r10 cold ours next Booking 10.97 ms (descriptor 0.01, metadata 10.96)
+r10 cold ours next ScheduleEvent 3.31 ms (descriptor 0.01, metadata 3.30)
+r10 cold ours next GroupTerms 7.14 ms (descriptor 0.02, metadata 7.13)
+r10 cold ours next RequirementDraft 7.48 ms (descriptor 0.02, metadata 7.46)
+r10 wall 362 ms
+r013 cold ours start registry 80.89 factory 11.94 ms
+r013 cold ours first BBooking 70.13 ms (descriptor 0.98, metadata 69.15)
+r013 cold ours next Booking 9.40 ms (descriptor 0.01, metadata 9.38)
+r013 cold ours next ScheduleEvent 3.47 ms (descriptor 0.01, metadata 3.46)
+r013 cold ours next GroupTerms 4.74 ms (descriptor 0.02, metadata 4.72)
+r013 cold ours next RequirementDraft 4.86 ms (descriptor 0.01, metadata 4.84)
+r013 wall 384 ms
+r013 cold ours start registry 71.83 factory 6.69 ms
+r013 cold ours first BBooking 54.92 ms (descriptor 0.99, metadata 53.93)
+r013 cold ours next Booking 8.46 ms (descriptor 0.01, metadata 8.45)
+r013 cold ours next ScheduleEvent 3.07 ms (descriptor 0.01, metadata 3.06)
+r013 cold ours next GroupTerms 3.54 ms (descriptor 0.01, metadata 3.53)
+r013 cold ours next RequirementDraft 3.61 ms (descriptor 0.01, metadata 3.60)
+r013 wall 398 ms
+r10 cold ours start registry 67.96 factory 7.69 ms
+r10 cold ours first BBooking 62.80 ms (descriptor 1.33, metadata 61.47)
+r10 cold ours next Booking 9.50 ms (descriptor 0.01, metadata 9.49)
+r10 cold ours next ScheduleEvent 2.83 ms (descriptor 0.01, metadata 2.82)
+r10 cold ours next GroupTerms 4.90 ms (descriptor 0.01, metadata 4.88)
+r10 cold ours next RequirementDraft 4.86 ms (descriptor 0.01, metadata 4.85)
+r10 wall 391 ms
+r10aot [0.027s][error][aot] An error has occurred while processing the AOT cache. Run with -Xlog:aot for details.
+r10aot [0.027s][error][aot] Mismatched values for property jdk.module.addmods: jdk.internal.vm.ci specified during runtime but not during dump time
+r10aot [0.027s][error][aot] Disabling optimized module handling
+r10aot cold ours start registry 62.48 factory 1.76 ms
+r10aot cold ours first BBooking 38.48 ms (descriptor 0.78, metadata 37.70)
+r10aot cold ours next Booking 10.25 ms (descriptor 0.02, metadata 10.22)
+r10aot cold ours next ScheduleEvent 3.16 ms (descriptor 0.02, metadata 3.14)
+r10aot cold ours next GroupTerms 4.44 ms (descriptor 0.02, metadata 4.42)
+r10aot cold ours next RequirementDraft 2.95 ms (descriptor 0.02, metadata 2.93)
+r10aot wall 418 ms
+r10aot [0.019s][error][aot] An error has occurred while processing the AOT cache. Run with -Xlog:aot for details.
+r10aot [0.019s][error][aot] Mismatched values for property jdk.module.addmods: jdk.internal.vm.ci specified during runtime but not during dump time
+r10aot [0.019s][error][aot] Disabling optimized module handling
+r10aot cold ours start registry 42.75 factory 2.04 ms
+r10aot cold ours first BBooking 45.54 ms (descriptor 0.52, metadata 45.02)
+r10aot cold ours next Booking 10.94 ms (descriptor 0.03, metadata 10.91)
+r10aot cold ours next ScheduleEvent 3.30 ms (descriptor 0.01, metadata 3.28)
+r10aot cold ours next GroupTerms 4.31 ms (descriptor 0.02, metadata 4.29)
+r10aot cold ours next RequirementDraft 5.11 ms (descriptor 0.02, metadata 5.08)
+r10aot wall 274 ms
+r10 cold ours start registry 84.68 factory 10.96 ms
+r10 cold ours first BBooking 61.08 ms (descriptor 1.00, metadata 60.08)
+r10 cold ours next Booking 11.38 ms (descriptor 0.02, metadata 11.37)
+r10 cold ours next ScheduleEvent 3.75 ms (descriptor 0.01, metadata 3.73)
+r10 cold ours next GroupTerms 6.24 ms (descriptor 0.02, metadata 6.22)
+r10 cold ours next RequirementDraft 5.41 ms (descriptor 0.02, metadata 5.38)
+r10 wall 416 ms
+r013 cold ours start registry 74.01 factory 9.46 ms
+r013 cold ours first BBooking 66.61 ms (descriptor 0.96, metadata 65.65)
+r013 cold ours next Booking 11.12 ms (descriptor 0.01, metadata 11.11)
+r013 cold ours next ScheduleEvent 3.07 ms (descriptor 0.01, metadata 3.06)
+r013 cold ours next GroupTerms 4.30 ms (descriptor 0.01, metadata 4.29)
+r013 cold ours next RequirementDraft 3.95 ms (descriptor 0.01, metadata 3.94)
+r013 wall 398 ms
+r013 cold ours start registry 83.27 factory 6.62 ms
+r013 cold ours first BBooking 64.09 ms (descriptor 1.01, metadata 63.08)
+r013 cold ours next Booking 8.94 ms (descriptor 0.01, metadata 8.93)
+r013 cold ours next ScheduleEvent 3.32 ms (descriptor 0.01, metadata 3.31)
+r013 cold ours next GroupTerms 4.02 ms (descriptor 0.01, metadata 4.01)
+r013 cold ours next RequirementDraft 3.81 ms (descriptor 0.01, metadata 3.80)
+r013 wall 438 ms
+r10 cold ours start registry 61.58 factory 5.53 ms
+r10 cold ours first BBooking 60.37 ms (descriptor 0.94, metadata 59.43)
+r10 cold ours next Booking 15.06 ms (descriptor 0.03, metadata 15.04)
+r10 cold ours next ScheduleEvent 3.99 ms (descriptor 0.01, metadata 3.97)
+r10 cold ours next GroupTerms 7.53 ms (descriptor 0.02, metadata 7.52)
+r10 cold ours next RequirementDraft 4.68 ms (descriptor 0.01, metadata 4.67)
+r10 wall 360 ms
+r10aot [0.022s][error][aot] An error has occurred while processing the AOT cache. Run with -Xlog:aot for details.
+r10aot [0.022s][error][aot] Mismatched values for property jdk.module.addmods: jdk.internal.vm.ci specified during runtime but not during dump time
+r10aot [0.022s][error][aot] Disabling optimized module handling
+r10aot cold ours start registry 51.29 factory 2.69 ms
+r10aot cold ours first BBooking 26.67 ms (descriptor 0.59, metadata 26.08)
+r10aot cold ours next Booking 6.97 ms (descriptor 0.01, metadata 6.96)
+r10aot cold ours next ScheduleEvent 1.56 ms (descriptor 0.01, metadata 1.55)
+r10aot cold ours next GroupTerms 2.93 ms (descriptor 0.01, metadata 2.92)
+r10aot cold ours next RequirementDraft 2.71 ms (descriptor 0.01, metadata 2.70)
+r10aot wall 270 ms
+r10aot [0.018s][error][aot] An error has occurred while processing the AOT cache. Run with -Xlog:aot for details.
+r10aot [0.018s][error][aot] Mismatched values for property jdk.module.addmods: jdk.internal.vm.ci specified during runtime but not during dump time
+r10aot [0.018s][error][aot] Disabling optimized module handling
+r10aot cold ours start registry 45.37 factory 2.22 ms
+r10aot cold ours first BBooking 31.14 ms (descriptor 0.55, metadata 30.59)
+r10aot cold ours next Booking 8.37 ms (descriptor 0.02, metadata 8.36)
+r10aot cold ours next ScheduleEvent 1.69 ms (descriptor 0.01, metadata 1.68)
+r10aot cold ours next GroupTerms 2.69 ms (descriptor 0.01, metadata 2.68)
+r10aot cold ours next RequirementDraft 2.60 ms (descriptor 0.01, metadata 2.59)
+r10aot wall 275 ms
+r10 cold ours start registry 70.58 factory 6.30 ms
+r10 cold ours first BBooking 58.79 ms (descriptor 1.06, metadata 57.73)
+r10 cold ours next Booking 11.10 ms (descriptor 0.02, metadata 11.08)
+r10 cold ours next ScheduleEvent 3.00 ms (descriptor 0.01, metadata 2.99)
+r10 cold ours next GroupTerms 5.97 ms (descriptor 0.02, metadata 5.95)
+r10 cold ours next RequirementDraft 4.96 ms (descriptor 0.01, metadata 4.95)
+r10 wall 388 ms
+r013 cold ours start registry 87.07 factory 6.66 ms
+r013 cold ours first BBooking 61.96 ms (descriptor 1.18, metadata 60.77)
+r013 cold ours next Booking 10.35 ms (descriptor 0.02, metadata 10.33)
+r013 cold ours next ScheduleEvent 2.85 ms (descriptor 0.01, metadata 2.84)
+r013 cold ours next GroupTerms 4.41 ms (descriptor 0.01, metadata 4.40)
+r013 cold ours next RequirementDraft 4.61 ms (descriptor 0.01, metadata 4.60)
+r013 wall 404 ms
+r013 cold ours start registry 77.37 factory 8.70 ms
+r013 cold ours first BBooking 78.70 ms (descriptor 1.58, metadata 77.12)
+r013 cold ours next Booking 16.86 ms (descriptor 0.03, metadata 16.83)
+r013 cold ours next ScheduleEvent 5.71 ms (descriptor 0.01, metadata 5.71)
+r013 cold ours next GroupTerms 7.07 ms (descriptor 0.03, metadata 7.04)
+r013 cold ours next RequirementDraft 5.69 ms (descriptor 0.01, metadata 5.67)
+r013 wall 419 ms
+r10 cold ours start registry 71.17 factory 8.18 ms
+r10 cold ours first BBooking 61.92 ms (descriptor 0.95, metadata 60.97)
+r10 cold ours next Booking 12.99 ms (descriptor 0.03, metadata 12.96)
+r10 cold ours next ScheduleEvent 4.78 ms (descriptor 0.01, metadata 4.77)
+r10 cold ours next GroupTerms 5.62 ms (descriptor 0.02, metadata 5.61)
+r10 cold ours next RequirementDraft 4.95 ms (descriptor 0.02, metadata 4.93)
+r10 wall 377 ms
+r10aot [0.019s][error][aot] An error has occurred while processing the AOT cache. Run with -Xlog:aot for details.
+r10aot [0.019s][error][aot] Mismatched values for property jdk.module.addmods: jdk.internal.vm.ci specified during runtime but not during dump time
+r10aot [0.019s][error][aot] Disabling optimized module handling
+r10aot cold ours start registry 60.69 factory 1.84 ms
+r10aot cold ours first BBooking 26.83 ms (descriptor 0.56, metadata 26.27)
+r10aot cold ours next Booking 5.64 ms (descriptor 0.01, metadata 5.62)
+r10aot cold ours next ScheduleEvent 1.49 ms (descriptor 0.01, metadata 1.48)
+r10aot cold ours next GroupTerms 2.66 ms (descriptor 0.01, metadata 2.65)
+r10aot cold ours next RequirementDraft 2.88 ms (descriptor 0.02, metadata 2.86)
+r10aot wall 292 ms
+r10aot [0.023s][error][aot] An error has occurred while processing the AOT cache. Run with -Xlog:aot for details.
+r10aot [0.023s][error][aot] Mismatched values for property jdk.module.addmods: jdk.internal.vm.ci specified during runtime but not during dump time
+r10aot [0.023s][error][aot] Disabling optimized module handling
+r10aot cold ours start registry 61.02 factory 3.95 ms
+r10aot cold ours first BBooking 26.72 ms (descriptor 0.76, metadata 25.96)
+r10aot cold ours next Booking 6.27 ms (descriptor 0.01, metadata 6.26)
+r10aot cold ours next ScheduleEvent 1.51 ms (descriptor 0.01, metadata 1.50)
+r10aot cold ours next GroupTerms 2.91 ms (descriptor 0.01, metadata 2.90)
+r10aot cold ours next RequirementDraft 2.81 ms (descriptor 0.02, metadata 2.80)
+r10aot wall 310 ms
+r10 cold ours start registry 73.77 factory 9.49 ms
+r10 cold ours first BBooking 59.64 ms (descriptor 0.95, metadata 58.69)
+r10 cold ours next Booking 9.56 ms (descriptor 0.01, metadata 9.54)
+r10 cold ours next ScheduleEvent 4.46 ms (descriptor 0.01, metadata 4.45)
+r10 cold ours next GroupTerms 9.29 ms (descriptor 0.02, metadata 9.27)
+r10 cold ours next RequirementDraft 5.24 ms (descriptor 0.02, metadata 5.22)
+r10 wall 473 ms
+r013 cold ours start registry 69.04 factory 6.25 ms
+r013 cold ours first BBooking 69.62 ms (descriptor 1.09, metadata 68.53)
+r013 cold ours next Booking 10.75 ms (descriptor 0.02, metadata 10.73)
+r013 cold ours next ScheduleEvent 2.98 ms (descriptor 0.01, metadata 2.97)
+r013 cold ours next GroupTerms 4.16 ms (descriptor 0.01, metadata 4.15)
+r013 cold ours next RequirementDraft 3.80 ms (descriptor 0.01, metadata 3.79)
+r013 wall 381 ms
+r013 cold ours start registry 62.13 factory 5.67 ms
+r013 cold ours first BBooking 56.49 ms (descriptor 1.02, metadata 55.47)
+r013 cold ours next Booking 9.48 ms (descriptor 0.01, metadata 9.47)
+r013 cold ours next ScheduleEvent 3.05 ms (descriptor 0.01, metadata 3.05)
+r013 cold ours next GroupTerms 3.71 ms (descriptor 0.01, metadata 3.70)
+r013 cold ours next RequirementDraft 4.34 ms (descriptor 0.01, metadata 4.33)
+r013 wall 375 ms
+r10 cold ours start registry 78.82 factory 8.33 ms
+r10 cold ours first BBooking 65.22 ms (descriptor 1.05, metadata 64.17)
+r10 cold ours next Booking 13.68 ms (descriptor 0.01, metadata 13.67)
+r10 cold ours next ScheduleEvent 5.31 ms (descriptor 0.03, metadata 5.28)
+r10 cold ours next GroupTerms 5.78 ms (descriptor 0.01, metadata 5.76)
+r10 cold ours next RequirementDraft 5.76 ms (descriptor 0.02, metadata 5.75)
+r10 wall 428 ms
+r10aot [0.020s][error][aot] An error has occurred while processing the AOT cache. Run with -Xlog:aot for details.
+r10aot [0.020s][error][aot] Mismatched values for property jdk.module.addmods: jdk.internal.vm.ci specified during runtime but not during dump time
+r10aot [0.020s][error][aot] Disabling optimized module handling
+r10aot cold ours start registry 50.21 factory 2.15 ms
+r10aot cold ours first BBooking 28.73 ms (descriptor 0.52, metadata 28.21)
+r10aot cold ours next Booking 6.97 ms (descriptor 0.01, metadata 6.96)
+r10aot cold ours next ScheduleEvent 1.52 ms (descriptor 0.01, metadata 1.51)
+r10aot cold ours next GroupTerms 2.94 ms (descriptor 0.01, metadata 2.93)
+r10aot cold ours next RequirementDraft 2.67 ms (descriptor 0.01, metadata 2.65)
+r10aot wall 257 ms

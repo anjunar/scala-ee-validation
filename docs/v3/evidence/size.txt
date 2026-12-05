@@ -1,0 +1,5 @@
+# fullLinkJS main.js of size/base and size/core (bytes; gzip -9), V3's final core, measured 2026-12-05T01:00:59+01:00 after sbt-final.txt
+size-base fullLinkJS 1181999 gzip 176658
+size-core fullLinkJS 1936845 gzip 275255
+growth gzip +98597 (275255 - 176658); budget of Q-V15 +83226; over by 15371
+# V2 (docs/v2/evidence/size.txt): size-core fullLinkJS 1932848 gzip 274547, growth gzip +97889; V3 adds 3997 B raw, 708 B gzip (its changes to the core, docs/v3/report.md §6)

@@ -1,0 +1,15 @@
+# Reach experiments on size/core's fullLinkJS (bytes; gzip -9; size/base 176658), 2026-12-04T19:22:37+01:00.
+# Constraints.scala changed temporarily for each, then restored (sha1 883991245518cace15a818a065dd89ad07be60c8).
+# First series on the code before the last two reductions (index map, attributes), second on the final code.
+before  baseline core 1997334 gzip 282897 growth +106239
+before  A        core 1856460 gzip 267311 growth +90653
+before  A+B      core 1714244 gzip 257357 growth +80699
+final   baseline core 1951345 gzip 276759 growth +100101
+final   A        core 1810249 gzip 261089 growth +84431
+final   A+B      core 1668039 gzip 251183 growth +74525
+# A: validatedBy emptied in every built-in but @NotBlank and @Min, the two the form uses: only their validators are reachable.
+# B: in addition @reflect and @Constraint removed from every other built-in (and @Each, @EachKey, @EachValue): only the two used classes are described.
+# Third series on the final code, after the cold-path rewrite of MetadataBuilder (A-V8), 2026-12-04T19:47:27+01:00; Constraints.scala restored, sha1 883991245518cace15a818a065dd89ad07be60c8 verified.
+final2  baseline core 1932528 gzip 274379 growth +97721
+final2  A        core 1790347 gzip 258422 growth +81764
+final2  A+B      core 1648147 gzip 248532 growth +71874

@@ -1,0 +1,83 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\project
+[info] resolving key references (29757 settings) ...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation\scala-ee-validation_sjs1_3-0.1.0-SNAPSHOT.pom
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\scala-ee-validation\scala-ee-validation_3-0.1.0-SNAPSHOT.pom
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\sbt-scala-ee-validation\sbt-scala-ee-validation_sbt2_3-0.1.0-SNAPSHOT.pom
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\scala-ee-validation-check\scala-ee-validation-check_3-0.1.0-SNAPSHOT.pom
+[info] [scalaEeValidationJS] compiling 6 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation\classes ...
+[info] [check] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\scala-ee-validation-check\classes ...
+[warn] Option -classpath was updated
+[warn] Option -classpath was updated
+[info] [check] done compiling
+[warn] Option -classpath was updated
+[warn] one warning found
+[warn] one warning found
+[warn] one warning found
+[info] [scalaEeValidationJS] done compiling
+[info] [scalaEeValidationJS] compiling 5 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation\classes ...
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] [scalaEeValidationJS] done compiling
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\poms\scala-ee-validation-check_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\poms\sbt-scala-ee-validation_sbt2_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\jars\sbt-scala-ee-validation_sbt2_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\jars\scala-ee-validation-check_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\srcs\sbt-scala-ee-validation_sbt2_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\srcs\scala-ee-validation-check_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\docs\sbt-scala-ee-validation_sbt2_3-javadoc.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\docs\scala-ee-validation-check_3-javadoc.jar
+[info] [scalaEeValidationJS] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation\classes ...
+[info] [scalaEeValidationJS] done compiling
+[info] [scalaEeValidationJS] compiling 7 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation\classes ...
+[info] [scalaEeValidationJS] done compiling
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\poms\scala-ee-validation_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\jars\scala-ee-validation_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\srcs\scala-ee-validation_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\docs\scala-ee-validation_3-javadoc.jar
+[info] reflectionGenerate[com_anjunar_scala_ee_validation]: classes=49 written=3 unchanged=48 deleted=0 warnings=0 infos=1 encoded-bytes=49188 generator-ms=2212 type-infos=47 type-bytes=10092 in 2303 ms (class loader, new, layout ${OUT}/sjs1/scala-3.9.0/scala-ee-validation/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/scala-ee-validation/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/scala-ee-validation/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/scala-ee-validation/reflect-archive/com_anjunar_scala_ee_validation.zip)
+[info] [reflection] info R122 com/anjunar/scalaee/validation/Change.tasty: 105 classes are outside the selection and not described (reflectionScope Annotated, reflectionInclude, reflectionExclude, @unreflected): com.anjunar.scalaee.validation.Change, com.anjunar.scalaee.validation.Change.Set, com.anjunar.scalaee.validation.Change.Merge, com.anjunar.scalaee.validation.ChangeScope, com.anjunar.scalaee.validation.ConstraintDeclarationException, com.anjunar.scalaee.validation.ConstraintDefinitionException, com.anjunar.scalaee.validation.ConstraintViolationException, com.anjunar.scalaee.validation.CrossPropertyMode, com.anjunar.scalaee.validation.Default, com.anjunar.scalaee.validation.Evaluated, com.anjunar.scalaee.validation.FailFast, com.anjunar.scalaee.validation.GroupDefinitionException, com.anjunar.scalaee.validation.Path, com.anjunar.scalaee.validation.Path, com.anjunar.scalaee.validation.PathNode, com.anjunar.scalaee.validation.PathNode.Property, com.anjunar.scalaee.validation.PathNode.Index, com.anjunar.scalaee.validation.PathNode.Key, com.anjunar.scalaee.validation.PathNode.MapKey, com.anjunar.scalaee.validation.PropertyRef, ...
+[info] reflectionGenerate[com_anjunar_scala_ee_validation]: declared the output archive (66647 bytes) in 6 ms; body 2313 ms
+[info] [scalaEeValidationJS] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation\reflect-classes ...
+[info] [scalaEeValidationJS] done compiling
+[warn] Option -classpath was updated
+[warn] one warning found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\poms\scala-ee-validation_sjs1_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\jars\scala-ee-validation_sjs1_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\srcs\scala-ee-validation_sjs1_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\docs\scala-ee-validation_sjs1_3-javadoc.jar
+[info] Running 1 / 1 (100,00%) scripted tests with LauncherBased(C:\Users\Patrick\AppData\Local\Coursier\Cache\v1\https\repo1.maven.org\maven2\org\scala-sbt\sbt-launch\2.1.2\sbt-launch-2.1.2.jar)
+[info] Running validation/diagnostics
+[error] [info] [launcher] getting org.scala-sbt sbt 2.1.2  (this may take some time)...
+[error] WARNING: A restricted method in java.lang.System has been called
+[error] WARNING: java.lang.System::loadLibrary has been called by xsbt.boot.internal.shaded.coursier.jniutils.LoadWindowsLibrary in an unnamed module (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[error] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[error] 
+[error] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[error] [info] [launcher] getting Scala 3.9.0 (for sbt)...
+[info] [info] Updated file C:\Users\Patrick\AppData\Local\Temp\sbt_719a7e1e\project\build.properties: set sbt.version to 2.1.2
+[info] [info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] [info] loading project definition from C:\Users\Patrick\AppData\Local\Temp\sbt_719a7e1e\project
+[info] [info] resolving key references (66539 settings) ...
+[info] [info] set current project to root (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_719a7e1e/)
+[info] [info] [good] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_719a7e1e\target\out\jvm\scala-3.9.0\good\classes ...
+[info] [info] [good] done compiling
+[info] [info] reflectionGenerate[com_example_good]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=3151 generator-ms=1141 type-infos=45 type-bytes=10176 in 1230 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/good/src_managed/reflect;${OUT}/jvm/scala-3.9.0/good/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/good/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/good/reflect-archive/com_example_good.zip)
+[info] [info] reflectionGenerate[com_example_good]: declared the output archive (7635 bytes) in 10 ms; body 1243 ms
+[info] [info] [good] compiling 3 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_719a7e1e\target\out\jvm\scala-3.9.0\good\reflect-classes ...
+[info] [info] [good] done compiling

@@ -1,0 +1,338 @@
+// Scala EE Validation: root build (phases V1 to V3, docs/ARCHITECTURE.md 17.1).
+//
+// Layout (11.1)
+//   scala-ee-validation        the core: constraint model, engine, metadata, results, messages, the built-in catalog
+//                              and the SPIs. JVM and Scala.js rows of one projectMatrix; native images use the JVM row.
+//   scala-ee-validation-time   the temporal constraints (phase V3): java.time, on Scala.js through scala-java-time.
+//   scala-ee-validation-extras the check-digit constraints (phase V3); @Normalized on the JVM only.
+//   scala-ee-validation-tests  the conformance suite (17.2): one main program, run on the JVM, on Node.js and as a
+//                              native image. Not published.
+//   bench                      JVM only, not published: the measurements of A-V8 against Hibernate Validator. The
+//                              exception of 16.2 extended to V1 (16.5): no published module depends on Hibernate.
+//   size                       the size programs of A-V6 and Q-V15 (base and core, JVM and Scala.js). Not published.
+//   scala-ee-validation-check  the build check's program (13.1, phase V2): JVM, run by the plugin in a forked JVM.
+//   sbt-scala-ee-validation    the sbt plugin (13.2, phase V2): catalogs, validationCheck. Not aggregated; its scripted
+//                              tests consume it and the artifacts above published locally.
+//
+// ap0/ is the prototype's own build, kept as it ran; spikes/ holds experiments. Neither is part of this build.
+//
+// Consumes the published Scala EE Reflection plugin and artifacts from the local Ivy repository (project/plugins.sbt).
+
+lazy val scalaV = "3.9.0"
+
+ThisBuild / organization := "com.anjunar"
+ThisBuild / scalaVersion := scalaV
+ThisBuild / scalacOptions ++= Seq("-deprecation", "-feature", "-unchecked")
+
+def root(path: String*): File = path.foldLeft(file("."))(_ / _)
+
+/** The catalog object `pkg.name` from `dir/src/main/messages/ValidationMessages*.properties` (8.3). */
+def catalog(dir: String, pkg: String, name: String) = Seq(
+  Compile / sourceGenerators += Def.task {
+    Generators.catalog(
+      (ThisBuild / baseDirectory).value / dir / "src" / "main" / "messages",
+      (Compile / sourceManaged).value,
+      pkg,
+      name
+    )
+  }.taskValue
+)
+
+/** The resource that names a module's catalog object, which the build check reads for V207 (8.3, 13.2), as the plugin
+  * writes it for an application's catalog.
+  */
+def catalogResource(objectName: String) = Seq(
+  Compile / resourceGenerators += Def.task {
+    val file = (Compile / resourceManaged).value / "META-INF" / "com" / "anjunar" / "scalaee" / "validation" / "catalog"
+    IO.write(file, objectName + "\n")
+    Seq(file)
+  }.taskValue
+)
+
+/** Not an artifact of the product. */
+lazy val notPublished = Seq(publish / skip := true)
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The core
+
+lazy val core = projectMatrix
+  .in(file("scala-ee-validation"))
+  .withId("scalaEeValidation")
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(
+    name := "scala-ee-validation",
+    // Only the classes that carry @reflect are described: the constraint and meta-annotation classes (4.1). The engine
+    // itself needs no metadata, and a library must not describe what its users never validate.
+    reflectionScope := ReflectionScope.Annotated,
+    catalog("scala-ee-validation", "com.anjunar.scalaee.validation.internal", "BuiltInMessages")
+  )
+  .jvmPlatform(scalaVersions = Seq(scalaV))
+  .jsPlatform(scalaVersions = Seq(scalaV))
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Phase V3: -time and -extras (11.1)
+
+/** java.time on Scala.js (10.3); without the time-zone database, which an application adds when it needs zones. */
+lazy val scalaJavaTime = "io.github.cquiroz" %% "scala-java-time" % "2.6.0"
+
+lazy val time = projectMatrix
+  .in(file("scala-ee-validation-time"))
+  .withId("scalaEeValidationTime")
+  .dependsOn(core)
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(
+    name            := "scala-ee-validation-time",
+    reflectionScope := ReflectionScope.Annotated,
+    catalog("scala-ee-validation-time", "com.anjunar.scalaee.validation.time", "TimeMessages"),
+    catalogResource("com.anjunar.scalaee.validation.time.TimeMessages")
+  )
+  .jvmPlatform(scalaVersions = Seq(scalaV))
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = Seq(libraryDependencies += scalaJavaTime))
+
+lazy val extras = projectMatrix
+  .in(file("scala-ee-validation-extras"))
+  .withId("scalaEeValidationExtras")
+  .dependsOn(core)
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(
+    name            := "scala-ee-validation-extras",
+    reflectionScope := ReflectionScope.Annotated,
+    catalog("scala-ee-validation-extras", "com.anjunar.scalaee.validation.extras", "ExtrasMessages"),
+    catalogResource("com.anjunar.scalaee.validation.extras.ExtrasMessages")
+  )
+  .jvmPlatform(scalaVersions = Seq(scalaV))
+  .jsPlatform(scalaVersions = Seq(scalaV))
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The conformance suite
+
+lazy val tests = projectMatrix
+  .in(file("scala-ee-validation-tests"))
+  .withId("scalaEeValidationTests")
+  .dependsOn(core, time, extras)
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(
+    name := "scala-ee-validation-tests",
+    notPublished,
+    catalog("scala-ee-validation-tests", "com.anjunar.scalaee.validation.tests", "AppMessages"),
+    // The golden files of 17.2, written by the benchmark module from Hibernate Validator: its 68 lines of exit
+    // criterion X2 (E-V19, E-V28) and its verdicts over the built-ins' corpus.
+    Compile / sourceGenerators += Def.task {
+      val golden = (ThisBuild / baseDirectory).value / "scala-ee-validation-tests" / "src" / "main" / "golden"
+      val out    = (Compile / sourceManaged).value
+      val pkg    = "com.anjunar.scalaee.validation.tests"
+      Generators.lines(golden / "x2-lines-hibernate.txt", out, pkg, "X2Golden") ++
+        Generators.lines(golden / "builtins-hibernate.txt", out, pkg, "BuiltinsGolden") ++
+        Generators.lines(golden / "shortest-jdk.txt", out, pkg, "ShortestGolden") ++
+        Generators.lines(golden / "v3-hibernate.txt", out, pkg, "V3Golden") ++
+        Generators.lines(golden / "idna-jdk.txt", out, pkg, "IdnaGolden")
+    }.taskValue,
+    Compile / mainClass := Some("com.anjunar.scalaee.validation.tests.Conformance")
+  )
+  .jvmPlatform(
+    scalaVersions = Seq(scalaV),
+    settings = Seq(run / fork := true, run / javaOptions += "-Dstdout.encoding=UTF-8")
+  )
+  .jsPlatform(
+    scalaVersions = Seq(scalaV),
+    settings = Seq(
+      // java.time for the fixtures (ScheduleEvent), with the time-zone database for ZoneId.of: what an application
+      // that validates dates brings on Scala.js anyway (10.3). The core does not depend on it.
+      libraryDependencies ++= Seq(
+        scalaJavaTime,
+        "io.github.cquiroz" %% "scala-java-time-tzdb" % "2.6.0"
+      ),
+      scalaJSUseMainModuleInitializer := true
+    )
+  )
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The benchmark: JVM only, not published. Hibernate Validator 9.1.4 is a dependency of this module alone, an exception
+// to ADR-V01 that 16.5 extends to V1: the measurements of A-V8 against it, and the golden files of the conformance
+// suite (17.2), which `Golden` writes.
+
+lazy val hibernate = Seq(
+  "org.hibernate.validator" % "hibernate-validator" % "9.1.4.Final",
+  "org.glassfish.expressly" % "expressly"           % "6.0.0"
+)
+
+lazy val bench = project
+  .in(file("scala-ee-validation-bench"))
+  .dependsOn(tests.jvm(scalaV))
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(
+    name         := "scala-ee-validation-bench",
+    scalaVersion := scalaV,
+    notPublished,
+    libraryDependencies ++= hibernate,
+    Compile / mainClass := Some("com.anjunar.scalaee.validation.bench.Bench"),
+    run / fork          := true,
+    run / javaOptions ++= Seq("-Xms1g", "-Xmx1g", "-Dstdout.encoding=UTF-8")
+  )
+
+// size*: the growth of a fullLinkJS bundle and of a native image by the core with its built-in catalog (10.3, Q-V15),
+// measured as AP0 measured it (16.2): the same small form, described by Reflection (base), and described and validated
+// (core). Not published.
+
+def sizeProgram(dir: String): Seq[Setting[?]] = notPublished ++ Seq(
+  name                := s"scala-ee-validation-size-$dir",
+  Compile / mainClass := Some("com.anjunar.scalaee.validation.size.Main")
+)
+
+lazy val sizeBase = projectMatrix
+  .in(file("scala-ee-validation-bench/size/base"))
+  .withId("sizeBase")
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(sizeProgram("base"))
+  .jvmPlatform(scalaVersions = Seq(scalaV))
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = Seq(scalaJSUseMainModuleInitializer := true))
+
+lazy val sizeCore = projectMatrix
+  .in(file("scala-ee-validation-bench/size/core"))
+  .withId("sizeCore")
+  .dependsOn(core)
+  .enablePlugins(ScalaEeReflectionPlugin)
+  .settings(sizeProgram("core"))
+  .jvmPlatform(scalaVersions = Seq(scalaV))
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = Seq(scalaJSUseMainModuleInitializer := true))
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Phase V2: the build check and the sbt plugin (13.1, 13.2)
+
+/** The version of Scala EE Reflection this build consumes: its plugin (project/plugins.sbt) and its artifacts. */
+lazy val reflectionV = "1.0.0-SNAPSHOT"
+
+lazy val check = project
+  .in(file("scala-ee-validation-check"))
+  .dependsOn(core.jvm(scalaV))
+  .settings(
+    name         := "scala-ee-validation-check",
+    scalaVersion := scalaV,
+    libraryDependencies ++= Seq(
+      // On the run-time class path of the core's users through Reflection's plugin; here explicitly.
+      "com.anjunar"    %% "scala-ee-reflection-runtime" % reflectionV % Runtime,
+      // The scan of the Annotated scope (13.3); the plugin supplies the inspector of the checked module's Scala version.
+      "org.scala-lang" %% "scala3-tasty-inspector" % scalaV % Provided
+    ),
+    Compile / mainClass := Some("com.anjunar.scalaee.validation.check.Main")
+  )
+
+lazy val plugin = project
+  .in(file("sbt-scala-ee-validation"))
+  .enablePlugins(SbtPlugin)
+  .settings(
+    name := "sbt-scala-ee-validation",
+    // The Scala version of sbt 2.1's metabuild.
+    scalaVersion := scalaV,
+    addSbtPlugin("com.anjunar" % "sbt-scala-ee-reflection" % reflectionV),
+    // The catalog generator, which the metabuild of this repository compiles as well (project/build.sbt).
+    Compile / unmanagedSourceDirectories += baseDirectory.value / "src" / "main" / "generator",
+    Compile / sourceGenerators += Def.task {
+      val file = (Compile / sourceManaged).value / "PluginInfo.scala"
+      IO.write(
+        file,
+        s"""package com.anjunar.scalaee.validation.sbt
+           |
+           |/** Generated by the build: the organisation and version in which the plugin resolves the core and the check. */
+           |object PluginInfo:
+           |  final val organization = "${organization.value}"
+           |  final val version = "${version.value}"
+           |""".stripMargin
+      )
+      Seq(file)
+    }.taskValue,
+    // As Scala EE Reflection's scripted tests: each test is a fresh build in a temporary directory with a private, empty
+    // action cache, so that no state an earlier run built is restored instead of being built.
+    scriptedLaunchOpts ++= Seq(
+      "-Xmx2g",
+      "-Xss4M",
+      "-Dplugin.version=" + version.value,
+      "-Dscala.version=" + scalaV,
+      "-Dsbt.global.localcache=" + (target.value / "scripted-action-cache" / System.currentTimeMillis.toString).getAbsolutePath
+    ) ++ sys.props.get("sbt.ivy.home").map(home => "-Dsbt.ivy.home=" + home),
+    scriptedBufferLog := false,
+    // The plugin resolves the core for the platform of the project that enables it, and the check: both rows of the
+    // core and the check are published locally first, with the plugin itself.
+    scriptedDependencies := Def.uncached {
+      val _ = (core.jvm(scalaV) / publishLocal).value
+      val _ = (core.js(scalaV) / publishLocal).value
+      val _ = (check / publishLocal).value
+      scriptedDependencies.value
+    }
+  )
+
+// The oracle of V111 (docs/v2): the patterns of `regex/shared` through the check's RegexGate on the JVM, and through
+// Scala.js's java.util.regex on Node.js, linked for ES2015 and for ES2018. Not published, not aggregated.
+
+lazy val regexShared = file("scala-ee-validation-bench/regex/shared")
+
+lazy val regexGate = project
+  .in(file("scala-ee-validation-bench/regex/jvm"))
+  .dependsOn(check)
+  .settings(
+    scalaVersion := scalaV,
+    notPublished,
+    Compile / unmanagedSourceDirectories += regexShared,
+    Compile / mainClass := Some("com.anjunar.scalaee.validation.regex.Gate")
+  )
+
+lazy val regexOracleJS = project
+  .in(file("scala-ee-validation-bench/regex/js"))
+  .enablePlugins(ScalaJSPlugin)
+  .settings(
+    scalaVersion := scalaV,
+    notPublished,
+    Compile / unmanagedSourceDirectories += regexShared,
+    scalaJSUseMainModuleInitializer := true
+  )
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The root
+
+lazy val rootProject = (project in file("."))
+  .aggregate((core.projectRefs ++ time.projectRefs ++ extras.projectRefs ++ tests.projectRefs ++ sizeBase.projectRefs ++ sizeCore.projectRefs :+ (bench: ProjectReference) :+ (check: ProjectReference)) *)
+  .settings(name := "scala-ee-validation-root", notPublished, scanSettings, classpathSettings)
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Checks and helpers
+
+/** The forbidden-API scan of 17.2 over the core: its sources, and the class files of its JVM row, including the metadata
+  * Reflection generated for it (project/ForbiddenApis.scala). Fails on any hit.
+  */
+lazy val forbiddenApiScan = taskKey[Unit]("Scans the core for forbidden APIs (ARCHITECTURE.md 17.2, 9.1).")
+
+lazy val scanSettings = Seq(
+  forbiddenApiScan := Def.uncached {
+    val log       = streams.value.log
+    val _         = (core.jvm(scalaV) / Compile / compile).value
+    val base      = (ThisBuild / baseDirectory).value
+    val sources   = ((base / "scala-ee-validation" / "src") ** "*.scala").get()
+    val out       = base / "target" / "out" / "jvm" / s"scala-$scalaV" / "scala-ee-validation"
+    val classDirs = Seq(out / "classes", out / "reflect-classes")
+    if !classDirs.forall(_.isDirectory) then sys.error(s"forbiddenApiScan: the class directories under $out are missing")
+    val classFiles = classDirs.flatMap(d => (d ** "*.class").get())
+    val hits       = ForbiddenApis.scan(base, sources, classFiles)
+    log.info(s"forbiddenApiScan: ${sources.size} sources, ${classFiles.size} class files, ${hits.size} hits")
+    hits.foreach(h => log.error(h))
+    if hits.nonEmpty then sys.error("forbidden APIs in the core")
+  }
+)
+
+/** The run-time class paths for native-image builds, to target/native-cp*.txt, and the benchmark's, to target/bench-cp.txt,
+  * for profiling it in a fresh JVM without sbt.
+  */
+lazy val writeClasspath = taskKey[Unit]("Writes the run-time class paths for native-image builds and profiling to target/*-cp*.txt.")
+lazy val classpathSettings = Seq(
+  writeClasspath := Def.uncached {
+    val conv = fileConverter.value
+    def write(name: String, cp: Classpath): Unit =
+      IO.write(
+        (ThisBuild / baseDirectory).value / "target" / name,
+        cp.map(a => conv.toPath(a.data).toAbsolutePath.toString).mkString(java.io.File.pathSeparator)
+      )
+    write("native-cp-tests.txt", (tests.jvm(scalaV) / Runtime / fullClasspath).value)
+    write("native-cp-size-base.txt", (sizeBase.jvm(scalaV) / Runtime / fullClasspath).value)
+    write("native-cp-size-core.txt", (sizeCore.jvm(scalaV) / Runtime / fullClasspath).value)
+    write("bench-cp.txt", (bench / Runtime / fullClasspath).value)
+  }
+)

@@ -1,0 +1,23 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\project
+[info] resolving key references (32247 settings) ...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+[info] Defining sizeBaseJS / scalaJSStage
+[info] The new value will be used by sizeBaseJS / Compile / scalaJSLinkedFile, sizeBaseJS / Compile / scalaJSLinkerResult and 2 others.
+[info] 	Run `last` for details.
+[info] Reapplying settings...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+[info] Defining sizeCoreJS / scalaJSStage
+[info] The new value will be used by sizeCoreJS / Compile / scalaJSLinkedFile, sizeCoreJS / Compile / scalaJSLinkerResult and 2 others.
+[info] 	Run `last` for details.
+[info] Reapplying settings...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+[info] reflectionModuleList[sizeBaseJS/compile]: modules=1 written=0 problems=0 ids=com_anjunar_scala_ee_validation_size_base
+[success] elapsed time: 1 s, cache 100%, 10 disk cache hits
+[info] reflectionGenerate[com_anjunar_scala_ee_validation_size_core]: classes=2 written=0 unchanged=6 deleted=0 warnings=0 infos=0 encoded-bytes=1579 generator-ms=1001 type-infos=16 type-bytes=1738 in 1019 ms (class loader, cached, layout ${OUT}/sjs1/scala-3.9.0/scala-ee-validation-size-core/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/scala-ee-validation-size-core/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/scala-ee-validation-size-core/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/scala-ee-validation-size-core/reflect-archive/com_anjunar_scala_ee_validation_size_core.zip)
+[info] reflectionGenerate[com_anjunar_scala_ee_validation_size_core]: declared the output archive (4674 bytes) in 1 ms; body 1022 ms
+[info] reflectionModuleList[sizeCoreJS/compile]: modules=2 written=0 problems=0 ids=com_anjunar_scala_ee_validation,com_anjunar_scala_ee_validation_size_core
+[info] [sizeCoreJS] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation-size-core\reflect-link-classes ...
+[info] [sizeCoreJS] done compiling
+[info] Full optimizing C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation-size-core\scala-ee-validation-size-core-opt
+[success] elapsed time: 6 s, cache 76%, 13 disk cache hits, 4 onsite tasks

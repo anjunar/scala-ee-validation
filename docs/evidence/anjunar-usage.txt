@@ -1,0 +1,103 @@
+anjunar-stack 38b80ce8 2026-12-03
+@Size 363
+@NotBlank 219
+@NotNull 194
+@Pattern 160
+@Min 64
+@Max 41
+@Email 16
+@AssertTrue 6
+@AssertFalse 2
+@Digits 6
+@DecimalMin 5
+@DecimalMax 0
+@NotEmpty 4
+@Valid 32
+@Past 0
+@Future 0
+@Positive 0
+@PastOrPresent 0
+@FutureOrPresent 0
+@Negative 0
+@NegativeOrZero 0
+@PositiveOrZero 0
+@Null 0
+@Length 0
+@Range 0
+@URL 0
+@UUID 0
+@UniqueElements 0
+@CodePointLength 0
+@LuhnCheck 0
+@ISBN 0
+@EAN 0
+@CreditCardNumber 0
+@ScriptAssert 0
+@GroupSequence 0
+@ConvertGroup 0
+groups = Array(classOf[...]) 55
+     29 groups = Array(classOf[Publication
+     26 groups = Array(classOf[McpTextEditing
+payload = in constraint use: 0
+files with method validation (ValidateOnExecution|ExecutableValidator|forExecutables): 0
+Java @interface constraint definitions: 23
+Scala ConstraintValidator implementations: 23
+addPropertyNode calls: 10
+constrained members by kind (first constraint before the member):
+{'other': 9, 'var': 608, 'val': 43, 'def': 58}
+where the class-level validators report (ConstraintChecks.field = addPropertyNode(name); index = inIterable/atIndex):
+  AudioWaveformValidator field=1 addPropertyNode=0 indexed=0
+  CalendarAvailabilityValidator field=0 addPropertyNode=2 indexed=1
+  CommissionTermsValidator field=0 addPropertyNode=2 indexed=1
+  ContentPageValidator field=1 addPropertyNode=0 indexed=0
+  CourseChapterValidator field=1 addPropertyNode=0 indexed=0
+  CourseValidator field=3 addPropertyNode=0 indexed=0
+  GalleryImageValidator field=2 addPropertyNode=0 indexed=0
+  GoogleReviewSelectionValidator field=1 addPropertyNode=0 indexed=0
+  GroupTermsValidator field=0 addPropertyNode=3 indexed=1
+  InquiryFormValidator field=0 addPropertyNode=2 indexed=1
+  MailTemplateValidator field=4 addPropertyNode=0 indexed=0
+  NewsletterSequenceValidator field=2 addPropertyNode=0 indexed=0
+  OfferingBookingValidator field=1 addPropertyNode=0 indexed=0
+  OfferingPriceValidator field=1 addPropertyNode=0 indexed=0
+  OfferingValidator field=2 addPropertyNode=0 indexed=0
+  RequirementDraftValidator field=6 addPropertyNode=0 indexed=0
+  ScheduleEventValidator field=3 addPropertyNode=0 indexed=0
+  ScheduleSeriesValidator field=3 addPropertyNode=0 indexed=0
+  ScheduleTextValidator field=1 addPropertyNode=0 indexed=0
+  SiteProfileValidator field=1 addPropertyNode=0 indexed=0
+  StructuredPageValidator field=3 addPropertyNode=0 indexed=0
+  TextImageSectionValidator field=1 addPropertyNode=0 indexed=0
+  TrackSourceValidator field=3 addPropertyNode=0 indexed=0
+validators reporting without a property node: 0
+@Pattern expressions (literals and the constants they name):
+  @Pattern uses: 160; with a string literal: 140; naming a constant: 9 distinct, 9 resolved
+  distinct expressions checked: 86
+  needing ES2018 on Scala.js (look-behind, \p{...}, (?U)): 0
+  with look-ahead (supported on every target): 5
+  with flags =: 0
+Java constraint annotation targets:
+  ValidAudioWaveform @Target(ElementType.TYPE)
+  ValidCalendarAvailability @Target(ElementType.TYPE)
+  ValidCommissionTerms @Target(ElementType.TYPE)
+  ValidContentPage @Target(ElementType.TYPE)
+  ValidCourse @Target(ElementType.TYPE)
+  ValidCourseChapter @Target(ElementType.TYPE)
+  ValidGalleryImage @Target(ElementType.TYPE)
+  ValidGoogleReviewSelection @Target(ElementType.TYPE)
+  ValidGroupTerms @Target(ElementType.TYPE)
+  ValidInquiryForm @Target(ElementType.TYPE)
+  ValidMailTemplate @Target(ElementType.TYPE)
+  ValidNewsletterSequence @Target(ElementType.TYPE)
+  ValidOffering @Target(ElementType.TYPE)
+  ValidOfferingBooking @Target(ElementType.TYPE)
+  ValidOfferingPrice @Target(ElementType.TYPE)
+  ValidRequirementDraft @Target(ElementType.TYPE)
+  ValidScheduleEvent @Target(ElementType.TYPE)
+  ValidScheduleSeries @Target(ElementType.TYPE)
+  ValidScheduleText @Target(ElementType.TYPE)
+  ValidSiteProfile @Target(ElementType.TYPE)
+  ValidStructuredPage @Target(ElementType.TYPE)
+  ValidTextImageSection @Target(ElementType.TYPE)
+  ValidTrackSource @Target(ElementType.TYPE)
+files importing org.hibernate.validator.constraints: 0

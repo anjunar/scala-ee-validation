@@ -1,0 +1,14 @@
+# The JVM row reads the Scala.js row's ES2018: the look-behind passes V111.
+> expectEs 2018
+> shared/validationCheck
+> sharedJS/validationCheck
+> sharedJS/run
+# Below ES2018 it fails, on the JVM row's check and on Node.js.
+> set LocalProject("sharedJS") / scalaJSLinkerConfig ~= (_.withESFeatures(_.withESVersion(org.scalajs.linker.interface.ESVersion.ES2015)))
+> expectEs 2015
+-> shared/validationCheck
+> expectReport error V111
+-> sharedJS/run
+# And with ES2018 again it passes.
+> set LocalProject("sharedJS") / scalaJSLinkerConfig ~= (_.withESFeatures(_.withESVersion(org.scalajs.linker.interface.ESVersion.ES2018)))
+> shared/validationCheck

@@ -1,0 +1,104 @@
+# Scala EE Validation
+
+Constraint validation for the Scala EE family. It brings Jakarta Validation's model (constraints, composition, groups, cascading, paths and messages) to Scala 3, with three twists:
+
+* **Property constraints only.** There is no method validation and no class-level validation.
+* **Cross-property constraints.** A constraint on a property may read other properties of the same object, and reports on that property's path.
+* **One validation on every platform.** The same constraints and messages run on the JVM, in a native image and in the browser through Scala.js. Metadata comes from [Scala EE Reflection](../scala-ee-reflection) at build time; there is no run-time reflection.
+
+```scala
+import com.anjunar.scalaee.validation.*
+import com.anjunar.scalaee.validation.constraints.*
+
+object EndWithinSeason extends PropertyRule[Booking, LocalDate]:
+  private val season = dependency(_.season)            // checked by the compiler: name and type
+  def isValid(end: LocalDate, in: Snapshot[Booking], context: ConstraintContext) =
+    in(season) == null || !end.isAfter(in(season).end)
+
+final case class Booking(
+    @NotBlank @Size(max = 80) name: String,
+    @NotNull start: LocalDate,
+    @NotNull @GreaterThan("start") @Satisfies(EndWithinSeason) end: LocalDate,
+    season: Season,
+    @Valid addresses: List[Address],
+    @Each(Array(new NotBlank(), new Size(max = 30))) tags: List[String]
+)
+
+ValidatorFactory.default.validator.validate(booking).all.map(v => v.path.render -> v.message)
+```
+
+## Status
+
+**Phase V3, time and extras, is built** (2026-12-05), and the design is at **architecture draft 0.12** ([`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)). Nothing is published yet, and the API may still change before 1.0. V3's report is [`docs/v3/report.md`](docs/v3/report.md):
+
+* **`scala-ee-validation-time`**: `@Past`, `@PastOrPresent`, `@Future` and `@FutureOrPresent` on the `java.time` types, `@DurationMin` and `@DurationMax`, and a `ClockProvider` with Hibernate's temporal validation tolerance. On Scala.js it uses scala-java-time.
+* **`scala-ee-validation-extras`**: `@LuhnCheck`, `@Mod10Check`, `@Mod11Check`, `@CreditCardNumber`, `@EAN`, `@ISBN`, and `@Normalized` on the JVM and in native images.
+* **Against Hibernate Validator.** The test vectors of thirteen of Hibernate's test classes pass on the JVM, on Node.js and as a native image. All 1,116 verdicts, this project's edge cases included, equal Hibernate Validator 9.1.4's. `@Email` and `@URL` are complete. The messages equal Hibernate's in English, and the German ones are reviewed.
+* **The e-mail check's IDNA** differs from the JDK on 11 of 56 domains, where full agreement would need Unicode's tables in every bundle; the owner accepted that as documented (Q-V20).
+* **Decided.** The owner accepted the decisions V3 proposes (report §8); nothing of V3 is open.
+* **On Scala EE Reflection 1.0.** Validation builds on Reflection 1.0.0-SNAPSHOT, with its code unchanged and the suite's output identical to V3's on every platform ([`docs/reflection-1.0/report.md`](docs/reflection-1.0/report.md)).
+* **Next.** Phase V4 can start: Scala EE Property has published its artifacts, built on the same Reflection. V5 waits until Scala EE CDI's artifacts are published again; the siblings' answers are in [`docs/siblings/2026-12-05.md`](docs/siblings/2026-12-05.md).
+
+The two modules are optional, and each brings its catalog, which a factory registers like an application's:
+
+```scala
+import com.anjunar.scalaee.validation.time.{ClockProvider, TimeMessages}
+import com.anjunar.scalaee.validation.extras.ExtrasMessages
+
+val factory = ValidatorFactory.builder
+  .messages(TimeMessages, ExtrasMessages)
+  .extension(ClockProvider.Key, ClockProvider.fixed(instant, zone))   // optional: the system clock by default
+  .build()
+```
+
+**Phase V2, the build** ([`docs/v2/report.md`](docs/v2/report.md)), built the sbt plugin `sbt-scala-ee-validation`, the generated catalogs and the build check `validationCheck`. The check reports V101 to V301 with source positions, each in a scripted test; it takes about half a second for 101 classes. A cross-built module passes V111 with ES2018 and fails below it, as Node.js does. The include list planned for Reflection's `Annotated` scope cannot work; the check reports those classes as errors instead, which the owner accepted (Q-V19). RR-V1 is requested from Scala EE Reflection ([`docs/v2/rr-v1.md`](docs/v2/rr-v1.md)).
+
+**Phase V1, the core** ([`docs/v1/report.md`](docs/v1/report.md)), implements sections 4 to 8 on the JVM, as a native image and on Scala.js, with an English and a German catalog. Its suite of 147 checks gives identical output on all three platforms; X2 gives Hibernate's 68 lines; the built-ins agree with Hibernate Validator 9.1.4 on 668 inputs but for nineteen deliberate deviations; steady state is 0.65 to 1.20× Hibernate. The owner accepted it with two values as measured, both of which depend on Reflection: the bundle size (97.7 KB gzipped, 14.5 KB over the budget, RR-V7) and `Booking`'s cold metadata (8.7 to 11.0 ms against 5 ms, RR-V8).
+
+The proof of concept AP0 (section 16) came before V1. Its report is [`docs/ap0/report.md`](docs/ap0/report.md), and its re-run against Reflection revision 13 is [`docs/ap0/rerun.md`](docs/ap0/rerun.md).
+
+## Building
+
+The build consumes Scala EE Reflection 1.0.0-SNAPSHOT from the local Ivy repository (`ap0/` and `spikes/` keep 0.1.0-SNAPSHOT, revision 13, which their evidence records). With sbt 2.1:
+
+* `sbt scalaEeValidationTests/run` and `sbt scalaEeValidationTestsJS/run`: the conformance suite on the JVM and on Node.js;
+* `sbt "bench/runMain com.anjunar.scalaee.validation.bench.Golden"`: the suite's golden files, written again from Hibernate Validator and the JDK;
+* `sbt forbiddenApiScan`: the scan of the core;
+* `sbt bench/run`: the benchmark against Hibernate Validator;
+* `sbt plugin/scripted`: the scripted tests of the sbt plugin (phase V2). They publish the core (JVM and Scala.js), the check and the plugin to the local Ivy repository first, and need Node.js for the cross-built test;
+* `sbt regexGate/run` and `sbt regexOracleJS/run`: the oracle of V111, the check's verdicts on its patterns against Scala.js's own (`docs/v2/tools/regex-oracle.py`).
+
+The native image and the size measurements are described in [`docs/v1/evidence/README.md`](docs/v1/evidence/README.md), and V3's runs in [`docs/v3/evidence/README.md`](docs/v3/evidence/README.md).
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `scala-ee-validation/` | The core (phase V1): annotations, the built-in constraints and their validators, the engine, metadata, results, messages and the SPIs; JVM and Scala.js |
+| `scala-ee-validation-time/` | The temporal constraints and `@DurationMin`, `@DurationMax` (phase V3); JVM and Scala.js |
+| `scala-ee-validation-extras/` | The check-digit constraints and `@Normalized`, which is in the JVM's sources only (phase V3) |
+| `scala-ee-validation-tests/` | The conformance suite, one program for the JVM, Node.js and native images, with its golden files and message catalogs |
+| `scala-ee-validation-check/` | The build check's program (phase V2): run by the plugin in a forked JVM over a module's class path |
+| `sbt-scala-ee-validation/` | The sbt plugin (phase V2): catalogs, `validationCheck`; its catalog generator in `src/main/generator`, which this build's metabuild compiles too; its scripted tests in `src/sbt-test` |
+| `scala-ee-validation-bench/` | Not published: the benchmark against Hibernate Validator, the writer of the golden files with Hibernate's holders of V1 and V3, the size programs (`size/`) and the oracle of V111 (`regex/`) |
+| `project/` | The suite's generators (the catalogs through the plugin's generator) and the forbidden-API scan |
+| `NOTICE.md` | What is derived from Hibernate Validator (Apache 2.0) |
+| `docs/ARCHITECTURE.md` | The architecture and specification |
+| `docs/v1/report.md` | The report of phase V1; its evidence (E-V32 to E-V35) in `docs/v1/evidence/`, its scripts in `docs/v1/tools/` |
+| `docs/v2/report.md` | The report of phase V2; its evidence in `docs/v2/evidence/`, its script in `docs/v2/tools/`, the request RR-V1 to Scala EE Reflection in `docs/v2/rr-v1.md` |
+| `docs/v3/report.md` | The report of phase V3; its evidence (E-V41 to E-V44) in `docs/v3/evidence/` |
+| `docs/reflection-1.0/report.md` | The move to Scala EE Reflection 1.0.0-SNAPSHOT; its evidence (E-V45 to E-V47) in `docs/reflection-1.0/evidence/`, its scripts in `docs/reflection-1.0/tools/` |
+| `docs/siblings/2026-12-05.md` | What Validation asked of Scala EE Reflection, Property and CDI after V3, and their answers |
+| `docs/evidence/` | Output of the experiments behind the document (E-V1 to E-V16), with commands and versions |
+| `docs/ap0/report.md` | The report of the proof of concept AP0: results, deviations from the draft, proposals |
+| `docs/ap0/rerun.md` | AP0's re-run against Reflection revision 13 |
+| `docs/ap0/evidence/` | Output of AP0's runs (E-V17 to E-V26) and, in `rerun/`, of its re-run (E-V27 to E-V31), with commands and versions |
+| `ap0/` | sbt build of AP0, a prototype: the engine (`core`), the conformance suite (`suite`), the Hibernate oracle (`oracle`), the benchmark (`bench`) and the size programs (`size`); JVM, Scala.js and native image |
+| `spikes/annotated-include/` | sbt build: whether `reflectionInclude` makes Reflection describe a class in the `Annotated` scope (it does not; 13.3) |
+| `spikes/time-tzdb/` | sbt build: whether scala-java-time on Scala.js finds the default zone without its time-zone database (it does not), and `-time`'s fallback (10.3) |
+| `spikes/constraint-probe/` | sbt build: what a validator sees through Reflection's API, with a tiny validation walk, on the JVM, Node.js and as a native image |
+| `spikes/platform-js/` | scala-cli probes: which Java APIs a validator may use on Scala.js |
+| `spikes/typed-dependencies/` | scala-cli spike: compile-time checked dependencies of cross-property rules |
+| `spikes/usage-count/` | Counts how anjunar uses Jakarta Validation today (read only) |
+
+The spikes are experiments, and AP0 is a prototype: neither is the product, and nothing in them is reused without review.

@@ -1,0 +1,7 @@
+# fullLinkJS and fastLinkJS main.js of size/base and size/core (bytes; gzip -9), final code, measured 2026-12-04T19:47:27+01:00
+size-base fullLinkJS 1181999 gzip 176658
+size-core fullLinkJS 1932528 gzip 274379
+size-base fastLinkJS 2163523 gzip 259892
+size-core fastLinkJS 3434328 gzip 395302
+growth fullLinkJS +750529 (+63.5 %) gzip +97721 (+55.3 %); budget of Q-V15 +83226; over by 14495
+# Before the cold-path rewrite of MetadataBuilder (19:22): size-core fullLinkJS 1951345 gzip 276759 (growth gzip +100101)

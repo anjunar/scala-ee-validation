@@ -1,0 +1,5 @@
+# fullLinkJS main.js of size/base and size/core (bytes; gzip -9), on Reflection 1.0.0-SNAPSHOT, measured 2026-12-05T07:10:23+01:00 after sbt-final.txt
+size-base fullLinkJS 1188481 gzip 178230
+size-core fullLinkJS 1947515 gzip 277258
+growth gzip +99028 (277258 - 178230); budget of Q-V15 +83226; over by 15802
+# V3 on Reflection 0.1.0-SNAPSHOT (docs/v3/evidence/size.txt): size-base 1181999 gzip 176658, size-core 1936845 gzip 275255, growth gzip +98597. Reflection 1.0 adds 6482 B raw and 1572 B gzip to size/base, 10670 B raw and 2003 B gzip to size/core: the growth by validation is 431 B gzip more

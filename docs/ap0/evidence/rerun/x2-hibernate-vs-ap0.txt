@@ -1,0 +1,4 @@
+x2 fixtures=61 failing=50 passing=11 hibernate=68 ours-always=68 ours-default=66
+x2 IDENTICAL (CrossPropertyMode.Always)
+x2 skipped-by-default gt-capacity-invalid minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 skipped-by-default rd-ready-null-goal status Review requires a title, goal, desired behavior and a concrete acceptance criterion.

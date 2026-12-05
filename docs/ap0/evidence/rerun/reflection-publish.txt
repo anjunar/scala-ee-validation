@@ -1,0 +1,182 @@
+2026-12-04T17:19:59+01:00
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-reflection\project
+[info] [scala-ee-reflection-build] compiling 7 Scala sources and 1 Java source to C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\jvm\scala-3.9.0\scala-ee-reflection-build\classes ...
+[info] [scala-ee-reflection-build] done compiling
+[info] resolving key references (303465 settings) ...
+[info] set current project to scala-ee-reflection (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-reflection/)
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\jvm\scala-3.9.0\scala-ee-reflection-api\scala-ee-reflection-api_3-0.1.0-SNAPSHOT.pom
+[info] [scalaEeReflectionApi] compiling 10 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\jvm\scala-3.9.0\scala-ee-reflection-api\classes ...
+[info] [scalaEeReflectionApi] done compiling
+[warn] Option -classpath was updated
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\Reflection.scala:9:7 
+[warn] 9 |object Reflection:
+[warn]   |       ^
+[warn]   |    Couldn't resolve a member for the given link query: ReflectionProvider
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\internal\quoted\TypeConversion.scala:33:6 
+[warn] 33 |class TypeConversion[Q <: Quotes](val quotes: Q):
+[warn]    |      ^
+[warn]    |      Couldn't resolve a member for the given link query: RType.Opaque
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\internal\quoted\TypeConversion.scala:343:12 
+[warn] 343 |  final def annotationData(term: Term): AnnotationData =
+[warn]     |            ^
+[warn]     |   Couldn't resolve a member for the given link query: RType.Annotated
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\spi\ClassMetadata.scala:142:6 
+[warn] 142 |  def constructWithDefaults(index: Int, args: Array[Any], defaults: Long): Any = noSuchMember(index)
+[warn]     |      ^
+[warn]     |Couldn't resolve a member for the given link query: MaxDefaultParameters
+[warn] 5 warnings found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_3\0.1.0-SNAPSHOT\poms\scala-ee-reflection-api_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_3\0.1.0-SNAPSHOT\jars\scala-ee-reflection-api_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_3\0.1.0-SNAPSHOT\srcs\scala-ee-reflection-api_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_3\0.1.0-SNAPSHOT\docs\scala-ee-reflection-api_3-javadoc.jar
+[success] elapsed time: 28 s, cache 70%, 7 disk cache hits, 3 onsite tasks
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\jvm\scala-3.9.0\scala-ee-reflection-runtime\scala-ee-reflection-runtime_3-0.1.0-SNAPSHOT.pom
+[info] [scalaEeReflectionRuntime] compiling 5 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\jvm\scala-3.9.0\scala-ee-reflection-runtime\classes ...
+[info] [scalaEeReflectionRuntime] done compiling
+[warn] Option -classpath was updated
+[warn] -- Warning: scala-ee-reflection-runtime\src\main\scala\com\anjunar\scalaee\reflection\runtime\RuntimeProvider.scala:14:12 
+[warn] 14 |final class RuntimeProvider extends ReflectionProvider:
+[warn]    |            ^
+[warn]    |  Couldn't resolve a member for the given link query: ReflectionProvider
+[warn] two warnings found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_3\0.1.0-SNAPSHOT\poms\scala-ee-reflection-runtime_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_3\0.1.0-SNAPSHOT\jars\scala-ee-reflection-runtime_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_3\0.1.0-SNAPSHOT\srcs\scala-ee-reflection-runtime_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_3\0.1.0-SNAPSHOT\docs\scala-ee-reflection-runtime_3-javadoc.jar
+[success] elapsed time: 16 s, cache 60%, 9 disk cache hits, 6 onsite tasks, 1 error
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\sjs1\scala-3.9.0\scala-ee-reflection-api\scala-ee-reflection-api_sjs1_3-0.1.0-SNAPSHOT.pom
+[info] [scalaEeReflectionApiJS] compiling 35 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\sjs1\scala-3.9.0\scala-ee-reflection-api\classes ...
+[info] [scalaEeReflectionApiJS] done compiling
+[warn] Option -classpath was updated
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\Reflection.scala:9:7 
+[warn] 9 |object Reflection:
+[warn]   |       ^
+[warn]   |    Couldn't resolve a member for the given link query: ReflectionProvider
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\internal\quoted\TypeConversion.scala:33:6 
+[warn] 33 |class TypeConversion[Q <: Quotes](val quotes: Q):
+[warn]    |      ^
+[warn]    |      Couldn't resolve a member for the given link query: RType.Opaque
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\internal\quoted\TypeConversion.scala:343:12 
+[warn] 343 |  final def annotationData(term: Term): AnnotationData =
+[warn]     |            ^
+[warn]     |   Couldn't resolve a member for the given link query: RType.Annotated
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\spi\ClassMetadata.scala:142:6 
+[warn] 142 |  def constructWithDefaults(index: Int, args: Array[Any], defaults: Long): Any = noSuchMember(index)
+[warn]     |      ^
+[warn]     |Couldn't resolve a member for the given link query: MaxDefaultParameters
+[warn] 5 warnings found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_sjs1_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_sjs1_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_sjs1_3\0.1.0-SNAPSHOT\poms\scala-ee-reflection-api_sjs1_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_sjs1_3\0.1.0-SNAPSHOT\jars\scala-ee-reflection-api_sjs1_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_sjs1_3\0.1.0-SNAPSHOT\srcs\scala-ee-reflection-api_sjs1_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_sjs1_3\0.1.0-SNAPSHOT\docs\scala-ee-reflection-api_sjs1_3-javadoc.jar
+[success] elapsed time: 55 s, cache 72%, 8 disk cache hits, 3 onsite tasks
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\sjs1\scala-3.9.0\scala-ee-reflection-runtime\scala-ee-reflection-runtime_sjs1_3-0.1.0-SNAPSHOT.pom
+[info] [scalaEeReflectionRuntimeJS] compiling 5 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\sjs1\scala-3.9.0\scala-ee-reflection-runtime\classes ...
+[info] [scalaEeReflectionRuntimeJS] done compiling
+[warn] Option -classpath was updated
+[warn] -- Warning: scala-ee-reflection-runtime\src\main\scala\com\anjunar\scalaee\reflection\runtime\RuntimeProvider.scala:14:12 
+[warn] 14 |final class RuntimeProvider extends ReflectionProvider:
+[warn]    |            ^
+[warn]    |  Couldn't resolve a member for the given link query: ReflectionProvider
+[warn] two warnings found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_sjs1_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_sjs1_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_sjs1_3\0.1.0-SNAPSHOT\poms\scala-ee-reflection-runtime_sjs1_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_sjs1_3\0.1.0-SNAPSHOT\jars\scala-ee-reflection-runtime_sjs1_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_sjs1_3\0.1.0-SNAPSHOT\srcs\scala-ee-reflection-runtime_sjs1_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_sjs1_3\0.1.0-SNAPSHOT\docs\scala-ee-reflection-runtime_sjs1_3-javadoc.jar
+[success] elapsed time: 15 s, cache 68%, 11 disk cache hits, 5 onsite tasks
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\native0.5\scala-3.9.0\scala-ee-reflection-api\scala-ee-reflection-api_native0.5_3-0.1.0-SNAPSHOT.pom
+[info] [scalaEeReflectionApiNative] compiling 35 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\native0.5\scala-3.9.0\scala-ee-reflection-api\classes ...
+[info] [scalaEeReflectionApiNative] done compiling
+[info] Skipping unused scalacOptions: -Xplugin
+[warn] Setting -Xplugin is currently not supported.
+[warn] Option -classpath was updated
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\Reflection.scala:9:7 
+[warn] 9 |object Reflection:
+[warn]   |       ^
+[warn]   |    Couldn't resolve a member for the given link query: ReflectionProvider
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\internal\quoted\TypeConversion.scala:33:6 
+[warn] 33 |class TypeConversion[Q <: Quotes](val quotes: Q):
+[warn]    |      ^
+[warn]    |      Couldn't resolve a member for the given link query: RType.Opaque
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\internal\quoted\TypeConversion.scala:343:12 
+[warn] 343 |  final def annotationData(term: Term): AnnotationData =
+[warn]     |            ^
+[warn]     |   Couldn't resolve a member for the given link query: RType.Annotated
+[warn] -- Warning: scala-ee-reflection-api\src\main\scala\com\anjunar\scalaee\reflection\spi\ClassMetadata.scala:142:6 
+[warn] 142 |  def constructWithDefaults(index: Int, args: Array[Any], defaults: Long): Any = noSuchMember(index)
+[warn]     |      ^
+[warn]     |Couldn't resolve a member for the given link query: MaxDefaultParameters
+[warn] 6 warnings found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_native0.5_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_native0.5_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_native0.5_3\0.1.0-SNAPSHOT\poms\scala-ee-reflection-api_native0.5_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_native0.5_3\0.1.0-SNAPSHOT\jars\scala-ee-reflection-api_native0.5_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_native0.5_3\0.1.0-SNAPSHOT\srcs\scala-ee-reflection-api_native0.5_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-api_native0.5_3\0.1.0-SNAPSHOT\docs\scala-ee-reflection-api_native0.5_3-javadoc.jar
+[success] elapsed time: 34 s, cache 70%, 7 disk cache hits, 3 onsite tasks
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\native0.5\scala-3.9.0\scala-ee-reflection-runtime\scala-ee-reflection-runtime_native0.5_3-0.1.0-SNAPSHOT.pom
+[info] [scalaEeReflectionRuntimeNative] compiling 5 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\native0.5\scala-3.9.0\scala-ee-reflection-runtime\classes ...
+[info] [scalaEeReflectionRuntimeNative] done compiling
+[info] Skipping unused scalacOptions: -Xplugin
+[warn] Setting -Xplugin is currently not supported.
+[warn] Option -classpath was updated
+[warn] -- Warning: scala-ee-reflection-runtime\src\main\scala\com\anjunar\scalaee\reflection\runtime\RuntimeProvider.scala:14:12 
+[warn] 14 |final class RuntimeProvider extends ReflectionProvider:
+[warn]    |            ^
+[warn]    |  Couldn't resolve a member for the given link query: ReflectionProvider
+[warn] three warnings found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_native0.5_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_native0.5_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_native0.5_3\0.1.0-SNAPSHOT\poms\scala-ee-reflection-runtime_native0.5_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_native0.5_3\0.1.0-SNAPSHOT\jars\scala-ee-reflection-runtime_native0.5_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_native0.5_3\0.1.0-SNAPSHOT\srcs\scala-ee-reflection-runtime_native0.5_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-runtime_native0.5_3\0.1.0-SNAPSHOT\docs\scala-ee-reflection-runtime_native0.5_3-javadoc.jar
+[success] elapsed time: 13 s, cache 64%, 9 disk cache hits, 5 onsite tasks
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\jvm\scala-3.9.0\scala-ee-reflection-compiler\scala-ee-reflection-compiler_3-0.1.0-SNAPSHOT.pom
+[info] [scalaEeReflectionCompiler] compiling 13 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\jvm\scala-3.9.0\scala-ee-reflection-compiler\classes ...
+[info] [scalaEeReflectionCompiler] done compiling
+[warn] Option -classpath was updated
+[warn] -- Warning: scala-ee-reflection-compiler\src\main\scala\com\anjunar\scalaee\reflection\compiler\Model.scala:39:17 
+[warn] 39 |final case class Described(
+[warn]    |                 ^
+[warn]    |       Variable $PrivateAccess undefined in comment for class Described.
+[warn]    |       (You can escape with "\$" to produce a single '$' if necessary)
+[warn] two warnings found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-compiler_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-compiler_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-compiler_3\0.1.0-SNAPSHOT\poms\scala-ee-reflection-compiler_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-compiler_3\0.1.0-SNAPSHOT\jars\scala-ee-reflection-compiler_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-compiler_3\0.1.0-SNAPSHOT\srcs\scala-ee-reflection-compiler_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-reflection-compiler_3\0.1.0-SNAPSHOT\docs\scala-ee-reflection-compiler_3-javadoc.jar
+[success] elapsed time: 16 s, cache 60%, 9 disk cache hits, 6 onsite tasks, 1 error
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\jvm\scala-3.9.0\sbt-scala-ee-reflection\sbt-scala-ee-reflection_sbt2_3-0.1.0-SNAPSHOT.pom
+[info] [sbtScalaEeReflection] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-reflection\target\out\jvm\scala-3.9.0\sbt-scala-ee-reflection\classes ...
+[info] [sbtScalaEeReflection] done compiling
+[warn] Option -classpath was updated
+[warn] one warning found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-reflection_sbt2_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-reflection_sbt2_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-reflection_sbt2_3\0.1.0-SNAPSHOT\poms\sbt-scala-ee-reflection_sbt2_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-reflection_sbt2_3\0.1.0-SNAPSHOT\jars\sbt-scala-ee-reflection_sbt2_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-reflection_sbt2_3\0.1.0-SNAPSHOT\srcs\sbt-scala-ee-reflection_sbt2_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-reflection_sbt2_3\0.1.0-SNAPSHOT\docs\sbt-scala-ee-reflection_sbt2_3-javadoc.jar
+[success] elapsed time: 7 s, cache 70%, 7 disk cache hits, 3 onsite tasks
+exit 0
+2026-12-04T17:24:27+01:00

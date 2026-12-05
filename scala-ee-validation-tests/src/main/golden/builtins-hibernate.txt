@@ -1,0 +1,669 @@
+# Hibernate Validator 9.1.4.Final's verdicts over the corpus of Corpus.scala; written by the benchmark module's Golden. Do not edit.
+builtin notNull 0 invalid # null
+builtin notNull 1 valid # String ""
+builtin notNull 2 valid # String "x"
+builtin isNull 0 valid # null
+builtin isNull 1 invalid # String ""
+builtin isNull 2 invalid # String "x"
+builtin assertTrue 0 valid # null
+builtin assertTrue 1 valid # Boolean true
+builtin assertTrue 2 invalid # Boolean false
+builtin assertFalse 0 valid # null
+builtin assertFalse 1 invalid # Boolean true
+builtin assertFalse 2 valid # Boolean false
+builtin min10 0 valid # null
+builtin min10 1 invalid # Integer 9
+builtin min10 2 valid # Integer 10
+builtin min10 3 valid # Integer 11
+builtin min10 4 invalid # Long 9
+builtin min10 5 valid # Long 10
+builtin min10 6 invalid # Double 9.99
+builtin min10 7 valid # Double 10.0
+builtin min10 8 valid # Double 10.000001
+builtin min10 9 invalid # Double 9.999999999999998
+builtin min10 10 invalid # Float 9.5
+builtin min10 11 valid # Float 10.0
+builtin min10 12 valid # Short 10
+builtin min10 13 invalid # Byte 9
+builtin min10 14 invalid # BigDecimal 9.999999999999999999
+builtin min10 15 valid # BigDecimal 10
+builtin min10 16 valid # BigDecimal 10.0000000000000000001
+builtin min10 17 invalid # BigInteger 9
+builtin min10 18 valid # BigInteger 10
+builtin min10 19 invalid # Double NaN
+builtin min10 20 valid # Double Infinity
+builtin min10 21 invalid # Double -Infinity
+builtin min10 22 invalid # Float NaN
+builtin max10 0 valid # null
+builtin max10 1 valid # Integer 9
+builtin max10 2 valid # Integer 10
+builtin max10 3 invalid # Integer 11
+builtin max10 4 valid # Long 9
+builtin max10 5 valid # Long 10
+builtin max10 6 valid # Double 9.99
+builtin max10 7 valid # Double 10.0
+builtin max10 8 invalid # Double 10.000001
+builtin max10 9 valid # Double 9.999999999999998
+builtin max10 10 valid # Float 9.5
+builtin max10 11 valid # Float 10.0
+builtin max10 12 valid # Short 10
+builtin max10 13 valid # Byte 9
+builtin max10 14 valid # BigDecimal 9.999999999999999999
+builtin max10 15 valid # BigDecimal 10
+builtin max10 16 invalid # BigDecimal 10.0000000000000000001
+builtin max10 17 valid # BigInteger 9
+builtin max10 18 valid # BigInteger 10
+builtin max10 19 invalid # Double NaN
+builtin max10 20 invalid # Double Infinity
+builtin max10 21 valid # Double -Infinity
+builtin max10 22 invalid # Float NaN
+builtin minNegative 0 invalid # Integer -6
+builtin minNegative 1 valid # Integer -5
+builtin minNegative 2 valid # Long -5
+builtin minNegative 3 valid # Double -4.5
+builtin minNegative 4 invalid # Double -5.000001
+builtin minNegative 5 invalid # BigInteger -6
+builtin minNegative 6 valid # BigDecimal -5.0
+builtin minNegative 7 invalid # Long -9223372036854775808
+builtin minNegative 8 invalid # Double -Infinity
+builtin maxLong 0 valid # Long 9223372036854775807
+builtin maxLong 1 invalid # BigInteger 9223372036854775808
+builtin maxLong 2 valid # Double 9.223372036854776E18
+builtin maxLong 3 valid # Double 9.223372036854775E18
+builtin maxLong 4 invalid # Float 3.4028235E38
+builtin maxLong 5 invalid # Double Infinity
+builtin minLong 0 valid # Long -9223372036854775808
+builtin minLong 1 invalid # BigInteger -9223372036854775809
+builtin minLong 2 valid # Double -9.223372036854776E18
+builtin minLong 3 valid # Double -9.223372036854775E18
+builtin maxLarge 0 invalid # Long 16777217
+builtin maxLarge 1 valid # Float 1.6777216E7
+builtin maxLarge 2 invalid # Float 1.6777218E7
+builtin maxLarge 3 invalid # Double 1.6777217E7
+builtin maxLarge 4 invalid # Double 9.007199254740992E15
+builtin maxLarge 5 invalid # Long 9007199254740993
+builtin decimalMin 0 valid # null
+builtin decimalMin 1 valid # Double 10.5
+builtin decimalMin 2 invalid # Double 10.4999
+builtin decimalMin 3 valid # Double 10.50000001
+builtin decimalMin 4 invalid # Integer 10
+builtin decimalMin 5 valid # Integer 11
+builtin decimalMin 6 invalid # Long 10
+builtin decimalMin 7 valid # BigDecimal 10.50
+builtin decimalMin 8 invalid # BigDecimal 10.49999999999999999999
+builtin decimalMin 9 valid # BigDecimal 10.50000000000000000001
+builtin decimalMin 10 valid # Float 10.5
+builtin decimalMin 11 invalid # Float 10.4
+builtin decimalMin 12 valid # BigInteger 11
+builtin decimalMin 13 invalid # Double NaN
+builtin decimalMin 14 valid # Double Infinity
+builtin decimalMin 15 invalid # Double -Infinity
+builtin decimalMinExclusive 0 valid # null
+builtin decimalMinExclusive 1 invalid # Double 10.5
+builtin decimalMinExclusive 2 invalid # Double 10.4999
+builtin decimalMinExclusive 3 valid # Double 10.50000001
+builtin decimalMinExclusive 4 invalid # Integer 10
+builtin decimalMinExclusive 5 valid # Integer 11
+builtin decimalMinExclusive 6 invalid # Long 10
+builtin decimalMinExclusive 7 invalid # BigDecimal 10.50
+builtin decimalMinExclusive 8 invalid # BigDecimal 10.49999999999999999999
+builtin decimalMinExclusive 9 valid # BigDecimal 10.50000000000000000001
+builtin decimalMinExclusive 10 invalid # Float 10.5
+builtin decimalMinExclusive 11 invalid # Float 10.4
+builtin decimalMinExclusive 12 valid # BigInteger 11
+builtin decimalMinExclusive 13 invalid # Double NaN
+builtin decimalMinExclusive 14 valid # Double Infinity
+builtin decimalMinExclusive 15 invalid # Double -Infinity
+builtin decimalMax 0 valid # null
+builtin decimalMax 1 valid # Double 10.5
+builtin decimalMax 2 valid # Double 10.4999
+builtin decimalMax 3 invalid # Double 10.50000001
+builtin decimalMax 4 valid # Integer 10
+builtin decimalMax 5 invalid # Integer 11
+builtin decimalMax 6 valid # Long 10
+builtin decimalMax 7 valid # BigDecimal 10.50
+builtin decimalMax 8 valid # BigDecimal 10.49999999999999999999
+builtin decimalMax 9 invalid # BigDecimal 10.50000000000000000001
+builtin decimalMax 10 valid # Float 10.5
+builtin decimalMax 11 valid # Float 10.4
+builtin decimalMax 12 invalid # BigInteger 11
+builtin decimalMax 13 invalid # Double NaN
+builtin decimalMax 14 invalid # Double Infinity
+builtin decimalMax 15 valid # Double -Infinity
+builtin decimalMaxExclusive 0 valid # null
+builtin decimalMaxExclusive 1 invalid # Double 10.5
+builtin decimalMaxExclusive 2 valid # Double 10.4999
+builtin decimalMaxExclusive 3 invalid # Double 10.50000001
+builtin decimalMaxExclusive 4 valid # Integer 10
+builtin decimalMaxExclusive 5 invalid # Integer 11
+builtin decimalMaxExclusive 6 valid # Long 10
+builtin decimalMaxExclusive 7 invalid # BigDecimal 10.50
+builtin decimalMaxExclusive 8 valid # BigDecimal 10.49999999999999999999
+builtin decimalMaxExclusive 9 invalid # BigDecimal 10.50000000000000000001
+builtin decimalMaxExclusive 10 invalid # Float 10.5
+builtin decimalMaxExclusive 11 valid # Float 10.4
+builtin decimalMaxExclusive 12 invalid # BigInteger 11
+builtin decimalMaxExclusive 13 invalid # Double NaN
+builtin decimalMaxExclusive 14 invalid # Double Infinity
+builtin decimalMaxExclusive 15 valid # Double -Infinity
+builtin decimalMinTenth 0 valid # Double 0.1
+builtin decimalMinTenth 1 valid # Float 0.1
+builtin decimalMinTenth 2 invalid # Double 0.09999999999999999
+builtin decimalMinTenth 3 valid # BigDecimal 0.1
+builtin decimalMinTenth 4 invalid # BigDecimal 0.09999999999999999999
+builtin positive 0 valid # null
+builtin positive 1 valid # Integer 1
+builtin positive 2 invalid # Integer 0
+builtin positive 3 invalid # Integer -1
+builtin positive 4 invalid # Long 0
+builtin positive 5 invalid # Double 0.0
+builtin positive 6 invalid # Double -0.0
+builtin positive 7 invalid # Float 0.0
+builtin positive 8 invalid # Float -0.0
+builtin positive 9 valid # Double 1.0E-300
+builtin positive 10 invalid # Double -1.0E-300
+builtin positive 11 valid # Double 4.9E-324
+builtin positive 12 valid # Double NaN
+builtin positive 13 valid # Double Infinity
+builtin positive 14 invalid # Double -Infinity
+builtin positive 15 invalid # BigDecimal 0.000
+builtin positive 16 invalid # BigDecimal -0.0001
+builtin positive 17 valid # BigDecimal 1E-50
+builtin positive 18 invalid # BigInteger 0
+builtin positive 19 invalid # BigInteger -1
+builtin positive 20 invalid # Short 0
+builtin positive 21 invalid # Byte -1
+builtin positive 22 invalid # BigDecimal 1E-400
+builtin positiveOrZero 0 valid # null
+builtin positiveOrZero 1 valid # Integer 1
+builtin positiveOrZero 2 valid # Integer 0
+builtin positiveOrZero 3 invalid # Integer -1
+builtin positiveOrZero 4 valid # Long 0
+builtin positiveOrZero 5 valid # Double 0.0
+builtin positiveOrZero 6 invalid # Double -0.0
+builtin positiveOrZero 7 valid # Float 0.0
+builtin positiveOrZero 8 invalid # Float -0.0
+builtin positiveOrZero 9 valid # Double 1.0E-300
+builtin positiveOrZero 10 invalid # Double -1.0E-300
+builtin positiveOrZero 11 valid # Double 4.9E-324
+builtin positiveOrZero 12 valid # Double NaN
+builtin positiveOrZero 13 valid # Double Infinity
+builtin positiveOrZero 14 invalid # Double -Infinity
+builtin positiveOrZero 15 valid # BigDecimal 0.000
+builtin positiveOrZero 16 invalid # BigDecimal -0.0001
+builtin positiveOrZero 17 valid # BigDecimal 1E-50
+builtin positiveOrZero 18 valid # BigInteger 0
+builtin positiveOrZero 19 invalid # BigInteger -1
+builtin positiveOrZero 20 valid # Short 0
+builtin positiveOrZero 21 invalid # Byte -1
+builtin positiveOrZero 22 valid # BigDecimal 1E-400
+builtin negative 0 valid # null
+builtin negative 1 invalid # Integer 1
+builtin negative 2 invalid # Integer 0
+builtin negative 3 valid # Integer -1
+builtin negative 4 invalid # Long 0
+builtin negative 5 invalid # Double 0.0
+builtin negative 6 valid # Double -0.0
+builtin negative 7 invalid # Float 0.0
+builtin negative 8 valid # Float -0.0
+builtin negative 9 invalid # Double 1.0E-300
+builtin negative 10 valid # Double -1.0E-300
+builtin negative 11 invalid # Double 4.9E-324
+builtin negative 12 invalid # Double NaN
+builtin negative 13 invalid # Double Infinity
+builtin negative 14 valid # Double -Infinity
+builtin negative 15 invalid # BigDecimal 0.000
+builtin negative 16 valid # BigDecimal -0.0001
+builtin negative 17 invalid # BigDecimal 1E-50
+builtin negative 18 invalid # BigInteger 0
+builtin negative 19 valid # BigInteger -1
+builtin negative 20 invalid # Short 0
+builtin negative 21 valid # Byte -1
+builtin negative 22 invalid # BigDecimal 1E-400
+builtin negativeOrZero 0 valid # null
+builtin negativeOrZero 1 invalid # Integer 1
+builtin negativeOrZero 2 valid # Integer 0
+builtin negativeOrZero 3 valid # Integer -1
+builtin negativeOrZero 4 valid # Long 0
+builtin negativeOrZero 5 valid # Double 0.0
+builtin negativeOrZero 6 valid # Double -0.0
+builtin negativeOrZero 7 valid # Float 0.0
+builtin negativeOrZero 8 valid # Float -0.0
+builtin negativeOrZero 9 invalid # Double 1.0E-300
+builtin negativeOrZero 10 valid # Double -1.0E-300
+builtin negativeOrZero 11 invalid # Double 4.9E-324
+builtin negativeOrZero 12 invalid # Double NaN
+builtin negativeOrZero 13 invalid # Double Infinity
+builtin negativeOrZero 14 valid # Double -Infinity
+builtin negativeOrZero 15 valid # BigDecimal 0.000
+builtin negativeOrZero 16 valid # BigDecimal -0.0001
+builtin negativeOrZero 17 invalid # BigDecimal 1E-50
+builtin negativeOrZero 18 valid # BigInteger 0
+builtin negativeOrZero 19 valid # BigInteger -1
+builtin negativeOrZero 20 valid # Short 0
+builtin negativeOrZero 21 valid # Byte -1
+builtin negativeOrZero 22 valid # BigDecimal 1E-400
+builtin digits 0 valid # null
+builtin digits 1 valid # Double 123.45
+builtin digits 2 invalid # Double 1234.5
+builtin digits 3 invalid # Double 123.456
+builtin digits 4 valid # Double 0.01
+builtin digits 5 invalid # Double 0.001
+builtin digits 6 valid # Integer 100
+builtin digits 7 invalid # Integer 1000
+builtin digits 8 valid # Double -123.45
+builtin digits 9 invalid # BigDecimal 123.450
+builtin digits 10 valid # BigDecimal 123
+builtin digits 11 invalid # BigDecimal 1E+3
+builtin digits 12 invalid # BigDecimal 0.0010
+builtin digits 13 invalid # Double 1.0E21
+builtin digits 14 invalid # Double 1.0E-5
+builtin digits 15 valid # Double 100.0
+builtin digits 16 valid # Float 123.45
+builtin digits 17 valid # Float 0.1
+builtin digits 18 error ValidationException # Double NaN
+builtin digits 19 error ValidationException # Double Infinity
+builtin digits 20 valid # Long 999
+builtin digits 21 invalid # BigInteger 1000
+builtin digits 22 valid # Integer 0
+builtin digits 23 valid # Double -0.0
+builtin digitsNone 0 invalid # Integer 0
+builtin digitsNone 1 invalid # Double 0.0
+builtin digitsNone 2 invalid # Integer 1
+builtin digitsNone 3 invalid # BigDecimal 0.00
+builtin digitsNone 4 invalid # BigDecimal 0E+3
+builtin digitsNone 5 invalid # Double 0.5
+builtin minDouble 0 invalid # Double 9.99
+builtin minDouble 1 valid # Double 10.0
+builtin minDouble 2 invalid # Double -0.0
+builtin minDouble 3 invalid # Double NaN
+builtin minDouble 4 valid # Double Infinity
+builtin minDouble 5 invalid # Double 9.999999999999998
+builtin maxDouble 0 valid # Double 10.0
+builtin maxDouble 1 invalid # Double 10.000001
+builtin maxDouble 2 invalid # Double NaN
+builtin maxDouble 3 valid # Double -Infinity
+builtin minZeroDouble 0 valid # Double 0.0
+builtin minZeroDouble 1 invalid # Double -0.0
+builtin minZeroDouble 2 invalid # Double -1.0E-300
+builtin decimalMinDouble 0 valid # Double 10.5
+builtin decimalMinDouble 1 invalid # Double 10.4999
+builtin decimalMinDouble 2 invalid # Double NaN
+builtin decimalMinDouble 3 valid # Double Infinity
+builtin positiveDouble 0 valid # Double 1.0
+builtin positiveDouble 1 invalid # Double 0.0
+builtin positiveDouble 2 invalid # Double -0.0
+builtin positiveDouble 3 invalid # Double NaN
+builtin positiveDouble 4 valid # Double Infinity
+builtin positiveDouble 5 invalid # Double -Infinity
+builtin positiveDouble 6 valid # Double 1.0E-300
+builtin positiveDouble 7 invalid # Double -1.0E-300
+builtin positiveOrZeroDouble 0 valid # Double 1.0
+builtin positiveOrZeroDouble 1 valid # Double 0.0
+builtin positiveOrZeroDouble 2 invalid # Double -0.0
+builtin positiveOrZeroDouble 3 invalid # Double NaN
+builtin positiveOrZeroDouble 4 valid # Double Infinity
+builtin positiveOrZeroDouble 5 invalid # Double -Infinity
+builtin positiveOrZeroDouble 6 valid # Double 1.0E-300
+builtin positiveOrZeroDouble 7 invalid # Double -1.0E-300
+builtin negativeDouble 0 invalid # Double 1.0
+builtin negativeDouble 1 invalid # Double 0.0
+builtin negativeDouble 2 valid # Double -0.0
+builtin negativeDouble 3 invalid # Double NaN
+builtin negativeDouble 4 invalid # Double Infinity
+builtin negativeDouble 5 valid # Double -Infinity
+builtin negativeDouble 6 invalid # Double 1.0E-300
+builtin negativeDouble 7 valid # Double -1.0E-300
+builtin negativeOrZeroDouble 0 invalid # Double 1.0
+builtin negativeOrZeroDouble 1 valid # Double 0.0
+builtin negativeOrZeroDouble 2 valid # Double -0.0
+builtin negativeOrZeroDouble 3 invalid # Double NaN
+builtin negativeOrZeroDouble 4 invalid # Double Infinity
+builtin negativeOrZeroDouble 5 valid # Double -Infinity
+builtin negativeOrZeroDouble 6 invalid # Double 1.0E-300
+builtin negativeOrZeroDouble 7 valid # Double -1.0E-300
+builtin positiveOrZeroFloat 0 valid # Float 1.0
+builtin positiveOrZeroFloat 1 valid # Float 0.0
+builtin positiveOrZeroFloat 2 invalid # Float -0.0
+builtin positiveOrZeroFloat 3 invalid # Float NaN
+builtin positiveOrZeroFloat 4 invalid # Float -Infinity
+builtin digitsDouble 0 valid # Double 123.45
+builtin digitsDouble 1 invalid # Double 123.456
+builtin digitsDouble 2 invalid # Double 1.0E21
+builtin digitsDouble 3 error ValidationException # Double NaN
+builtin digitsDouble 4 error ValidationException # Double Infinity
+builtin range 0 valid # null
+builtin range 1 invalid # Integer 0
+builtin range 2 valid # Integer 1
+builtin range 3 valid # Integer 10
+builtin range 4 invalid # Integer 11
+builtin range 5 invalid # Double 0.5
+builtin range 6 invalid # Double 10.5
+builtin range 7 invalid # BigDecimal 10.0000001
+builtin range 8 invalid # Long 9223372036854775807
+builtin range 9 invalid # Double NaN
+builtin decimalMinText 0 valid # null
+builtin decimalMinText 1 valid # String "10.5"
+builtin decimalMinText 2 invalid # String "10.4"
+builtin decimalMinText 3 valid # String "11"
+builtin decimalMinText 4 valid # String "10.5000"
+builtin decimalMinText 5 valid # String "1e2"
+builtin decimalMinText 6 invalid # String "-1e2"
+builtin decimalMinText 7 invalid # String "abc"
+builtin decimalMinText 8 invalid # String ""
+builtin decimalMinText 9 invalid # String " 11"
+builtin decimalMinText 10 invalid # String "NaN"
+builtin decimalMinText 11 invalid # String "Infinity"
+builtin decimalMinText 12 valid # String "+11"
+builtin decimalMinText 13 invalid # String "1_000"
+builtin decimalMaxText 0 valid # null
+builtin decimalMaxText 1 valid # String "10.5"
+builtin decimalMaxText 2 valid # String "10.4"
+builtin decimalMaxText 3 invalid # String "11"
+builtin decimalMaxText 4 valid # String "10.5000"
+builtin decimalMaxText 5 invalid # String "1e2"
+builtin decimalMaxText 6 valid # String "-1e2"
+builtin decimalMaxText 7 invalid # String "abc"
+builtin decimalMaxText 8 invalid # String ""
+builtin decimalMaxText 9 invalid # String " 11"
+builtin decimalMaxText 10 invalid # String "NaN"
+builtin decimalMaxText 11 invalid # String "Infinity"
+builtin decimalMaxText 12 invalid # String "+11"
+builtin decimalMaxText 13 invalid # String "1_000"
+builtin digitsText 0 valid # null
+builtin digitsText 1 valid # String "123.45"
+builtin digitsText 2 invalid # String "123.450"
+builtin digitsText 3 invalid # String "1234"
+builtin digitsText 4 invalid # String "abc"
+builtin digitsText 5 invalid # String ""
+builtin digitsText 6 valid # String "-0.01"
+builtin digitsText 7 valid # String "1e2"
+builtin digitsText 8 valid # String "00123.45"
+builtin digitsText 9 invalid # String "0.001"
+builtin size 0 valid # null
+builtin size 1 invalid # String ""
+builtin size 2 invalid # String "a"
+builtin size 3 valid # String "ab"
+builtin size 4 valid # String "abcd"
+builtin size 5 invalid # String "abcde"
+builtin size 6 valid # String "\ud83d\ude00"
+builtin size 7 invalid # String "\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+builtin notEmpty 0 invalid # null
+builtin notEmpty 1 invalid # String ""
+builtin notEmpty 2 valid # String " "
+builtin notEmpty 3 valid # String "a"
+builtin notBlank 0 invalid # null
+builtin notBlank 1 invalid # String ""
+builtin notBlank 2 invalid # String " "
+builtin notBlank 3 invalid # String "\u0009\u000a"
+builtin notBlank 4 valid # String "\u0000"
+builtin notBlank 5 invalid # String "\u001f"
+builtin notBlank 6 invalid # String "\u001c"
+builtin notBlank 7 valid # String "\u00a0"
+builtin notBlank 8 invalid # String "\u2003"
+builtin notBlank 9 invalid # String "\u3000"
+builtin notBlank 10 invalid # String "\u2028"
+builtin notBlank 11 valid # String "\u200b"
+builtin notBlank 12 valid # String "\u0085"
+builtin notBlank 13 valid # String "x"
+builtin notBlank 14 valid # String " x "
+builtin length 0 valid # null
+builtin length 1 invalid # String ""
+builtin length 2 invalid # String "a"
+builtin length 3 valid # String "ab"
+builtin length 4 valid # String "abcd"
+builtin length 5 invalid # String "abcde"
+builtin length 6 valid # String "\ud83d\ude00"
+builtin length 7 invalid # String "\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+builtin codePointLength 0 valid # null
+builtin codePointLength 1 invalid # String "a"
+builtin codePointLength 2 valid # String "ab"
+builtin codePointLength 3 invalid # String "\ud83d\ude00"
+builtin codePointLength 4 valid # String "\ud83d\ude00\ud83d\ude00"
+builtin codePointLength 5 valid # String "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+builtin codePointLength 6 invalid # String "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+builtin codePointLength 7 valid # String "e\u0301"
+builtin codePointLength 8 invalid # String "\ud83d"
+builtin pattern 0 valid # null
+builtin pattern 1 invalid # String ""
+builtin pattern 2 valid # String "abc"
+builtin pattern 3 valid # String "abc1"
+builtin pattern 4 invalid # String "abc12"
+builtin pattern 5 invalid # String "ABC"
+builtin pattern 6 invalid # String "abc\u000a"
+builtin pattern 7 invalid # String "\u00e4bc"
+builtin patternCaseInsensitive 0 valid # String "ABC"
+builtin patternCaseInsensitive 1 valid # String "abc"
+builtin patternCaseInsensitive 2 invalid # String "\u00c4BC"
+builtin patternCaseInsensitive 3 valid # String "\u00e4bc"
+builtin patternUnicodeCase 0 valid # String "\u00c4\u00d6"
+builtin patternUnicodeCase 1 valid # String "\u00e4\u00f6"
+builtin patternUnicodeCase 2 invalid # String "\u00c4X"
+builtin patternDotAll 0 valid # String "a\u000ab"
+builtin patternDotAll 1 valid # String "axb"
+builtin patternDotAll 2 valid # String "a\u000d\u000ab"
+builtin patternDot 0 invalid # String "a\u000ab"
+builtin patternDot 1 valid # String "axb"
+builtin patternDot 2 invalid # String "a\u000db"
+builtin patternDot 3 invalid # String "a\u2028b"
+builtin patternDot 4 invalid # String "a\u0085b"
+builtin patternMultiline 0 valid # String "x\u000aab"
+builtin patternMultiline 1 valid # String "ab\u000ax"
+builtin patternMultiline 2 valid # String "ab"
+builtin patternComments 0 valid # String "ab"
+builtin patternComments 1 invalid # String "a b"
+builtin patternComments 2 invalid # String "a"
+builtin patternUnixLines 0 valid # String "a\u000db"
+builtin patternUnixLines 1 invalid # String "a\u000ab"
+builtin email 0 valid # null
+builtin email 1 valid # String ""
+builtin email 2 valid # String "a@b"
+builtin email 3 valid # String "a@b.c"
+builtin email 4 valid # String "a.b@c.d"
+builtin email 5 invalid # String "a..b@c.d"
+builtin email 6 invalid # String ".a@b.c"
+builtin email 7 invalid # String "a.@b.c"
+builtin email 8 invalid # String "a@b..c"
+builtin email 9 invalid # String "a@-b.c"
+builtin email 10 invalid # String "a@b-.c"
+builtin email 11 invalid # String "a@b.c-"
+builtin email 12 valid # String "a@localhost"
+builtin email 13 invalid # String "a b@c.d"
+builtin email 14 valid # String "\"a b\"@c.d"
+builtin email 15 valid # String "\"a\\\"b\"@c.d"
+builtin email 16 valid # String "a@[127.0.0.1]"
+builtin email 17 valid # String "a@[IPv6:::1]"
+builtin email 18 invalid # String "a@[::1]"
+builtin email 19 valid # String "a@[IPv6:2001:db8::1]"
+builtin email 20 valid # String "a@[300.0.0.1]"
+builtin email 21 invalid # String "a@ex ample.com"
+builtin email 22 valid # String "\u00e4@example.com"
+builtin email 23 valid # String "a@b\u00fccher.de"
+builtin email 24 valid # String "a@xn--bcher-kva.de"
+builtin email 25 valid # String "a@\u00e4.de"
+builtin email 26 valid # String "a@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.de"
+builtin email 27 invalid # String "a@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.de"
+builtin email 28 valid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.c"
+builtin email 29 invalid # String "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.c"
+builtin email 30 invalid # String "a@b.c."
+builtin email 31 invalid # String "@b.c"
+builtin email 32 invalid # String "a@@b.c"
+builtin email 33 invalid # String "a@"
+builtin email 34 valid # String "a+tag@b.c"
+builtin email 35 valid # String "a!#$%&'*+/=?^_`{|}~-@b.c"
+builtin email 36 valid # String "a@123.45.67.89"
+builtin email 37 valid # String "a@1.2.3"
+builtin email 38 valid # String "a@b_c.d"
+builtin email 39 valid # String "a@\u0430.com"
+builtin email 40 invalid # String "a@example.com\u000a"
+builtin email 41 valid # String "a@b.c\u3002de"
+builtin email 42 valid # String "A@B.C"
+builtin email 43 valid # String "a@b.co.uk"
+builtin email 44 valid # String "a@b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.c"
+builtin email 45 valid # String "a@b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.b.c"
+builtin emailRegexp 0 valid # String "a@example.org"
+builtin emailRegexp 1 invalid # String "a@example.com"
+builtin emailRegexp 2 invalid # String "a@b"
+builtin emailRegexp 3 invalid # String "A@EXAMPLE.ORG"
+builtin emailRegexpCaseInsensitive 0 valid # String "a@example.org"
+builtin emailRegexpCaseInsensitive 1 valid # String "A@EXAMPLE.ORG"
+builtin emailRegexpCaseInsensitive 2 invalid # String "a@example.com"
+builtin url 0 valid # null
+builtin url 1 valid # String ""
+builtin url 2 valid # String "http://example.com"
+builtin url 3 valid # String "https://example.com:8080/path?q=1#f"
+builtin url 4 valid # String "ftp://ftp.example.com"
+builtin url 5 valid # String "file:///tmp/x"
+builtin url 6 valid # String "file:/tmp/x"
+builtin url 7 valid # String "jar:file:/x.jar!/a"
+builtin url 8 invalid # String "jar:file:/x.jar"
+builtin url 9 valid # String "mailto:a@b.c"
+builtin url 10 valid # String "jrt:/java.base"
+builtin url 11 invalid # String "example.com"
+builtin url 12 invalid # String "http//example.com"
+builtin url 13 invalid # String "htp://example.com"
+builtin url 14 invalid # String "http://"
+builtin url 15 invalid # String "http:"
+builtin url 16 invalid # String "http://exa mple.com"
+builtin url 17 valid # String "http://example.com:-1"
+builtin url 18 valid # String "http://example.com:65536"
+builtin url 19 invalid # String "http://example.com:99999999999"
+builtin url 20 valid # String "http://[::1]:80/"
+builtin url 21 invalid # String "http://[::1"
+builtin url 22 valid # String "http://b\u00fccher.de"
+builtin url 23 valid # String "http://user:pw@host/"
+builtin url 24 invalid # String "custom://x"
+builtin url 25 valid # String "HTTP://EXAMPLE.COM"
+builtin url 26 invalid # String "http://example.com/a b"
+builtin url 27 valid # String "http://a_b.com"
+builtin url 28 invalid # String "urn:isbn:123"
+builtin url 29 invalid # String "http://example.com/%zz"
+builtin url 30 valid # String "http://example.com/\u00e4"
+builtin url 31 valid # String "http://example.com:/"
+builtin url 32 valid # String "https://:80"
+builtin url 33 valid # String "http://127.0.0.1/"
+builtin url 34 invalid # String "//example.com"
+builtin urlProtocol 0 valid # String "https://a.b"
+builtin urlProtocol 1 invalid # String "http://a.b"
+builtin urlProtocol 2 valid # String "HTTPS://a.b"
+builtin urlProtocol 3 invalid # String "ftp://a.b"
+builtin urlHost 0 valid # String "http://example.com"
+builtin urlHost 1 invalid # String "http://www.example.com"
+builtin urlHost 2 invalid # String "http://EXAMPLE.com"
+builtin urlHost 3 invalid # String "mailto:a@example.com"
+builtin urlPort 0 valid # String "http://a.b:8080"
+builtin urlPort 1 invalid # String "http://a.b"
+builtin urlPort 2 invalid # String "http://a.b:80"
+builtin urlPort 3 valid # String "https://a.b:8080/x"
+builtin urlRegexp 0 valid # String "http://a.org"
+builtin urlRegexp 1 invalid # String "http://a.com"
+builtin urlRegexp 2 invalid # String "custom://a.org"
+builtin urlRegexp 3 valid # String "http://a.org/x"
+builtin uuid 0 valid # null
+builtin uuid 1 invalid # String ""
+builtin uuid 2 valid # String "123e4567-e89b-12d3-a456-426614174000"
+builtin uuid 3 invalid # String "123E4567-E89B-12D3-A456-426614174000"
+builtin uuid 4 valid # String "00000000-0000-0000-0000-000000000000"
+builtin uuid 5 invalid # String "123e4567e89b12d3a456426614174000"
+builtin uuid 6 invalid # String "123e4567-e89b-62d3-a456-426614174000"
+builtin uuid 7 invalid # String "123e4567-e89b-02d3-a456-426614174000"
+builtin uuid 8 valid # String "123e4567-e89b-12d3-c456-426614174000"
+builtin uuid 9 invalid # String "123e4567-e89b-12d3-e456-426614174000"
+builtin uuid 10 valid # String "123e4567-e89b-12d3-7456-426614174000"
+builtin uuid 11 invalid # String "123e4567-e89b-12d3-a456-42661417400"
+builtin uuid 12 invalid # String "123e4567-e89b-12d3-a456-4266141740000"
+builtin uuid 13 invalid # String "g23e4567-e89b-12d3-a456-426614174000"
+builtin uuid 14 invalid # String "123e4567-e89b-12d3-a456_426614174000"
+builtin uuid 15 invalid # String "ffffffff-ffff-ffff-ffff-ffffffffffff"
+builtin uuid 16 valid # String "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+builtin uuid 17 invalid # String "123e4567-e89b-12d3-a456-42661417400g"
+builtin uuid 18 invalid # String "{123e4567-e89b-12d3-a456-426614174000}"
+builtin uuid 19 invalid # String " 123e4567-e89b-12d3-a456-426614174000"
+builtin uuidInsensitive 0 valid # null
+builtin uuidInsensitive 1 valid # String ""
+builtin uuidInsensitive 2 valid # String "123e4567-e89b-12d3-a456-426614174000"
+builtin uuidInsensitive 3 valid # String "123E4567-E89B-12D3-A456-426614174000"
+builtin uuidInsensitive 4 invalid # String "00000000-0000-0000-0000-000000000000"
+builtin uuidInsensitive 5 invalid # String "123e4567e89b12d3a456426614174000"
+builtin uuidInsensitive 6 invalid # String "123e4567-e89b-62d3-a456-426614174000"
+builtin uuidInsensitive 7 invalid # String "123e4567-e89b-02d3-a456-426614174000"
+builtin uuidInsensitive 8 valid # String "123e4567-e89b-12d3-c456-426614174000"
+builtin uuidInsensitive 9 invalid # String "123e4567-e89b-12d3-e456-426614174000"
+builtin uuidInsensitive 10 valid # String "123e4567-e89b-12d3-7456-426614174000"
+builtin uuidInsensitive 11 invalid # String "123e4567-e89b-12d3-a456-42661417400"
+builtin uuidInsensitive 12 invalid # String "123e4567-e89b-12d3-a456-4266141740000"
+builtin uuidInsensitive 13 invalid # String "g23e4567-e89b-12d3-a456-426614174000"
+builtin uuidInsensitive 14 invalid # String "123e4567-e89b-12d3-a456_426614174000"
+builtin uuidInsensitive 15 invalid # String "ffffffff-ffff-ffff-ffff-ffffffffffff"
+builtin uuidInsensitive 16 valid # String "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+builtin uuidInsensitive 17 invalid # String "123e4567-e89b-12d3-a456-42661417400g"
+builtin uuidInsensitive 18 invalid # String "{123e4567-e89b-12d3-a456-426614174000}"
+builtin uuidInsensitive 19 invalid # String " 123e4567-e89b-12d3-a456-426614174000"
+builtin uuidUpper 0 valid # null
+builtin uuidUpper 1 invalid # String ""
+builtin uuidUpper 2 invalid # String "123e4567-e89b-12d3-a456-426614174000"
+builtin uuidUpper 3 valid # String "123E4567-E89B-12D3-A456-426614174000"
+builtin uuidUpper 4 valid # String "00000000-0000-0000-0000-000000000000"
+builtin uuidUpper 5 invalid # String "123e4567e89b12d3a456426614174000"
+builtin uuidUpper 6 invalid # String "123e4567-e89b-62d3-a456-426614174000"
+builtin uuidUpper 7 invalid # String "123e4567-e89b-02d3-a456-426614174000"
+builtin uuidUpper 8 invalid # String "123e4567-e89b-12d3-c456-426614174000"
+builtin uuidUpper 9 invalid # String "123e4567-e89b-12d3-e456-426614174000"
+builtin uuidUpper 10 invalid # String "123e4567-e89b-12d3-7456-426614174000"
+builtin uuidUpper 11 invalid # String "123e4567-e89b-12d3-a456-42661417400"
+builtin uuidUpper 12 invalid # String "123e4567-e89b-12d3-a456-4266141740000"
+builtin uuidUpper 13 invalid # String "g23e4567-e89b-12d3-a456-426614174000"
+builtin uuidUpper 14 invalid # String "123e4567-e89b-12d3-a456_426614174000"
+builtin uuidUpper 15 invalid # String "ffffffff-ffff-ffff-ffff-ffffffffffff"
+builtin uuidUpper 16 invalid # String "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+builtin uuidUpper 17 invalid # String "123e4567-e89b-12d3-a456-42661417400g"
+builtin uuidUpper 18 invalid # String "{123e4567-e89b-12d3-a456-426614174000}"
+builtin uuidUpper 19 invalid # String " 123e4567-e89b-12d3-a456-426614174000"
+builtin uuidVersion4 0 valid # null
+builtin uuidVersion4 1 invalid # String ""
+builtin uuidVersion4 2 invalid # String "123e4567-e89b-12d3-a456-426614174000"
+builtin uuidVersion4 3 invalid # String "123E4567-E89B-12D3-A456-426614174000"
+builtin uuidVersion4 4 valid # String "00000000-0000-0000-0000-000000000000"
+builtin uuidVersion4 5 invalid # String "123e4567e89b12d3a456426614174000"
+builtin uuidVersion4 6 invalid # String "123e4567-e89b-62d3-a456-426614174000"
+builtin uuidVersion4 7 invalid # String "123e4567-e89b-02d3-a456-426614174000"
+builtin uuidVersion4 8 invalid # String "123e4567-e89b-12d3-c456-426614174000"
+builtin uuidVersion4 9 invalid # String "123e4567-e89b-12d3-e456-426614174000"
+builtin uuidVersion4 10 invalid # String "123e4567-e89b-12d3-7456-426614174000"
+builtin uuidVersion4 11 invalid # String "123e4567-e89b-12d3-a456-42661417400"
+builtin uuidVersion4 12 invalid # String "123e4567-e89b-12d3-a456-4266141740000"
+builtin uuidVersion4 13 invalid # String "g23e4567-e89b-12d3-a456-426614174000"
+builtin uuidVersion4 14 invalid # String "123e4567-e89b-12d3-a456_426614174000"
+builtin uuidVersion4 15 invalid # String "ffffffff-ffff-ffff-ffff-ffffffffffff"
+builtin uuidVersion4 16 invalid # String "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+builtin uuidVersion4 17 invalid # String "123e4567-e89b-12d3-a456-42661417400g"
+builtin uuidVersion4 18 invalid # String "{123e4567-e89b-12d3-a456-426614174000}"
+builtin uuidVersion4 19 invalid # String " 123e4567-e89b-12d3-a456-426614174000"
+builtin sizeList 0 valid # null
+builtin sizeList 1 invalid # List()
+builtin sizeList 2 valid # List(Integer 1)
+builtin sizeList 3 valid # List(Integer 1, Integer 2)
+builtin sizeList 4 invalid # List(Integer 1, Integer 2, Integer 3)
+builtin sizeMap 0 invalid # Map()
+builtin sizeMap 1 valid # Map(String "a" -> Integer 1)
+builtin sizeMap 2 invalid # Map(String "a" -> Integer 1, String "b" -> Integer 2)
+builtin sizeArray 0 valid # Array()
+builtin sizeArray 1 valid # Array(String "a")
+builtin sizeArray 2 invalid # Array(String "a", String "b")
+builtin notEmptyList 0 invalid # null
+builtin notEmptyList 1 invalid # List()
+builtin notEmptyList 2 valid # List(null)
+builtin notEmptyMap 0 invalid # Map()
+builtin notEmptyMap 1 valid # Map(String "a" -> null)
+builtin notEmptyArray 0 invalid # Array()
+builtin notEmptyArray 1 valid # Array(null)
+builtin unique 0 valid # null
+builtin unique 1 valid # List()
+builtin unique 2 valid # List(Integer 1, Integer 2, Integer 3)
+builtin unique 3 invalid # List(Integer 1, Integer 2, Integer 1)
+builtin unique 4 invalid # List(null, null)
+builtin unique 5 valid # List(String "a", String "A")
+builtin unique 6 valid # List(Integer 1, Long 1)
+builtin unique 7 valid # List(BigDecimal 1.0, BigDecimal 1.00)
+builtin unique 8 valid # List(Double 0.0, Double -0.0)
+builtin unique 9 invalid # List(Double NaN, Double NaN)

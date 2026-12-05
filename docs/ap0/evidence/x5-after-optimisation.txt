@@ -1,0 +1,52 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (17068 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] [bench] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\bench\classes ...
+[info] [bench] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_bench]: classes=9 written=0 unchanged=12 deleted=0 warnings=0 infos=0 encoded-bytes=6363 generator-ms=4532 in 4673 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/bench/src_managed/reflect;${OUT}/jvm/scala-3.9.0/bench/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/bench/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/bench/reflect-archive/com_anjunar_validation_ap0_bench.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_bench]: declared the output archive (10771 bytes) in 4 ms; body 4681 ms
+[info] running (fork) ap0.bench.X2 
+x2 fixtures=61 failing=50 passing=11 hibernate=68 ours-always=68 ours-default=66
+x2 IDENTICAL (CrossPropertyMode.Always)
+x2 skipped-by-default gt-capacity-invalid minimum {com.anjunar.stack.validation.group-minimum-capacity}
+x2 skipped-by-default rd-ready-null-goal status Review requires a title, goal, desired behavior and a concrete acceptance criterion.
+[success] elapsed time: 22 s, cache 85%, 29 disk cache hits, 5 onsite tasks
+[info] running (fork) ap0.bench.Bench 
+bench java 25.0.4.1 Java HotSpot(TM) 64-Bit Server VM cpus=28
+cold ours first BBooking 117.85 ms
+cold ours first Booking 130.41 ms
+cold ours first ScheduleEvent 114.26 ms
+cold ours first GroupTerms 131.69 ms
+cold ours first RequirementDraft 131.93 ms
+cold hv first HBooking 44.50 ms
+cold hv first ScheduleEvent 44.94 ms
+cold hv first GroupTerms 44.87 ms
+cold hv first RequirementDraft 50.84 ms
+cold ours first BBooking 122.52 ms
+cold ours next Booking 13.60 ms
+cold ours next ScheduleEvent 3.60 ms
+cold ours next GroupTerms 5.06 ms
+cold ours next RequirementDraft 5.87 ms
+cold hv factory 96.63 ms
+cold hv first HBooking 37.47 ms
+cold hv next ScheduleEvent 5.30 ms
+cold hv next GroupTerms 6.25 ms
+cold hv next RequirementDraft 8.46 ms
+warm ours BBooking median 0.11 ms
+warm ours Booking median 0.16 ms
+warm ours ScheduleEvent median 0.04 ms
+warm ours GroupTerms median 0.05 ms
+warm ours RequirementDraft median 0.07 ms
+warm hv HBooking median 1.54 ms
+warm hv ScheduleEvent median 0.84 ms
+warm hv GroupTerms median 1.00 ms
+warm hv RequirementDraft median 1.40 ms
+check ours valid=0 invalid=4; hv valid=0 invalid=4
+steady booking-valid ours 1241 ns/op hv 1891 ns/op ratio 0.66 (rounds ours 1294,1204,1265,1192,1241,1242,1275,1241,1200,1208; hv 2132,17423,3036,6545,2168,1458,1509,1649,1434,1472)
+steady booking-invalid ours 1854 ns/op hv 2079 ns/op ratio 0.89 (rounds ours 1878,1854,1853,2067,2158,1772,1746,1789,1811,1874; hv 2053,2158,2025,2023,2054,2076,2123,2234,2083,2459)
+steady draft-valid ours 4375 ns/op hv 4476 ns/op ratio 0.98 (rounds ours 4303,4257,4464,4508,4306,4410,4257,4340,4581,4644; hv 4521,5129,4487,4348,4390,4465,4594,5037,4368,4246)
+steady terms-invalid ours 8055 ns/op hv 7635 ns/op ratio 1.06 (rounds ours 8766,7978,8049,8520,8062,8027,7927,8107,8858,8008; hv 7500,7668,7480,7602,7713,7859,8267,7534,7772,7600)
+steady event-invalid ours 9255 ns/op hv 9147 ns/op ratio 1.01 (rounds ours 6522,14333,17331,8695,6982,9814,29352,13014,7526,6320; hv 8513,8368,9313,8830,10333,8981,12469,13461,12741,8809)
+sink 91258400
+[success] elapsed time: 142 s (0:02:22.0), cache 81%, 31 disk cache hits, 7 onsite tasks, 3 errors

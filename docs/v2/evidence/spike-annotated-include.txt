@@ -1,0 +1,39 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\annotated-include\project
+[info] resolving key references (10044 settings) ...
+[info] set current project to annotated-include-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/spikes/annotated-include/)
+[info] [annotated] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\annotated-include\target\out\jvm\scala-3.9.0\annotated\classes ...
+[info] [annotated] done compiling
+[info] reflectionGenerate[com_anjunar_validationspike_annotated]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=861 generator-ms=1395 type-infos=8 type-bytes=882 in 1535 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/annotated/src_managed/reflect;${OUT}/jvm/scala-3.9.0/annotated/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/annotated/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/annotated/reflect-archive/com_anjunar_validationspike_annotated.zip)
+[info] [reflection] info R122 app/Main.tasty: 2 classes are outside the selection and not described (reflectionScope Annotated, reflectionInclude, reflectionExclude, @unreflected): app.Main, app.Plain
+[info] reflectionGenerate[com_anjunar_validationspike_annotated]: declared the output archive (3972 bytes) in 7 ms; body 1547 ms
+[info] [annotated] compiling 3 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\annotated-include\target\out\jvm\scala-3.9.0\annotated\reflect-classes ...
+[info] [annotated] done compiling
+[info] running (fork) app.Main 
+app.Check described=true
+app.Plain described=false
+app.Marked described=true
+[success] elapsed time: 9 s, cache 20%, 2 disk cache hits, 8 onsite tasks
+[info] [included] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\annotated-include\target\out\jvm\scala-3.9.0\included\classes ...
+[info] [included] done compiling
+[info] reflectionGenerate[com_anjunar_validationspike_included]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=861 generator-ms=511 type-infos=8 type-bytes=882 in 517 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/included/src_managed/reflect;${OUT}/jvm/scala-3.9.0/included/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/included/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/included/reflect-archive/com_anjunar_validationspike_included.zip)
+[info] [reflection] info R122 app/Main.tasty: 2 classes are outside the selection and not described (reflectionScope Annotated, reflectionInclude, reflectionExclude, @unreflected): app.Main, app.Plain
+[info] reflectionGenerate[com_anjunar_validationspike_included]: declared the output archive (3965 bytes) in 26 ms; body 550 ms
+[info] [included] compiling 3 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\annotated-include\target\out\jvm\scala-3.9.0\included\reflect-classes ...
+[info] [included] done compiling
+[info] running (fork) app.Main 
+app.Check described=true
+app.Plain described=false
+app.Marked described=true
+[success] elapsed time: 4 s, cache 40%, 4 disk cache hits, 6 onsite tasks
+[info] [all] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\annotated-include\target\out\jvm\scala-3.9.0\all\classes ...
+[info] [all] done compiling
+[info] reflectionGenerate[com_anjunar_validationspike_all]: classes=4 written=8 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1461 generator-ms=379 type-infos=10 type-bytes=1055 in 379 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/all/src_managed/reflect;${OUT}/jvm/scala-3.9.0/all/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/all/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/all/reflect-archive/com_anjunar_validationspike_all.zip)
+[info] reflectionGenerate[com_anjunar_validationspike_all]: declared the output archive (5413 bytes) in 7 ms; body 390 ms
+[info] [all] compiling 5 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\spikes\annotated-include\target\out\jvm\scala-3.9.0\all\reflect-classes ...
+[info] [all] done compiling
+[info] running (fork) app.Main 
+app.Check described=true
+app.Plain described=true
+app.Marked described=true
+[success] elapsed time: 4 s, cache 40%, 4 disk cache hits, 6 onsite tasks

@@ -1,0 +1,57 @@
+# E-V8: the probe's output on the three platforms, compared line by line (run 2026-12-03)
+# jvm = raw-sbt-run.txt lines 25-115, js = lines 141-231, native = raw-native-run.txt without its exit line
+# The JVM lines show 'Ã¤' as U+FFFD: the forked JVM wrote stdout in the console code page; it is not a difference in matching.
+
+== diff jvm native
+1c1
+< platform: Java HotSpot(TM) 64-Bit Server VM
+---
+> platform: Substrate VM
+84,91c84,91
+< regex (platform-dependent) (?<=a)b -> compiles; matches äb=false ab=false
+< regex (platform-dependent) a++b -> compiles; matches äb=false ab=true
+< regex (platform-dependent) \p{L}+ -> compiles; matches äb=true ab=true
+< regex (platform-dependent) \p{IsLatin}+ -> compiles; matches äb=true ab=true
+< regex (platform-dependent) (?<y>\d{4}) -> compiles; matches äb=false ab=false
+< regex (platform-dependent) (?U)\w+ -> compiles; matches äb=true ab=true
+< regex (platform-dependent) [a-z&&[^e]]+ -> compiles; matches äb=false ab=true
+< regex (platform-dependent) \Qa.b\E -> compiles; matches äb=false ab=false
+---
+> regex (platform-dependent) (?<=a)b -> compiles; matches Ã¤b=false ab=false
+> regex (platform-dependent) a++b -> compiles; matches Ã¤b=false ab=true
+> regex (platform-dependent) \p{L}+ -> compiles; matches Ã¤b=true ab=true
+> regex (platform-dependent) \p{IsLatin}+ -> compiles; matches Ã¤b=true ab=true
+> regex (platform-dependent) (?<y>\d{4}) -> compiles; matches Ã¤b=false ab=false
+> regex (platform-dependent) (?U)\w+ -> compiles; matches Ã¤b=true ab=true
+> regex (platform-dependent) [a-z&&[^e]]+ -> compiles; matches Ã¤b=false ab=true
+> regex (platform-dependent) \Qa.b\E -> compiles; matches Ã¤b=false ab=false
+
+== diff jvm js
+1c1
+< platform: Java HotSpot(TM) 64-Bit Server VM
+---
+> platform: Scala.js
+84,91c84,91
+< regex (platform-dependent) (?<=a)b -> compiles; matches äb=false ab=false
+< regex (platform-dependent) a++b -> compiles; matches äb=false ab=true
+< regex (platform-dependent) \p{L}+ -> compiles; matches äb=true ab=true
+< regex (platform-dependent) \p{IsLatin}+ -> compiles; matches äb=true ab=true
+< regex (platform-dependent) (?<y>\d{4}) -> compiles; matches äb=false ab=false
+< regex (platform-dependent) (?U)\w+ -> compiles; matches äb=true ab=true
+< regex (platform-dependent) [a-z&&[^e]]+ -> compiles; matches äb=false ab=true
+< regex (platform-dependent) \Qa.b\E -> compiles; matches äb=false ab=false
+---
+> regex (platform-dependent) (?<=a)b -> PatternSyntaxException: Look-behind group is not supported because it requires RegExp features of ECMAScript 2018.
+> regex (platform-dependent) a++b -> compiles; matches Ã¤b=false ab=true
+> regex (platform-dependent) \p{L}+ -> PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+> regex (platform-dependent) \p{IsLatin}+ -> PatternSyntaxException: Unicode character family is not supported because it requires RegExp features of ECMAScript 2018.
+> regex (platform-dependent) (?<y>\d{4}) -> compiles; matches Ã¤b=false ab=false
+> regex (platform-dependent) (?U)\w+ -> PatternSyntaxException: UNICODE_CHARACTER_CLASS is not supported because it requires RegExp features of ECMAScript 2018.
+> regex (platform-dependent) [a-z&&[^e]]+ -> compiles; matches Ã¤b=false ab=true
+> regex (platform-dependent) \Qa.b\E -> compiles; matches Ã¤b=false ab=false
+
+== line counts
+   91 jvm.txt
+   91 js.txt
+   91 native.txt
+  273 total

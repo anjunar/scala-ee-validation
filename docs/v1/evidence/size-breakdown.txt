@@ -1,0 +1,12 @@
+group                                  base       core     growth
+validation core (AP0)                  6628     674260     667632
+generated metadata ($$Reflection)       3872     186260     182388
+scala.collection                     816859     923710     106851
+java.math, java.text                  61453     151852      90399
+java.util.regex                           0      85966      85966
+reflection api+runtime               838462     919331      80869
+java.lang                             78168     100289      22121
+scala (other)                        103689     119463      15774
+java.util (other)                    130497     142136      11639
+other/runtime                        123895     131061       7166
+total                               2163523    3434328    1270805

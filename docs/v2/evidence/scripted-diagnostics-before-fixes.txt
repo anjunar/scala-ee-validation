@@ -1,0 +1,719 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\project
+[info] resolving key references (32247 settings) ...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation\scala-ee-validation_sjs1_3-0.1.0-SNAPSHOT.pom
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\sbt-scala-ee-validation\sbt-scala-ee-validation_sbt2_3-0.1.0-SNAPSHOT.pom
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\scala-ee-validation-check\scala-ee-validation-check_3-0.1.0-SNAPSHOT.pom
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\scala-ee-validation\scala-ee-validation_3-0.1.0-SNAPSHOT.pom
+[info] [plugin] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\sbt-scala-ee-validation\classes ...
+[warn] Option -classpath was updated
+[warn] Option -classpath was updated
+[warn] Option -classpath was updated
+[warn] one warning found
+[info] [plugin] done compiling
+[warn] one warning found
+[warn] one warning found
+[warn] Option -classpath was updated
+[warn] one warning found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\poms\sbt-scala-ee-validation_sbt2_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\poms\scala-ee-validation-check_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\jars\sbt-scala-ee-validation_sbt2_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\jars\scala-ee-validation-check_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\srcs\sbt-scala-ee-validation_sbt2_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\srcs\scala-ee-validation-check_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\docs\sbt-scala-ee-validation_sbt2_3-javadoc.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\docs\scala-ee-validation-check_3-javadoc.jar
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\poms\scala-ee-validation_sjs1_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\jars\scala-ee-validation_sjs1_3.jar
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\srcs\scala-ee-validation_sjs1_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\poms\scala-ee-validation_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\docs\scala-ee-validation_sjs1_3-javadoc.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\jars\scala-ee-validation_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\srcs\scala-ee-validation_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\docs\scala-ee-validation_3-javadoc.jar
+[info] Running 1 / 1 (100,00%) scripted tests with LauncherBased(C:\Users\Patrick\AppData\Local\Coursier\Cache\v1\https\repo1.maven.org\maven2\org\scala-sbt\sbt-launch\2.1.2\sbt-launch-2.1.2.jar)
+[info] Running validation/diagnostics
+[error] [info] [launcher] getting org.scala-sbt sbt 2.1.2  (this may take some time)...
+[error] WARNING: A restricted method in java.lang.System has been called
+[error] WARNING: java.lang.System::loadLibrary has been called by xsbt.boot.internal.shaded.coursier.jniutils.LoadWindowsLibrary in an unnamed module (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[error] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[error] 
+[error] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[error] [info] [launcher] getting Scala 3.9.0 (for sbt)...
+[info] [info] Updated file C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\project\build.properties: set sbt.version to 2.1.2
+[info] [info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] [info] loading project definition from C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\project
+[info] [info] resolving key references (66539 settings) ...
+[info] [info] set current project to root (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_4502f3e7/)
+[info] [info] [good] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\good\classes ...
+[info] [info] [good] done compiling
+[info] [info] reflectionGenerate[com_example_good]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=3151 generator-ms=1627 type-infos=45 type-bytes=10176 in 1789 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/good/src_managed/reflect;${OUT}/jvm/scala-3.9.0/good/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/good/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/good/reflect-archive/com_example_good.zip)
+[info] [info] reflectionGenerate[com_example_good]: declared the output archive (7635 bytes) in 13 ms; body 1805 ms
+[info] [info] [good] compiling 3 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\good\reflect-classes ...
+[info] [info] [good] done compiling
+[info] [info] info V301 - summary: 2 classes described, 2 with constraints; 8 constraints, 1 cross-property, 1 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 577 ms
+[info] [info] validationCheck[good]: no errors, in 779 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\good\validation-check\com_example_good.txt
+[info] [success] elapsed time: 8 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: info V301 - summary: 2 classes described, 2 with constraints; 8 constraints, 1 cross-property, 1 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 577 ms
+[info] [success] elapsed time: 0 s
+[info] [success] elapsed time: 0 s
+[info] [info] [v101] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v101\classes ...
+[info] [info] [v101] done compiling
+[info] [info] reflectionGenerate[com_example_v101]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1182 generator-ms=219 type-infos=18 type-bytes=1933 in 220 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v101/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v101/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v101/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v101/reflect-archive/com_example_v101.zip)
+[info] [info] reflectionGenerate[com_example_v101]: declared the output archive (4132 bytes) in 8 ms; body 230 ms
+[info] [info] [v101] compiling 3 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v101\reflect-classes ...
+[info] [info] [v101] done compiling
+[info] [error] error V101 v101/src/main/scala/app/V101.scala:11:36 app.NoMessage: constraint app.NoMessage has no message or no groups attribute
+[info] [error] error V101 v101/src/main/scala/app/V101.scala:12:43 app.UsesNoMessage.a: constraint app.NoMessage has no message or no groups attribute
+[info] [info] info V301 - summary: 2 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 2 errors, 0 warnings, 0 infos, 0 hints; 289 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v101]: 2 errors (13.6), in 428 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v101\validation-check\com_example_v101.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v101 / validationCheck) validationCheck[v101]: 2 errors (13.6), in 428 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v101\validation-check\com_example_v101.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V101 v101/src/main/scala/app/V101.scala:11:36 app.NoMessage: constraint app.NoMessage has no message or no groups attribute
+[info] expected: error V101 v101/src/main/scala/app/V101.scala:12:43 app.UsesNoMessage.a: constraint app.NoMessage has no message or no groups attribute
+[info] [success] elapsed time: 0 s
+[info] [info] [v102] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v102\classes ...
+[info] [info] [v102] done compiling
+[info] [info] reflectionGenerate[com_example_v102]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=637 generator-ms=170 type-infos=16 type-bytes=1738 in 170 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v102/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v102/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v102/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v102/reflect-archive/com_example_v102.zip)
+[info] [info] reflectionGenerate[com_example_v102]: declared the output archive (3323 bytes) in 6 ms; body 178 ms
+[info] [info] [v102] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v102\reflect-classes ...
+[info] [info] [v102] done compiling
+[info] [error] error V102 v102/src/main/scala/app/V102.scala:11:28 app.ClassLevel: app.ClassLevel carries the class-level constraint @NotBlank; constraints go on properties (3.2)
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 298 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v102]: 1 errors (13.6), in 438 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v102\validation-check\com_example_v102.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v102 / validationCheck) validationCheck[v102]: 1 errors (13.6), in 438 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v102\validation-check\com_example_v102.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V102 v102/src/main/scala/app/V102.scala:11:28 app.ClassLevel: app.ClassLevel carries the class-level constraint @NotBlank; constraints go on properties (3.2)
+[info] [success] elapsed time: 0 s
+[info] [info] [v103] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v103\classes ...
+[info] [info] [v103] done compiling
+[info] [info] reflectionGenerate[com_example_v103]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=652 generator-ms=119 type-infos=14 type-bytes=1621 in 120 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v103/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v103/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v103/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v103/reflect-archive/com_example_v103.zip)
+[info] [info] reflectionGenerate[com_example_v103]: declared the output archive (3277 bytes) in 7 ms; body 128 ms
+[info] [info] [v103] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v103\reflect-classes ...
+[info] [info] [v103] done compiling
+[info] [error] error V103 v103/src/main/scala/app/V103.scala:12:7 app.Service.find: @NotBlank on the parameter name: method validation is not supported (3.2)
+[info] [error] error V103 v103/src/main/scala/app/V103.scala:13:16 app.Service.compute: @NotNull on a method with parameters: method validation is not supported (3.2)
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 2 errors, 0 warnings, 0 infos, 0 hints; 255 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v103]: 2 errors (13.6), in 372 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v103\validation-check\com_example_v103.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v103 / validationCheck) validationCheck[v103]: 2 errors (13.6), in 372 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v103\validation-check\com_example_v103.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V103 v103/src/main/scala/app/V103.scala:12:7 app.Service.find: @NotBlank on the parameter name: method validation is not supported (3.2)
+[info] expected: error V103 v103/src/main/scala/app/V103.scala:13:16 app.Service.compute: @NotNull on a method with parameters: method validation is not supported (3.2)
+[info] [success] elapsed time: 0 s
+[info] [info] [v104] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v104\classes ...
+[info] [info] [v104] done compiling
+[info] [info] reflectionGenerate[com_example_v104]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=689 generator-ms=113 type-infos=16 type-bytes=1738 in 113 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v104/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v104/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v104/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v104/reflect-archive/com_example_v104.zip)
+[info] [info] reflectionGenerate[com_example_v104]: declared the output archive (3339 bytes) in 7 ms; body 122 ms
+[info] [info] [v104] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v104\reflect-classes ...
+[info] [info] [v104] done compiling
+[info] [error] error V104 v104/src/main/scala/app/V104.scala:11:43 app.SizeOnInt.n: no validator of @Size accepts the declared type int (its validators take java.lang.CharSequence, scala.collection.Iterable, java.util.Collection, java.util.Map, java.lang.Object)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 253 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v104]: 1 errors (13.6), in 363 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v104\validation-check\com_example_v104.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v104 / validationCheck) validationCheck[v104]: 1 errors (13.6), in 363 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v104\validation-check\com_example_v104.txt
+[info] [error] elapsed time: 1 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V104 v104/src/main/scala/app/V104.scala:11:43 app.SizeOnInt.n: no validator of @Size accepts the declared type int (its validators take java.lang.CharSequence, scala.collection.Iterable, java.util.Collection, java.util.Map, java.lang.Object)
+[info] [success] elapsed time: 0 s
+[info] [info] [v105] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v105\classes ...
+[info] [info] [v105] done compiling
+[info] [info] reflectionGenerate[com_example_v105]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=774 generator-ms=97 type-infos=16 type-bytes=1738 in 97 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v105/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v105/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v105/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v105/reflect-archive/com_example_v105.zip)
+[info] [info] reflectionGenerate[com_example_v105]: declared the output archive (3407 bytes) in 7 ms; body 106 ms
+[info] [info] [v105] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v105\reflect-classes ...
+[info] [info] [v105] done compiling
+[info] [error] error V105 v105/src/main/scala/app/V105.scala:11:57 app.UnknownDependency.a: @GreaterThan reads the property nope, which app.UnknownDependency does not have
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 1 cross-property, 1 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 365 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v105]: 1 errors (13.6), in 497 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v105\validation-check\com_example_v105.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v105 / validationCheck) validationCheck[v105]: 1 errors (13.6), in 497 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v105\validation-check\com_example_v105.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V105 v105/src/main/scala/app/V105.scala:11:57 app.UnknownDependency.a: @GreaterThan reads the property nope, which app.UnknownDependency does not have
+[info] [success] elapsed time: 0 s
+[info] [info] [v106] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v106\classes ...
+[info] [info] [v106] done compiling
+[info] [info] reflectionGenerate[com_example_v106]: classes=3 written=7 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1844 generator-ms=186 type-infos=16 type-bytes=1738 in 187 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v106/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v106/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v106/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v106/reflect-archive/com_example_v106.zip)
+[info] [info] reflectionGenerate[com_example_v106]: declared the output archive (5277 bytes) in 15 ms; body 203 ms
+[info] [info] [v106] compiling 4 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v106\reflect-classes ...
+[info] [info] [v106] done compiling
+[info] [error] error V106 v106/src/main/scala/app/V106.scala:15:57 app.WrongOwner.end: app.EndWithinSeason is a rule on app.Booking, but is declared on app.WrongOwner.end
+[info] [info] info V301 - summary: 3 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 454 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v106]: 1 errors (13.6), in 639 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v106\validation-check\com_example_v106.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v106 / validationCheck) validationCheck[v106]: 1 errors (13.6), in 639 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v106\validation-check\com_example_v106.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V106 v106/src/main/scala/app/V106.scala:15:57 app.WrongOwner.end: app.EndWithinSeason is a rule on app.Booking, but is declared on app.WrongOwner.end
+[info] [success] elapsed time: 0 s
+[info] [info] [v107] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v107\classes ...
+[info] [info] [v107] done compiling
+[info] [info] reflectionGenerate[com_example_v107]: classes=3 written=7 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1523 generator-ms=117 type-infos=16 type-bytes=1738 in 117 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v107/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v107/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v107/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v107/reflect-archive/com_example_v107.zip)
+[info] [info] reflectionGenerate[com_example_v107]: declared the output archive (4832 bytes) in 10 ms; body 129 ms
+[info] [info] [v107] compiling 4 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v107\reflect-classes ...
+[info] [info] [v107] done compiling
+[info] [error] error V107 v107/src/main/scala/app/V107.scala:11:55 app.CycleA: the group sequence app.CycleB is cyclic through app.CycleA
+[info] [error] error V107 v107/src/main/scala/app/V107.scala:12:55 app.CycleB: the group sequence app.CycleA is cyclic through app.CycleB
+[info] [error] error V107 v107/src/main/scala/app/V107.scala:13:69 app.Grouped.s: the group sequence app.CycleB is cyclic through app.CycleA
+[info] [info] info V301 - summary: 3 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 3 errors, 0 warnings, 0 infos, 0 hints; 354 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v107]: 3 errors (13.6), in 520 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v107\validation-check\com_example_v107.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v107 / validationCheck) validationCheck[v107]: 3 errors (13.6), in 520 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v107\validation-check\com_example_v107.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V107 v107/src/main/scala/app/V107.scala:11:55 app.CycleA: the group sequence app.CycleB is cyclic through app.CycleA
+[info] expected: error V107 v107/src/main/scala/app/V107.scala:12:55 app.CycleB: the group sequence app.CycleA is cyclic through app.CycleB
+[info] expected: error V107 v107/src/main/scala/app/V107.scala:13:69 app.Grouped.s: the group sequence app.CycleB is cyclic through app.CycleA
+[info] [success] elapsed time: 0 s
+[info] [info] [v108] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v108\classes ...
+[info] [info] [v108] done compiling
+[info] [info] reflectionGenerate[com_example_v108]: classes=3 written=7 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=2054 generator-ms=152 type-infos=18 type-bytes=1933 in 153 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v108/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v108/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v108/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v108/reflect-archive/com_example_v108.zip)
+[info] [info] reflectionGenerate[com_example_v108]: declared the output archive (5626 bytes) in 9 ms; body 164 ms
+[info] [info] [v108] compiling 4 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v108\reflect-classes ...
+[info] [info] [v108] done compiling
+[info] [error] error V108 v108/src/main/scala/app/V108.scala:15:39 app.UsesCycle.a: app.ComposedA contains itself through composition
+[info] [info] info V301 - summary: 3 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 254 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v108]: 1 errors (13.6), in 369 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v108\validation-check\com_example_v108.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v108 / validationCheck) validationCheck[v108]: 1 errors (13.6), in 369 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v108\validation-check\com_example_v108.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V108 v108/src/main/scala/app/V108.scala:15:39 app.UsesCycle.a: app.ComposedA contains itself through composition
+[info] [success] elapsed time: 0 s
+[info] [info] [v109] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v109\classes ...
+[info] [info] [v109] done compiling
+[info] [info] reflectionGenerate[com_example_v109]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=700 generator-ms=123 type-infos=16 type-bytes=1738 in 123 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v109/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v109/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v109/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v109/reflect-archive/com_example_v109.zip)
+[info] [info] reflectionGenerate[com_example_v109]: declared the output archive (3343 bytes) in 8 ms; body 134 ms
+[info] [info] [v109] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v109\reflect-classes ...
+[info] [info] [v109] done compiling
+[info] [error] error V109 v109/src/main/scala/app/V109.scala:11:50 app.BadSize.s: @Size(min = 5, max = 1): the bounds must be non-negative and min <= max, on app.BadSize.s
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 289 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v109]: 1 errors (13.6), in 416 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v109\validation-check\com_example_v109.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v109 / validationCheck) validationCheck[v109]: 1 errors (13.6), in 416 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v109\validation-check\com_example_v109.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V109 v109/src/main/scala/app/V109.scala:11:50 app.BadSize.s: @Size(min = 5, max = 1): the bounds must be non-negative and min <= max, on app.BadSize.s
+[info] [success] elapsed time: 0 s
+[info] [info] [v110] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v110\classes ...
+[info] [info] [v110] done compiling
+[info] [info] reflectionGenerate[com_example_v110]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=717 generator-ms=146 type-infos=16 type-bytes=1738 in 146 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v110/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v110/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v110/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v110/reflect-archive/com_example_v110.zip)
+[info] [info] reflectionGenerate[com_example_v110]: declared the output archive (3353 bytes) in 7 ms; body 155 ms
+[info] [info] [v110] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v110\reflect-classes ...
+[info] [info] [v110] done compiling
+[info] [error] error V110 v110/src/main/scala/app/V110.scala:11:52 app.BadPattern.s: @Pattern(regexp = () does not compile: Unclosed group near index 1 (
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 268 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v110]: 1 errors (13.6), in 434 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v110\validation-check\com_example_v110.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v110 / validationCheck) validationCheck[v110]: 1 errors (13.6), in 434 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v110\validation-check\com_example_v110.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V110 v110/src/main/scala/app/V110.scala:11:52 app.BadPattern.s: @Pattern(regexp = () does not compile: Unclosed group near index 1 (
+[info] [success] elapsed time: 0 s
+[info] [info] [v111] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v111\classes ...
+[info] [info] [v111] done compiling
+[info] [info] reflectionGenerate[com_example_v111]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=705 generator-ms=102 type-infos=16 type-bytes=1738 in 102 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v111/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v111/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v111/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v111/reflect-archive/com_example_v111.zip)
+[info] [info] reflectionGenerate[com_example_v111]: declared the output archive (3343 bytes) in 8 ms; body 112 ms
+[info] [info] [v111] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v111\reflect-classes ...
+[info] [info] [v111] done compiling
+[info] [error] error V111 v111/src/main/scala/app/V111.scala:11:54 app.Behind.s: the pattern '(?<=a)b' of @Pattern needs ECMAScript 2018 on Scala.js (look-behind), and the module links for ECMAScript 2015
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 329 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v111]: 1 errors (13.6), in 454 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v111\validation-check\com_example_v111.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v111 / validationCheck) validationCheck[v111]: 1 errors (13.6), in 454 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v111\validation-check\com_example_v111.txt
+[info] [error] elapsed time: 2 s, cache 33%, 2 disk cache hits, 4 onsite tasks
+[info] expected: error V111 v111/src/main/scala/app/V111.scala:11:54 app.Behind.s: the pattern '(?<=a)b' of @Pattern needs ECMAScript 2018 on Scala.js (look-behind), and the module links for ECMAScript 2015
+[info] [success] elapsed time: 0 s
+[info] [info] [v112] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v112\classes ...
+[info] [info] [v112] done compiling
+[info] [info] reflectionGenerate[com_example_v112]: classes=1 written=5 unchanged=0 deleted=0 warnings=2 infos=0 encoded-bytes=682 generator-ms=122 type-infos=34 type-bytes=8863 in 122 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v112/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v112/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v112/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v112/reflect-archive/com_example_v112.zip)
+[info] [warn] [reflection] warning R101 v112/src/main/scala/app/V112.scala:11:22: constructor app/Tags#`<init>`(). is not invocable: parameter tags: List[String @NotBlank] is outside the renderable subset
+[info] [warn] [reflection] warning R110 v112/src/main/scala/app/V112.scala:11:23: property app/Tags#tags. is not updatable: its type List[String @NotBlank] or a bound of the class is outside the renderable subset
+[info] [info] reflectionGenerate[com_example_v112]: declared the output archive (5370 bytes) in 7 ms; body 131 ms
+[info] [info] [v112] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v112\reflect-classes ...
+[info] [info] [v112] done compiling
+[info] [error] error V112 v112/src/main/scala/app/V112.scala:11:23 app.Tags.tags: @NotBlank on a type argument of List[String @NotBlank]: not validated while Scala EE Reflection does not render annotated types (RR-V2); write @Each(Array(new ?())) on the property instead (6.4)
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 273 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v112]: 1 errors (13.6), in 392 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v112\validation-check\com_example_v112.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v112 / validationCheck) validationCheck[v112]: 1 errors (13.6), in 392 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v112\validation-check\com_example_v112.txt
+[info] [error] elapsed time: 1 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V112 v112/src/main/scala/app/V112.scala:11:23 app.Tags.tags: @NotBlank on a type argument of List[String @NotBlank]: not validated while Scala EE Reflection does not render annotated types (RR-V2); write @Each(Array(new …())) on the property instead (6.4)
+[info] [success] elapsed time: 0 s
+[info] [info] [v113] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v113\classes ...
+[info] [info] [v113] done compiling
+[info] [info] reflectionGenerate[com_example_v113]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1881 generator-ms=107 type-infos=18 type-bytes=1933 in 107 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v113/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v113/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v113/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v113/reflect-archive/com_example_v113.zip)
+[info] [info] reflectionGenerate[com_example_v113]: declared the output archive (4747 bytes) in 8 ms; body 117 ms
+[info] [info] [v113] compiling 3 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v113\reflect-classes ...
+[info] [info] [v113] done compiling
+[info] [error] error V113 v113/src/main/scala/app/V113.scala:12:13 app.BadOverride: app.BadOverride.max overrides com.anjunar.scalaee.validation.constraints.Size.maximum, which is not an attribute of a composing constraint
+[info] [error] error V113 v113/src/main/scala/app/V113.scala:17:47 app.UsesBadOverride.s: app.BadOverride.max overrides com.anjunar.scalaee.validation.constraints.Size.maximum, which is not an attribute of a composing constraint
+[info] [info] info V301 - summary: 2 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 2 errors, 0 warnings, 0 infos, 0 hints; 301 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v113]: 2 errors (13.6), in 438 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v113\validation-check\com_example_v113.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v113 / validationCheck) validationCheck[v113]: 2 errors (13.6), in 438 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v113\validation-check\com_example_v113.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V113 v113/src/main/scala/app/V113.scala:12:13 app.BadOverride: app.BadOverride.max overrides com.anjunar.scalaee.validation.constraints.Size.maximum, which is not an attribute of a composing constraint
+[info] expected: error V113 v113/src/main/scala/app/V113.scala:17:47 app.UsesBadOverride.s: app.BadOverride.max overrides com.anjunar.scalaee.validation.constraints.Size.maximum, which is not an attribute of a composing constraint
+[info] [success] elapsed time: 0 s
+[info] [info] [v114] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v114\classes ...
+[info] [info] [v114] done compiling
+[info] [info] reflectionGenerate[com_example_v114]: classes=1 written=5 unchanged=0 deleted=0 warnings=1 infos=0 encoded-bytes=633 generator-ms=71 type-infos=15 type-bytes=1842 in 72 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v114/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v114/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v114/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v114/reflect-archive/com_example_v114.zip)
+[info] [warn] [reflection] warning R112 v114/src/main/scala/app/V114.scala:12:17: property app/NotReadable#scaled(). is not readable: its type ContextFunction1[String, String] is a context function type
+[info] [info] reflectionGenerate[com_example_v114]: declared the output archive (3392 bytes) in 6 ms; body 79 ms
+[info] [info] [v114] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v114\reflect-classes ...
+[info] [info] [v114] done compiling
+[info] [error] error V114 v114/src/main/scala/app/V114.scala:12:17 app.NotReadable.scaled: app.NotReadable.scaled carries constraints but is not readable
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 282 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v114]: 1 errors (13.6), in 400 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v114\validation-check\com_example_v114.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v114 / validationCheck) validationCheck[v114]: 1 errors (13.6), in 400 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v114\validation-check\com_example_v114.txt
+[info] [error] elapsed time: 1 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V114 v114/src/main/scala/app/V114.scala:12:17 app.NotReadable.scaled: app.NotReadable.scaled carries constraints but is not readable
+[info] [success] elapsed time: 0 s
+[info] [info] [v201] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v201\classes ...
+[info] [info] [v201] done compiling
+[info] [info] reflectionGenerate[com_example_v201]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=638 generator-ms=67 type-infos=4 type-bytes=335 in 67 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v201/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v201/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v201/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v201/reflect-archive/com_example_v201.zip)
+[info] [info] [reflection] info R122 app/Hidden.tasty: 1 classes are outside the selection and not described (reflectionInclude, reflectionExclude, @unreflected): app.Hidden
+[info] [info] reflectionGenerate[com_example_v201]: declared the output archive (3020 bytes) in 8 ms; body 77 ms
+[info] [info] [v201] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v201\reflect-classes ...
+[info] [info] [v201] done compiling
+[info] [error] error V201 v201/src/main/scala/app/V201.scala:12:32 app.Holder.hidden: @Valid cascades into app.Hidden, which Scala EE Reflection does not describe (13.3)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 329 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v201]: 1 errors (13.6), in 468 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v201\validation-check\com_example_v201.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v201 / validationCheck) validationCheck[v201]: 1 errors (13.6), in 468 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v201\validation-check\com_example_v201.txt
+[info] [error] elapsed time: 1 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V201 v201/src/main/scala/app/V201.scala:12:32 app.Holder.hidden: @Valid cascades into app.Hidden, which Scala EE Reflection does not describe (13.3)
+[info] [success] elapsed time: 0 s
+[info] [info] [v201a] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v201a\classes ...
+[info] [info] [v201a] done compiling
+[info] [info] reflectionGenerate[com_example_v201a]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=793 generator-ms=105 type-infos=16 type-bytes=1738 in 106 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v201a/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v201a/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v201a/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v201a/reflect-archive/com_example_v201a.zip)
+[info] [info] [reflection] info R122 app/Plain.tasty: 1 classes are outside the selection and not described (reflectionScope Annotated, reflectionInclude, reflectionExclude, @unreflected): app.Plain
+[info] [info] reflectionGenerate[com_example_v201a]: declared the output archive (3496 bytes) in 9 ms; body 117 ms
+[info] [info] [v201a] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v201a\reflect-classes ...
+[info] [info] [v201a] done compiling
+[info] [error] error V201 v201a\src\main\scala\app\V201a.scala:11:1 app.Plain: carries @NotBlank but is not described: the module's reflectionScope is Annotated, which describes only classes marked with @reflect (13.3). Mark the class with @reflect, or set reflectionScope := ReflectionScope.All
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 1523 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v201a]: 1 errors (13.6), in 1688 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v201a\validation-check\com_example_v201a.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v201a / validationCheck) validationCheck[v201a]: 1 errors (13.6), in 1688 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v201a\validation-check\com_example_v201a.txt
+[info] [error] elapsed time: 3 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V201 v201a\src\main\scala\app\V201a.scala:11:1 app.Plain: carries @NotBlank but is not described: the module's reflectionScope is Annotated, which describes only classes marked with @reflect (13.3). Mark the class with @reflect, or set reflectionScope := ReflectionScope.All
+[info] [success] elapsed time: 0 s
+[info] [info] [v202] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v202\classes ...
+[info] [info] [v202] done compiling
+[info] [info] reflectionGenerate[com_example_v202]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=644 generator-ms=159 type-infos=8 type-bytes=804 in 159 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v202/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v202/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v202/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v202/reflect-archive/com_example_v202.zip)
+[info] [info] reflectionGenerate[com_example_v202]: declared the output archive (3044 bytes) in 7 ms; body 169 ms
+[info] [info] [v202] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v202\reflect-classes ...
+[info] [info] [v202] done compiling
+[info] [warn] warning V202 v202/src/main/scala/app/V202.scala:11:33 app.Cascade.name: @Valid on a java.lang.String, which cannot cascade: it has no constrained properties
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 0 errors, 1 warnings, 0 infos, 0 hints; 362 ms
+[info] [info] validationCheck[v202]: no errors, in 567 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v202\validation-check\com_example_v202.txt
+[info] [success] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V202 v202/src/main/scala/app/V202.scala:11:33 app.Cascade.name: @Valid on a java.lang.String, which cannot cascade: it has no constrained properties
+[info] [success] elapsed time: 0 s
+[info] [info] [v203] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v203\classes ...
+[info] [info] [v203] done compiling
+[info] [info] reflectionGenerate[com_example_v203]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=470 generator-ms=160 type-infos=14 type-bytes=1621 in 160 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v203/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v203/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v203/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v203/reflect-archive/com_example_v203.zip)
+[info] [info] reflectionGenerate[com_example_v203]: declared the output archive (3138 bytes) in 10 ms; body 173 ms
+[info] [info] [v203] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v203\reflect-classes ...
+[info] [info] [v203] done compiling
+[info] [info] info V203 v203/src/main/scala/app/V203.scala:12:17 app.Named.name: constraints on a def are validated, unlike with Hibernate Validator (Q-V4)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 0 errors, 0 warnings, 1 infos, 0 hints; 450 ms
+[info] [info] validationCheck[v203]: no errors, in 659 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v203\validation-check\com_example_v203.txt
+[info] [success] elapsed time: 3 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: info V203 v203/src/main/scala/app/V203.scala:12:17 app.Named.name: constraints on a def are validated, unlike with Hibernate Validator (Q-V4)
+[info] [success] elapsed time: 0 s
+[info] [info] [v204] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v204\classes ...
+[info] [info] [v204] done compiling
+[info] [info] reflectionGenerate[com_example_v204]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=794 generator-ms=274 type-infos=16 type-bytes=1738 in 275 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v204/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v204/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v204/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v204/reflect-archive/com_example_v204.zip)
+[info] [info] reflectionGenerate[com_example_v204]: declared the output archive (3347 bytes) in 11 ms; body 288 ms
+[info] [info] [v204] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v204\reflect-classes ...
+[info] [info] [v204] done compiling
+[info] [warn] warning V204 v204/src/main/scala/app/V204.scala:11:54 app.Twice.s: @Size 2 times with the same groups (Default)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 2 constraints, 0 cross-property, 0 dependencies; 0 errors, 1 warnings, 0 infos, 0 hints; 372 ms
+[info] [info] validationCheck[v204]: no errors, in 539 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v204\validation-check\com_example_v204.txt
+[info] [success] elapsed time: 3 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V204 v204/src/main/scala/app/V204.scala:11:54 app.Twice.s: @Size 2 times with the same groups (Default)
+[info] [success] elapsed time: 0 s
+[info] [info] [v205] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v205\classes ...
+[info] [info] [v205] done compiling
+[info] [info] reflectionGenerate[com_example_v205]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=690 generator-ms=247 type-infos=16 type-bytes=1738 in 247 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v205/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v205/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v205/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v205/reflect-archive/com_example_v205.zip)
+[info] [info] reflectionGenerate[com_example_v205]: declared the output archive (3330 bytes) in 9 ms; body 260 ms
+[info] [info] [v205] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v205\reflect-classes ...
+[info] [info] [v205] done compiling
+[info] [warn] warning V205 v205/src/main/scala/app/V205.scala:11:41 app.Self.a: @GreaterThan depends on its own property a
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 1 cross-property, 1 dependencies; 0 errors, 1 warnings, 0 infos, 0 hints; 389 ms
+[info] [info] validationCheck[v205]: no errors, in 541 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v205\validation-check\com_example_v205.txt
+[info] [success] elapsed time: 3 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V205 v205/src/main/scala/app/V205.scala:11:41 app.Self.a: @GreaterThan depends on its own property a
+[info] [success] elapsed time: 0 s
+[info] [info] [v206] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v206\classes ...
+[info] [info] [v206] done compiling
+[info] [info] reflectionGenerate[com_example_v206]: classes=1 written=5 unchanged=0 deleted=0 warnings=2 infos=0 encoded-bytes=991 generator-ms=212 type-infos=44 type-bytes=10047 in 213 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v206/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v206/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v206/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v206/reflect-archive/com_example_v206.zip)
+[info] [warn] [reflection] warning R101 v206/src/main/scala/app/V206.scala:11:22: constructor app/Both#`<init>`(). is not invocable: parameter tags: List[String @NotBlank] is outside the renderable subset
+[info] [warn] [reflection] warning R110 v206/src/main/scala/app/V206.scala:11:52: property app/Both#tags. is not updatable: its type List[String @NotBlank] or a bound of the class is outside the renderable subset
+[info] [info] reflectionGenerate[com_example_v206]: declared the output archive (5823 bytes) in 13 ms; body 230 ms
+[info] [info] [v206] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v206\reflect-classes ...
+[info] [info] [v206] done compiling
+[info] [error] error V112 v206/src/main/scala/app/V206.scala:11:52 app.Both.tags: @NotBlank on a type argument of List[String @NotBlank]: not validated while Scala EE Reflection does not render annotated types (RR-V2); write @Each(Array(new ?())) on the property instead (6.4)
+[info] [warn] warning V206 v206/src/main/scala/app/V206.scala:11:52 app.Both.tags: both container element syntaxes: @Each, @EachKey or @EachValue, and @NotBlank on a type argument (6.4)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 1 warnings, 0 infos, 0 hints; 411 ms
+[info] [error] java.lang.RuntimeException: validationCheck[v206]: 1 errors (13.6), in 606 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v206\validation-check\com_example_v206.txt
+[info] [error] 	at scala.sys.package$.error(package.scala:29)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.CheckRunner$.run(CheckRunner.scala:59)
+[info] [error] 	at com.anjunar.scalaee.validation.sbt.ScalaEeValidationPlugin$.runCheck$$anonfun$1(ScalaEeValidationPlugin.scala:178)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:76)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:21)
+[info] [error] 	at sbt.Execute.work(Execute.scala:292)
+[info] [error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:282)
+[info] [error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:276)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:81)
+[info] [error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:80)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+[info] [error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+[info] [error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+[info] [error] 	at java.base/java.lang.Thread.run(Thread.java:1474)
+[info] [error] (v206 / validationCheck) validationCheck[v206]: 1 errors (13.6), in 606 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v206\validation-check\com_example_v206.txt
+[info] [error] elapsed time: 7 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V206 v206/src/main/scala/app/V206.scala:11:52 app.Both.tags: both container element syntaxes: @Each, @EachKey or @EachValue, and @NotBlank on a type argument (6.4)
+[info] [success] elapsed time: 0 s
+[info] expected: error V112 v206/src/main/scala/app/V206.scala:11:52 app.Both.tags: @NotBlank on a type argument of List[String @NotBlank]: not validated while Scala EE Reflection does not render annotated types (RR-V2); write @Each(Array(new …())) on the property instead (6.4)
+[info] [success] elapsed time: 0 s
+[info] [info] [v207] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v207\classes ...
+[info] [info] [v207] done compiling
+[info] [info] reflectionGenerate[com_example_v207]: classes=3 written=7 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=2008 generator-ms=350 type-infos=18 type-bytes=1933 in 350 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v207/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v207/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v207/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v207/reflect-archive/com_example_v207.zip)
+[info] [info] reflectionGenerate[com_example_v207]: declared the output archive (5416 bytes) in 16 ms; body 369 ms
+[info] [info] [v207] compiling 4 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v207\reflect-classes ...
+[info] [info] [v207] done compiling
+[info] [warn] warning V207 v207/src/main/scala/app/V207.scala:15:31 app.Address.zip: the message key app.Zip.message of @Zip has no message for the default locale en (8.3)
+[info] [info] info V301 - summary: 3 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 0 errors, 1 warnings, 0 infos, 0 hints; 4488 ms
+[info] [info] validationCheck[v207]: no errors, in 6096 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_4502f3e7\target\out\jvm\scala-3.9.0\v207\validation-check\com_example_v207.txt
+[info] [success] elapsed time: 13 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V207 v207/src/main/scala/app/V207.scala:15:31 app.Address.zip: the message key app.Zip.message of @Zip has no message for the default locale en (8.3)
+[info] [success] elapsed time: 0 s
+[info] + validation/diagnostics 
+[success] elapsed time: 112 s (0:01:52.0), cache 89%, 42 disk cache hits, 5 onsite tasks

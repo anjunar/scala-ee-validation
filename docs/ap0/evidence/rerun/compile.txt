@@ -1,0 +1,83 @@
+2026-12-04T17:25:57+01:00
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\project
+[info] resolving key references (28474 settings) ...
+[info] set current project to ap0-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/ap0/)
+[info] Executing in batch mode. For better performance use sbt's shell
+[success] elapsed time: 1 s, cache 0%, 11 onsite tasks
+[info] * Attributed(${CSR_CACHE}/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.9.0/scala3-library_3-3.9.0.jar)
+[info] * Attributed(${IVY_HOME}/local/com.anjunar/scala-ee-reflection-api_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-api_3.jar)
+[info] * Attributed(${SBT_BOOT}/scala-3.9.0/lib/scala-library.jar)
+[success] elapsed time: 2 s, cache 0%, 2 onsite tasks
+[info] * Attributed(${IVY_HOME}/local/com.anjunar/scala-ee-reflection-api_sjs1_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-api_sjs1_3.jar)
+[info] * Attributed(${IVY_HOME}/local/com.anjunar/scala-ee-reflection-runtime_sjs1_3/0.1.0-SNAPSHOT/jars/scala-ee-reflection-runtime_sjs1_3.jar)
+[info] * Attributed(${CSR_CACHE}/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_sjs1_3/3.9.0/scala3-library_sjs1_3-3.9.0.jar)
+[info] * Attributed(${CSR_CACHE}/https/repo1.maven.org/maven2/org/scala-js/scalajs-library_2.13/1.23.0/scalajs-library_2.13-1.23.0.jar)
+[info] * Attributed(${CSR_CACHE}/https/repo1.maven.org/maven2/org/scala-js/scalajs-scalalib_2.13/3.9.0/scalajs-scalalib_2.13-3.9.0.jar)
+[info] * Attributed(${SBT_BOOT}/scala-3.9.0/lib/scala-library.jar)
+[info] * Attributed(${CSR_CACHE}/https/repo1.maven.org/maven2/org/scala-js/scalajs-javalib/1.23.0/scalajs-javalib-1.23.0.jar)
+[info] * Attributed(${CSR_CACHE}/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.9.0/scala3-library_3-3.9.0.jar)
+[success] elapsed time: 1 s, cache 0%, 2 onsite tasks
+[info] [coreJvm] compiling 12 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\corejvm\classes ...
+[info] [coreJs] compiling 12 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\corejs\classes ...
+[info] [sizeBaseJvm] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\sizebasejvm\classes ...
+[info] [sizeBaseJs] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\classes ...
+[info] [oracle] compiling 4 Scala sources and 4 Java sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\oracle\classes ...
+[info] [sizeBaseJvm] done compiling
+[info] [sizeBaseJs] done compiling
+[info] [coreJvm] done compiling
+[info] [oracle] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizebasejs]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=904 generator-ms=4386 type-infos=10 type-bytes=977 in 4820 ms (class loader, new, layout ${OUT}/sjs1/scala-3.9.0/sizebasejs/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizebasejs/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizebasejs/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/sizebasejs/reflect-archive/com_anjunar_validation_ap0_sizebasejs.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizebasejs]: declared the output archive (4097 bytes) in 41 ms; body 4896 ms
+[info] [sizeBaseJs] compiling 3 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizebasejs\reflect-classes ...
+[info] [sizeBaseJs] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizebasejvm]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=904 generator-ms=972 type-infos=10 type-bytes=977 in 5769 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/sizebasejvm/src_managed/reflect;${OUT}/jvm/scala-3.9.0/sizebasejvm/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/sizebasejvm/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/sizebasejvm/reflect-archive/com_anjunar_validation_ap0_sizebasejvm.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizebasejvm]: declared the output archive (4107 bytes) in 10 ms; body 5786 ms
+[info] [sizeBaseJvm] compiling 3 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\sizebasejvm\reflect-classes ...
+[info] [coreJs] done compiling
+[info] [sizeBaseJvm] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_corejvm]: classes=32 written=36 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=29099 generator-ms=2817 type-infos=45 type-bytes=9953 in 3526 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/corejvm/src_managed/reflect;${OUT}/jvm/scala-3.9.0/corejvm/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/corejvm/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/corejvm/reflect-archive/com_anjunar_validation_ap0_corejvm.zip)
+[info] [reflection] info R122 com/anjunar/scalaee/validation/Change.tasty: 76 classes are outside the selection and not described (reflectionScope Annotated, reflectionInclude, reflectionExclude, @unreflected): com.anjunar.scalaee.validation.Change, com.anjunar.scalaee.validation.Change.Set, com.anjunar.scalaee.validation.Change.Merge, com.anjunar.scalaee.validation.ChangeScope, com.anjunar.scalaee.validation.ConstraintDeclarationException, com.anjunar.scalaee.validation.ConstraintDefinitionException, com.anjunar.scalaee.validation.ConstraintViolationException, com.anjunar.scalaee.validation.CrossPropertyMode, com.anjunar.scalaee.validation.Default, com.anjunar.scalaee.validation.Evaluated, com.anjunar.scalaee.validation.FailFast, com.anjunar.scalaee.validation.GroupDefinitionException, com.anjunar.scalaee.validation.Path, com.anjunar.scalaee.validation.Path, com.anjunar.scalaee.validation.PathNode, com.anjunar.scalaee.validation.PathNode.Property, com.anjunar.scalaee.validation.PathNode.Index, com.anjunar.scalaee.validation.PathNode.Key, com.anjunar.scalaee.validation.PathNode.MapKey, com.anjunar.scalaee.validation.PropertyRef, ...
+[info] reflectionGenerate[com_anjunar_validation_ap0_corejvm]: declared the output archive (43714 bytes) in 17 ms; body 3549 ms
+[info] [coreJvm] compiling 33 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\corejvm\reflect-classes ...
+[info] [coreJvm] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_corejs]: classes=32 written=36 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=29099 generator-ms=2075 type-infos=45 type-bytes=9953 in 2076 ms (class loader, cached, layout ${OUT}/sjs1/scala-3.9.0/corejs/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/corejs/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/corejs/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/corejs/reflect-archive/com_anjunar_validation_ap0_corejs.zip)
+[info] [reflection] info R122 com/anjunar/scalaee/validation/Change.tasty: 76 classes are outside the selection and not described (reflectionScope Annotated, reflectionInclude, reflectionExclude, @unreflected): com.anjunar.scalaee.validation.Change, com.anjunar.scalaee.validation.Change.Set, com.anjunar.scalaee.validation.Change.Merge, com.anjunar.scalaee.validation.ChangeScope, com.anjunar.scalaee.validation.ConstraintDeclarationException, com.anjunar.scalaee.validation.ConstraintDefinitionException, com.anjunar.scalaee.validation.ConstraintViolationException, com.anjunar.scalaee.validation.CrossPropertyMode, com.anjunar.scalaee.validation.Default, com.anjunar.scalaee.validation.Evaluated, com.anjunar.scalaee.validation.FailFast, com.anjunar.scalaee.validation.GroupDefinitionException, com.anjunar.scalaee.validation.Path, com.anjunar.scalaee.validation.Path, com.anjunar.scalaee.validation.PathNode, com.anjunar.scalaee.validation.PathNode.Property, com.anjunar.scalaee.validation.PathNode.Index, com.anjunar.scalaee.validation.PathNode.Key, com.anjunar.scalaee.validation.PathNode.MapKey, com.anjunar.scalaee.validation.PropertyRef, ...
+[info] reflectionGenerate[com_anjunar_validation_ap0_corejs]: declared the output archive (43704 bytes) in 10 ms; body 2093 ms
+[info] [coreJs] compiling 33 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\corejs\reflect-classes ...
+[info] [suiteJvm] compiling 5 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\suitejvm\classes ...
+[info] [sizeCoreJvm] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\sizecorejvm\classes ...
+[info] [sizeCoreJvm] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizecorejvm]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1255 generator-ms=408 type-infos=16 type-bytes=1738 in 409 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/sizecorejvm/src_managed/reflect;${OUT}/jvm/scala-3.9.0/sizecorejvm/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/sizecorejvm/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/sizecorejvm/reflect-archive/com_anjunar_validation_ap0_sizecorejvm.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizecorejvm]: declared the output archive (4481 bytes) in 11 ms; body 425 ms
+[info] [sizeCoreJvm] compiling 3 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\sizecorejvm\reflect-classes ...
+[info] [sizeCoreJvm] done compiling
+[info] [coreJs] done compiling
+[info] [suiteJvm] done compiling
+[info] [sizeCoreJs] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizecorejs\classes ...
+[info] [suiteJs] compiling 5 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\suitejs\classes ...
+[info] [sizeCoreJs] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizecorejs]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1255 generator-ms=444 type-infos=16 type-bytes=1738 in 445 ms (class loader, cached, layout ${OUT}/sjs1/scala-3.9.0/sizecorejs/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizecorejs/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/sizecorejs/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/sizecorejs/reflect-archive/com_anjunar_validation_ap0_sizecorejs.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_sizecorejs]: declared the output archive (4471 bytes) in 12 ms; body 461 ms
+[info] [sizeCoreJs] compiling 3 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\sizecorejs\reflect-classes ...
+[info] [sizeCoreJs] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_suitejvm]: classes=65 written=62 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=59619 generator-ms=1754 type-infos=89 type-bytes=20177 in 1754 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/suitejvm/src_managed/reflect;${OUT}/jvm/scala-3.9.0/suitejvm/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/suitejvm/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/suitejvm/reflect-archive/com_anjunar_validation_ap0_suitejvm.zip)
+[info] [reflection] info R122 ap0/suite/AppMessages.tasty: 1 classes are outside the selection and not described (reflectionInclude, reflectionExclude, @unreflected): ap0.suite.AppMessages
+[info] reflectionGenerate[com_anjunar_validation_ap0_suitejvm]: declared the output archive (79236 bytes) in 17 ms; body 1806 ms
+[info] [suiteJs] done compiling
+[info] [suiteJvm] compiling 59 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\suitejvm\reflect-classes ...
+[info] [suiteJvm] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_suitejs]: classes=65 written=62 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=59619 generator-ms=1493 type-infos=89 type-bytes=20177 in 1493 ms (class loader, cached, layout ${OUT}/sjs1/scala-3.9.0/suitejs/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/suitejs/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/suitejs/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/suitejs/reflect-archive/com_anjunar_validation_ap0_suitejs.zip)
+[info] [reflection] info R122 ap0/suite/AppMessages.tasty: 1 classes are outside the selection and not described (reflectionInclude, reflectionExclude, @unreflected): ap0.suite.AppMessages
+[info] reflectionGenerate[com_anjunar_validation_ap0_suitejs]: declared the output archive (79226 bytes) in 9 ms; body 1506 ms
+[info] [suiteJs] compiling 59 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\sjs1\scala-3.9.0\suitejs\reflect-classes ...
+[info] [bench] compiling 2 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\bench\classes ...
+[info] [bench] done compiling
+[info] [suiteJs] done compiling
+[info] reflectionGenerate[com_anjunar_validation_ap0_bench]: classes=10 written=14 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=7270 generator-ms=437 type-infos=49 type-bytes=10716 in 438 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/bench/src_managed/reflect;${OUT}/jvm/scala-3.9.0/bench/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/bench/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/bench/reflect-archive/com_anjunar_validation_ap0_bench.zip)
+[info] reflectionGenerate[com_anjunar_validation_ap0_bench]: declared the output archive (15495 bytes) in 7 ms; body 448 ms
+[info] [bench] compiling 11 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\ap0\target\out\jvm\scala-3.9.0\bench\reflect-classes ...
+[info] [bench] done compiling
+[success] elapsed time: 44 s, cache 11%, 7 disk cache hits, 55 onsite tasks, 3 errors
+exit 0
+2026-12-04T17:26:54+01:00

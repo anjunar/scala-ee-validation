@@ -1,0 +1,92 @@
+platform: Substrate VM
+describe probe.app.Booking: 10 properties
+  name: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @NotBlank site=Getter inherited=true source=probe/app/Named#name(). values={groups=[]*, message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @reflect site=Class inherited=false source=probe/constraints/NotBlank# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  login: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @Username site=ConstructorParameter inherited=false source=probe/app/Booking#login. values={message="{probe.Username}"*} instance=Username
+      meta @reflect site=Class inherited=false source=probe/constraints/Username# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+      meta @NotBlank site=Class inherited=false source=probe/constraints/Username# values={groups=[]*, message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @Size site=Class inherited=false source=probe/constraints/Username# values={groups=[]*, max=20, message="{scalaee.validation.Size}"*, min=3} instance=Size
+  email: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @Email site=ConstructorParameter inherited=false source=probe/app/Booking#email. values={message="{scalaee.validation.Email}"*} instance=Email
+      meta @reflect site=Class inherited=false source=probe/constraints/Email# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  start: Int kind=Val readable=true
+    tpe structure: Class(scala/Int#)
+  end: Int kind=Val readable=true
+    tpe structure: Class(scala/Int#)
+    @After site=ConstructorParameter inherited=false source=probe/app/Booking#end. values={message="{scalaee.validation.After}"*, orEqual=false*, property="start"} instance=After
+      meta @reflect site=Class inherited=false source=probe/constraints/After# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+    @Satisfies site=ConstructorParameter inherited=false source=probe/app/Booking#end. values={message=""*, rule=probe/app/EndAfterStart./EndAfterStart} instance=Satisfies
+      meta @reflect site=Class inherited=false source=probe/constraints/Satisfies# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  addresses: List[<unsupported: annotated type probe.app.Address @probe.constraints.valid>] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/List#),ArraySeq(Unsupported(annotated type probe.app.Address @probe.constraints.valid)))
+    @valid site=ConstructorParameter inherited=false source=probe/app/Booking#addresses. values={} instance=valid
+      meta @reflect site=Class inherited=false source=probe/constraints/valid# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  tags: List[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/List#),ArraySeq(Unsupported(annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2))))
+  labels: Map[<unsupported: annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)>, Int] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/Map#),ArraySeq(Unsupported(annotated type scala.Predef.String @probe.constraints.NotBlank(probe.constraints.NotBlank.$lessinit$greater$default$1, probe.constraints.NotBlank.$lessinit$greater$default$2)), Class(scala/Int#)))
+  notes: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @NotBlank site=ConstructorParameter inherited=false source=probe/app/Booking#notes. values={groups=[classOf[Strict]], message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @reflect site=Class inherited=false source=probe/constraints/NotBlank# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  home: Option[Address] kind=Val readable=true
+    tpe structure: Applied(Class(scala/Option#),ArraySeq(Class(probe/app/Address#)))
+    @valid site=ConstructorParameter inherited=false source=probe/app/Booking#home. values={} instance=valid
+      meta @reflect site=Class inherited=false source=probe/constraints/valid# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+describe probe.app.Address: 2 properties
+  street: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @NotBlank site=ConstructorParameter inherited=false source=probe/app/Address#street. values={groups=[]*, message="{scalaee.validation.NotBlank}"*} instance=NotBlank
+      meta @reflect site=Class inherited=false source=probe/constraints/NotBlank# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  zip: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @Size site=ConstructorParameter inherited=false source=probe/app/Address#zip. values={groups=[]*, max=5, message="{scalaee.validation.Size}"*, min=5} instance=Size
+      meta @reflect site=Class inherited=false source=probe/constraints/Size# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+describe probe.app.Lambda: 1 properties
+  value: String kind=Val readable=true
+    tpe structure: Class(java/lang/String#)
+    @SatisfiesFn site=ConstructorParameter inherited=false source=probe/app/Lambda#value. values={f=Unevaluated($anonfun)} instance=none
+describe probe.app.Tagged: 2 properties
+  tags: List[String] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/List#),ArraySeq(Class(java/lang/String#)))
+    @each site=ConstructorParameter inherited=false source=probe/app/Tagged#tags. values={constraints=[@probe/constraints/NotBlank#,@probe/constraints/Size#]} instance=each
+      meta @reflect site=Class inherited=false source=probe/constraints/each# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+  labels: Map[String, Int] kind=Val readable=true
+    tpe structure: Applied(Class(scala/collection/immutable/Map#),ArraySeq(Class(java/lang/String#), Class(scala/Int#)))
+    @eachKey site=ConstructorParameter inherited=false source=probe/app/Tagged#labels. values={constraints=[@probe/constraints/NotBlank#]} instance=eachKey
+      meta @reflect site=Class inherited=false source=probe/constraints/eachKey# values={} instance=com.anjunar.scalaee.reflection.annotation.reflect
+typed: Satisfies.rule eq EndAfterStart = true; dependsOn = List(start)
+typed: After.property = start
+typed: Username composes NotBlank, Size(3,20)
+typed: SatisfiesFn with a function argument: isAnnotated=true, annotation -> AnnotationInstanceUnavailable
+selector: _.start -> start
+selector: _.addresses -> addresses
+selector: _.start + 1 -> expected the selection of a property of probe.app.Booking, such as _.start, but got ((_$13: probe.app.Booking) => _$13.start.+(1))
+selector: _.startt -> value startt is not a member of probe.app.Booking - did you mean _$14.start?
+selector: b => b.copy() -> expected the selection of a property of probe.app.Booking, such as _.start, but got ((b: probe.app.Booking) => b.copy(b.copy$default$1, b.copy$default$2, b.copy$default$3, b.copy$default$4, b.copy$default$5, b.copy$default$6, b.copy$default$7, b.copy$default$8, b.copy$default$9, b.copy$default$10))
+violation: addresses[1].street NotBlank value=
+violation: addresses[1].zip Size value=1
+violation: email Email value=nope
+violation: end After value=5
+violation: end Satisfies value=5
+violation: home.zip Size value=123
+violation: login Username/Size value=al
+violation: name NotBlank value= 
+violation: tagged.labels<key>[ ] NotBlank value= 
+violation: tagged.tags[1] NotBlank value= 
+violation: tagged.tags[2] Size value=long
+violations: 11 (Booking.tags[1] and Booking.labels<key> would need type-annotation support)
+regex (platform-dependent) (?<=a)b -> compiles; matches äb=false ab=false
+regex (platform-dependent) a++b -> compiles; matches äb=false ab=true
+regex (platform-dependent) \p{L}+ -> compiles; matches äb=true ab=true
+regex (platform-dependent) \p{IsLatin}+ -> compiles; matches äb=true ab=true
+regex (platform-dependent) (?<y>\d{4}) -> compiles; matches äb=false ab=false
+regex (platform-dependent) (?U)\w+ -> compiles; matches äb=true ab=true
+regex (platform-dependent) [a-z&&[^e]]+ -> compiles; matches äb=false ab=true
+regex (platform-dependent) \Qa.b\E -> compiles; matches äb=false ab=false
+exit 0

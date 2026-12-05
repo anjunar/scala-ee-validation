@@ -1,0 +1,660 @@
+[info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] loading project definition from C:\Users\Patrick\IdeaProjects\scala-ee-validation\project
+[info] resolving key references (32247 settings) ...
+[info] set current project to scala-ee-validation-root (in build file:/C:/Users/Patrick/IdeaProjects/scala-ee-validation/)
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\sjs1\scala-3.9.0\scala-ee-validation\scala-ee-validation_sjs1_3-0.1.0-SNAPSHOT.pom
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\sbt-scala-ee-validation\sbt-scala-ee-validation_sbt2_3-0.1.0-SNAPSHOT.pom
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\scala-ee-validation\scala-ee-validation_3-0.1.0-SNAPSHOT.pom
+[info] Wrote C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\scala-ee-validation-check\scala-ee-validation-check_3-0.1.0-SNAPSHOT.pom
+[info] [plugin] compiling 1 Scala source to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\sbt-scala-ee-validation\classes ...
+[info] [check] compiling 2 Scala sources to C:\Users\Patrick\IdeaProjects\scala-ee-validation\target\out\jvm\scala-3.9.0\scala-ee-validation-check\classes ...
+[warn] Option -classpath was updated
+[warn] Option -classpath was updated
+[info] [plugin] done compiling
+[info] [check] done compiling
+[warn] Option -classpath was updated
+[warn] Option -classpath was updated
+[warn] one warning found
+[warn] one warning found
+[warn] one warning found
+[warn] one warning found
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\poms\scala-ee-validation-check_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\poms\sbt-scala-ee-validation_sbt2_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\jars\scala-ee-validation-check_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\jars\sbt-scala-ee-validation_sbt2_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\srcs\sbt-scala-ee-validation_sbt2_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\srcs\scala-ee-validation-check_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\sbt-scala-ee-validation_sbt2_3\0.1.0-SNAPSHOT\docs\sbt-scala-ee-validation_sbt2_3-javadoc.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation-check_3\0.1.0-SNAPSHOT\docs\scala-ee-validation-check_3-javadoc.jar
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] Ivyless publish (Ivy layout) to file repo: C:\Users\Patrick\.ivy2\local
+[info] Publishing to C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\ivys\ivy.xml
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\poms\scala-ee-validation_sjs1_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\jars\scala-ee-validation_sjs1_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\poms\scala-ee-validation_3.pom
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\jars\scala-ee-validation_3.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\srcs\scala-ee-validation_sjs1_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\srcs\scala-ee-validation_3-sources.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_sjs1_3\0.1.0-SNAPSHOT\docs\scala-ee-validation_sjs1_3-javadoc.jar
+[info] published C:\Users\Patrick\.ivy2\local\com.anjunar\scala-ee-validation_3\0.1.0-SNAPSHOT\docs\scala-ee-validation_3-javadoc.jar
+[info] Running 5 / 5 (100,00%) scripted tests with LauncherBased(C:\Users\Patrick\AppData\Local\Coursier\Cache\v1\https\repo1.maven.org\maven2\org\scala-sbt\sbt-launch\2.1.2\sbt-launch-2.1.2.jar)
+[info] Running validation/catalog
+[error] [info] [launcher] getting org.scala-sbt sbt 2.1.2  (this may take some time)...
+[error] WARNING: A restricted method in java.lang.System has been called
+[error] WARNING: java.lang.System::loadLibrary has been called by xsbt.boot.internal.shaded.coursier.jniutils.LoadWindowsLibrary in an unnamed module (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[error] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[error] 
+[error] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[error] [info] [launcher] getting Scala 3.9.0 (for sbt)...
+[info] [info] Updated file C:\Users\Patrick\AppData\Local\Temp\sbt_9f715f7f\project\build.properties: set sbt.version to 2.1.2
+[info] [info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] [info] loading project definition from C:\Users\Patrick\AppData\Local\Temp\sbt_9f715f7f\project
+[info] [info] set current project to app (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_9f715f7f/)
+[info] [info] [app] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_9f715f7f\target\out\jvm\scala-3.9.0\app\classes ...
+[info] [info] [app] done compiling
+[info] [info] reflectionGenerate[com_example_app]: classes=4 written=8 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=2741 generator-ms=1024 type-infos=44 type-bytes=9631 in 1104 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/app/src_managed/reflect;${OUT}/jvm/scala-3.9.0/app/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-archive/com_example_app.zip)
+[info] [info] [reflection] info R122 app/ValidationMessages.tasty: 1 classes are outside the selection and not described (reflectionInclude, reflectionExclude, @unreflected): app.ValidationMessages
+[info] [info] reflectionGenerate[com_example_app]: declared the output archive (8732 bytes) in 8 ms; body 1115 ms
+[info] [info] [app] compiling 5 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_9f715f7f\target\out\jvm\scala-3.9.0\app\reflect-classes ...
+[info] [info] [app] done compiling
+[info] [info] info V301 - summary: 4 classes described, 1 with constraints; 2 constraints, 0 cross-property, 0 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 299 ms
+[info] [info] validationCheck[app]: no errors, in 415 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_9f715f7f\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [success] elapsed time: 5 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] [success] elapsed time: 0 s, cache 0%, 1 onsite task
+[info] [info] validationCheck[app]: up to date, C:\Users\Patrick\AppData\Local\Temp\sbt_9f715f7f\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [info] running (fork) app.Main 1
+[info] de generated: street: darf nicht leer sein (App) | zip: muss eine Postleitzahl mit 5 Ziffern sein
+[info] de properties: street: darf nicht leer sein (App) | zip: muss eine Postleitzahl mit 5 Ziffern sein
+[info] en generated: street: must not be blank | zip: must be a postal code of 5 digits
+[info] en properties: street: must not be blank | zip: must be a postal code of 5 digits
+[info] fr generated: street: must not be blank | zip: must be a postal code of 5 digits
+[info] fr properties: street: must not be blank | zip: must be a postal code of 5 digits
+[info] [success] elapsed time: 1 s, cache 55%, 5 disk cache hits, 4 onsite tasks
+[info] [info] [app] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_9f715f7f\target\out\jvm\scala-3.9.0\app\classes ...
+[info] [info] [app] done compiling
+[info] [info] reflectionGenerate[com_example_app]: classes=4 written=0 unchanged=8 deleted=0 warnings=0 infos=1 encoded-bytes=2741 generator-ms=286 type-infos=44 type-bytes=9631 in 287 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/app/src_managed/reflect;${OUT}/jvm/scala-3.9.0/app/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-archive/com_example_app.zip)
+[info] [info] [reflection] info R122 app/ValidationMessages.tasty: 1 classes are outside the selection and not described (reflectionInclude, reflectionExclude, @unreflected): app.ValidationMessages
+[info] [info] reflectionGenerate[com_example_app]: declared the output archive (8732 bytes) in 0 ms; body 288 ms
+[info] [info] info V301 - summary: 4 classes described, 1 with constraints; 2 constraints, 0 cross-property, 0 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 290 ms
+[info] [info] validationCheck[app]: no errors, in 409 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_9f715f7f\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [info] running (fork) app.Main 2
+[info] de generated: street: darf nicht leer sein (App) | zip: muss eine f�nfstellige Postleitzahl sein
+[info] de properties: street: darf nicht leer sein (App) | zip: muss eine f�nfstellige Postleitzahl sein
+[info] en generated: street: must not be blank | zip: must be a postal code of 5 digits
+[info] en properties: street: must not be blank | zip: must be a postal code of 5 digits
+[info] fr generated: street: must not be blank | zip: must be a postal code of 5 digits
+[info] fr properties: street: must not be blank | zip: must be a postal code of 5 digits
+[info] [success] elapsed time: 2 s, cache 44%, 4 disk cache hits, 5 onsite tasks
+[info] + validation/catalog 
+[info] Running validation/diagnostics
+[error] [info] [launcher] getting org.scala-sbt sbt 2.1.2  (this may take some time)...
+[error] WARNING: A restricted method in java.lang.System has been called
+[error] WARNING: java.lang.System::loadLibrary has been called by xsbt.boot.internal.shaded.coursier.jniutils.LoadWindowsLibrary in an unnamed module (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[error] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[error] 
+[error] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[error] [info] [launcher] getting Scala 3.9.0 (for sbt)...
+[info] [info] Updated file C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\project\build.properties: set sbt.version to 2.1.2
+[info] [info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] [info] loading project definition from C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\project
+[info] [info] resolving key references (66539 settings) ...
+[info] [info] set current project to root (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_7aa484a9/)
+[info] [info] [good] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\good\classes ...
+[info] [info] [good] done compiling
+[info] [info] reflectionGenerate[com_example_good]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=3151 generator-ms=1633 type-infos=45 type-bytes=10176 in 1775 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/good/src_managed/reflect;${OUT}/jvm/scala-3.9.0/good/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/good/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/good/reflect-archive/com_example_good.zip)
+[info] [info] reflectionGenerate[com_example_good]: declared the output archive (7635 bytes) in 10 ms; body 1790 ms
+[info] [info] [good] compiling 3 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\good\reflect-classes ...
+[info] [info] [good] done compiling
+[info] [info] info V301 - summary: 2 classes described, 2 with constraints; 8 constraints, 1 cross-property, 1 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 286 ms
+[info] [info] validationCheck[good]: no errors, in 403 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\good\validation-check\com_example_good.txt
+[info] [success] elapsed time: 8 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: info V301 - summary: 2 classes described, 2 with constraints; 8 constraints, 1 cross-property, 1 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 286 ms
+[info] [success] elapsed time: 0 s
+[info] [success] elapsed time: 0 s
+[info] [info] [v101] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v101\classes ...
+[info] [info] [v101] done compiling
+[info] [info] reflectionGenerate[com_example_v101]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1182 generator-ms=282 type-infos=18 type-bytes=1933 in 283 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v101/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v101/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v101/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v101/reflect-archive/com_example_v101.zip)
+[info] [info] reflectionGenerate[com_example_v101]: declared the output archive (4132 bytes) in 9 ms; body 294 ms
+[info] [info] [v101] compiling 3 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v101\reflect-classes ...
+[info] [info] [v101] done compiling
+[info] [error] error V101 v101/src/main/scala/app/V101.scala:11:36 app.NoMessage: constraint app.NoMessage has no message or no groups attribute
+[info] [error] error V101 v101/src/main/scala/app/V101.scala:12:43 app.UsesNoMessage.a: constraint app.NoMessage has no message or no groups attribute
+[info] [info] info V301 - summary: 2 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 2 errors, 0 warnings, 0 infos, 0 hints; 228 ms
+[info] [error] validationCheck[v101]: 2 errors (13.6), in 342 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v101\validation-check\com_example_v101.txt
+[info] [error] (v101 / validationCheck) validationCheck[v101]: 2 errors (13.6), in 342 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v101\validation-check\com_example_v101.txt
+[info] [error] elapsed time: 3 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V101 v101/src/main/scala/app/V101.scala:11:36 app.NoMessage: constraint app.NoMessage has no message or no groups attribute
+[info] expected: error V101 v101/src/main/scala/app/V101.scala:12:43 app.UsesNoMessage.a: constraint app.NoMessage has no message or no groups attribute
+[info] [success] elapsed time: 0 s
+[info] [info] [v102] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v102\classes ...
+[info] [info] [v102] done compiling
+[info] [info] reflectionGenerate[com_example_v102]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=637 generator-ms=209 type-infos=16 type-bytes=1738 in 210 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v102/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v102/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v102/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v102/reflect-archive/com_example_v102.zip)
+[info] [info] reflectionGenerate[com_example_v102]: declared the output archive (3323 bytes) in 7 ms; body 220 ms
+[info] [info] [v102] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v102\reflect-classes ...
+[info] [info] [v102] done compiling
+[info] [error] error V102 v102/src/main/scala/app/V102.scala:11:28 app.ClassLevel: app.ClassLevel carries the class-level constraint @NotBlank; constraints go on properties (3.2)
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 240 ms
+[info] [error] validationCheck[v102]: 1 errors (13.6), in 354 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v102\validation-check\com_example_v102.txt
+[info] [error] (v102 / validationCheck) validationCheck[v102]: 1 errors (13.6), in 354 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v102\validation-check\com_example_v102.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V102 v102/src/main/scala/app/V102.scala:11:28 app.ClassLevel: app.ClassLevel carries the class-level constraint @NotBlank; constraints go on properties (3.2)
+[info] [success] elapsed time: 0 s
+[info] [info] [v103] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v103\classes ...
+[info] [info] [v103] done compiling
+[info] [info] reflectionGenerate[com_example_v103]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=652 generator-ms=199 type-infos=14 type-bytes=1621 in 200 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v103/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v103/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v103/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v103/reflect-archive/com_example_v103.zip)
+[info] [info] reflectionGenerate[com_example_v103]: declared the output archive (3277 bytes) in 7 ms; body 211 ms
+[info] [info] [v103] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v103\reflect-classes ...
+[info] [info] [v103] done compiling
+[info] [error] error V103 v103/src/main/scala/app/V103.scala:12:7 app.Service.find: @NotBlank on the parameter name: method validation is not supported (3.2)
+[info] [error] error V103 v103/src/main/scala/app/V103.scala:13:16 app.Service.compute: @NotNull on a method with parameters: method validation is not supported (3.2)
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 2 errors, 0 warnings, 0 infos, 0 hints; 265 ms
+[info] [error] validationCheck[v103]: 2 errors (13.6), in 393 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v103\validation-check\com_example_v103.txt
+[info] [error] (v103 / validationCheck) validationCheck[v103]: 2 errors (13.6), in 393 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v103\validation-check\com_example_v103.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V103 v103/src/main/scala/app/V103.scala:12:7 app.Service.find: @NotBlank on the parameter name: method validation is not supported (3.2)
+[info] expected: error V103 v103/src/main/scala/app/V103.scala:13:16 app.Service.compute: @NotNull on a method with parameters: method validation is not supported (3.2)
+[info] [success] elapsed time: 0 s
+[info] [info] [v104] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v104\classes ...
+[info] [info] [v104] done compiling
+[info] [info] reflectionGenerate[com_example_v104]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=689 generator-ms=236 type-infos=16 type-bytes=1738 in 237 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v104/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v104/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v104/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v104/reflect-archive/com_example_v104.zip)
+[info] [info] reflectionGenerate[com_example_v104]: declared the output archive (3339 bytes) in 7 ms; body 247 ms
+[info] [info] [v104] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v104\reflect-classes ...
+[info] [info] [v104] done compiling
+[info] [error] error V104 v104/src/main/scala/app/V104.scala:11:43 app.SizeOnInt.n: no validator of @Size accepts the declared type int (its validators take java.lang.CharSequence, scala.collection.Iterable, java.util.Collection, java.util.Map, java.lang.Object)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 265 ms
+[info] [error] validationCheck[v104]: 1 errors (13.6), in 382 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v104\validation-check\com_example_v104.txt
+[info] [error] (v104 / validationCheck) validationCheck[v104]: 1 errors (13.6), in 382 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v104\validation-check\com_example_v104.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V104 v104/src/main/scala/app/V104.scala:11:43 app.SizeOnInt.n: no validator of @Size accepts the declared type int (its validators take java.lang.CharSequence, scala.collection.Iterable, java.util.Collection, java.util.Map, java.lang.Object)
+[info] [success] elapsed time: 0 s
+[info] [info] [v105] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v105\classes ...
+[info] [info] [v105] done compiling
+[info] [info] reflectionGenerate[com_example_v105]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=774 generator-ms=190 type-infos=16 type-bytes=1738 in 190 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v105/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v105/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v105/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v105/reflect-archive/com_example_v105.zip)
+[info] [info] reflectionGenerate[com_example_v105]: declared the output archive (3407 bytes) in 8 ms; body 200 ms
+[info] [info] [v105] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v105\reflect-classes ...
+[info] [info] [v105] done compiling
+[info] [error] error V105 v105/src/main/scala/app/V105.scala:11:57 app.UnknownDependency.a: @GreaterThan reads the property nope, which app.UnknownDependency does not have
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 1 cross-property, 1 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 263 ms
+[info] [error] validationCheck[v105]: 1 errors (13.6), in 378 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v105\validation-check\com_example_v105.txt
+[info] [error] (v105 / validationCheck) validationCheck[v105]: 1 errors (13.6), in 378 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v105\validation-check\com_example_v105.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V105 v105/src/main/scala/app/V105.scala:11:57 app.UnknownDependency.a: @GreaterThan reads the property nope, which app.UnknownDependency does not have
+[info] [success] elapsed time: 0 s
+[info] [info] [v106] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v106\classes ...
+[info] [info] [v106] done compiling
+[info] [info] reflectionGenerate[com_example_v106]: classes=3 written=7 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1844 generator-ms=274 type-infos=16 type-bytes=1738 in 274 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v106/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v106/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v106/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v106/reflect-archive/com_example_v106.zip)
+[info] [info] reflectionGenerate[com_example_v106]: declared the output archive (5277 bytes) in 1 ms; body 278 ms
+[info] [info] [v106] compiling 4 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v106\reflect-classes ...
+[info] [info] [v106] done compiling
+[info] [error] error V106 v106/src/main/scala/app/V106.scala:15:57 app.WrongOwner.end: app.EndWithinSeason is a rule on app.Booking, but is declared on app.WrongOwner.end
+[info] [info] info V301 - summary: 3 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 267 ms
+[info] [error] validationCheck[v106]: 1 errors (13.6), in 393 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v106\validation-check\com_example_v106.txt
+[info] [error] (v106 / validationCheck) validationCheck[v106]: 1 errors (13.6), in 393 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v106\validation-check\com_example_v106.txt
+[info] [error] elapsed time: 3 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V106 v106/src/main/scala/app/V106.scala:15:57 app.WrongOwner.end: app.EndWithinSeason is a rule on app.Booking, but is declared on app.WrongOwner.end
+[info] [success] elapsed time: 0 s
+[info] [info] [v107] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v107\classes ...
+[info] [info] [v107] done compiling
+[info] [info] reflectionGenerate[com_example_v107]: classes=3 written=7 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1523 generator-ms=204 type-infos=16 type-bytes=1738 in 204 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v107/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v107/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v107/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v107/reflect-archive/com_example_v107.zip)
+[info] [info] reflectionGenerate[com_example_v107]: declared the output archive (4832 bytes) in 8 ms; body 215 ms
+[info] [info] [v107] compiling 4 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v107\reflect-classes ...
+[info] [info] [v107] done compiling
+[info] [error] error V107 v107/src/main/scala/app/V107.scala:11:55 app.CycleA: the group sequence app.CycleB is cyclic through app.CycleA
+[info] [error] error V107 v107/src/main/scala/app/V107.scala:12:55 app.CycleB: the group sequence app.CycleA is cyclic through app.CycleB
+[info] [error] error V107 v107/src/main/scala/app/V107.scala:13:69 app.Grouped.s: the group sequence app.CycleB is cyclic through app.CycleA
+[info] [info] info V301 - summary: 3 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 3 errors, 0 warnings, 0 infos, 0 hints; 343 ms
+[info] [error] validationCheck[v107]: 3 errors (13.6), in 472 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v107\validation-check\com_example_v107.txt
+[info] [error] (v107 / validationCheck) validationCheck[v107]: 3 errors (13.6), in 472 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v107\validation-check\com_example_v107.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V107 v107/src/main/scala/app/V107.scala:11:55 app.CycleA: the group sequence app.CycleB is cyclic through app.CycleA
+[info] expected: error V107 v107/src/main/scala/app/V107.scala:12:55 app.CycleB: the group sequence app.CycleA is cyclic through app.CycleB
+[info] expected: error V107 v107/src/main/scala/app/V107.scala:13:69 app.Grouped.s: the group sequence app.CycleB is cyclic through app.CycleA
+[info] [success] elapsed time: 0 s
+[info] [info] [v108] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v108\classes ...
+[info] [info] [v108] done compiling
+[info] [info] reflectionGenerate[com_example_v108]: classes=3 written=7 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=2054 generator-ms=210 type-infos=18 type-bytes=1933 in 211 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v108/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v108/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v108/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v108/reflect-archive/com_example_v108.zip)
+[info] [info] reflectionGenerate[com_example_v108]: declared the output archive (5626 bytes) in 8 ms; body 221 ms
+[info] [info] [v108] compiling 4 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v108\reflect-classes ...
+[info] [info] [v108] done compiling
+[info] [error] error V108 v108/src/main/scala/app/V108.scala:15:39 app.UsesCycle.a: app.ComposedA contains itself through composition
+[info] [info] info V301 - summary: 3 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 327 ms
+[info] [error] validationCheck[v108]: 1 errors (13.6), in 552 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v108\validation-check\com_example_v108.txt
+[info] [error] (v108 / validationCheck) validationCheck[v108]: 1 errors (13.6), in 552 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v108\validation-check\com_example_v108.txt
+[info] [error] elapsed time: 3 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V108 v108/src/main/scala/app/V108.scala:15:39 app.UsesCycle.a: app.ComposedA contains itself through composition
+[info] [success] elapsed time: 0 s
+[info] [info] [v109] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v109\classes ...
+[info] [info] [v109] done compiling
+[info] [info] reflectionGenerate[com_example_v109]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=700 generator-ms=96 type-infos=16 type-bytes=1738 in 96 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v109/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v109/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v109/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v109/reflect-archive/com_example_v109.zip)
+[info] [info] reflectionGenerate[com_example_v109]: declared the output archive (3343 bytes) in 1 ms; body 98 ms
+[info] [info] [v109] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v109\reflect-classes ...
+[info] [info] [v109] done compiling
+[info] [error] error V109 v109/src/main/scala/app/V109.scala:11:50 app.BadSize.s: @Size(min = 5, max = 1): the bounds must be non-negative and min <= max, on app.BadSize.s
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 341 ms
+[info] [error] validationCheck[v109]: 1 errors (13.6), in 478 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v109\validation-check\com_example_v109.txt
+[info] [error] (v109 / validationCheck) validationCheck[v109]: 1 errors (13.6), in 478 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v109\validation-check\com_example_v109.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V109 v109/src/main/scala/app/V109.scala:11:50 app.BadSize.s: @Size(min = 5, max = 1): the bounds must be non-negative and min <= max, on app.BadSize.s
+[info] [success] elapsed time: 0 s
+[info] [info] [v110] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v110\classes ...
+[info] [info] [v110] done compiling
+[info] [info] reflectionGenerate[com_example_v110]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=717 generator-ms=126 type-infos=16 type-bytes=1738 in 126 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v110/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v110/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v110/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v110/reflect-archive/com_example_v110.zip)
+[info] [info] reflectionGenerate[com_example_v110]: declared the output archive (3353 bytes) in 8 ms; body 137 ms
+[info] [info] [v110] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v110\reflect-classes ...
+[info] [info] [v110] done compiling
+[info] [error] error V110 v110/src/main/scala/app/V110.scala:11:52 app.BadPattern.s: @Pattern(regexp = () does not compile: Unclosed group near index 1 (
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 361 ms
+[info] [error] validationCheck[v110]: 1 errors (13.6), in 512 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v110\validation-check\com_example_v110.txt
+[info] [error] (v110 / validationCheck) validationCheck[v110]: 1 errors (13.6), in 512 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v110\validation-check\com_example_v110.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V110 v110/src/main/scala/app/V110.scala:11:52 app.BadPattern.s: @Pattern(regexp = () does not compile: Unclosed group near index 1 (
+[info] [success] elapsed time: 0 s
+[info] [info] [v111] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v111\classes ...
+[info] [info] [v111] done compiling
+[info] [info] reflectionGenerate[com_example_v111]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=705 generator-ms=127 type-infos=16 type-bytes=1738 in 127 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v111/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v111/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v111/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v111/reflect-archive/com_example_v111.zip)
+[info] [info] reflectionGenerate[com_example_v111]: declared the output archive (3343 bytes) in 8 ms; body 136 ms
+[info] [info] [v111] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v111\reflect-classes ...
+[info] [info] [v111] done compiling
+[info] [error] error V111 v111/src/main/scala/app/V111.scala:11:54 app.Behind.s: the pattern '(?<=a)b' of @Pattern needs ECMAScript 2018 on Scala.js (look-behind), and the module links for ECMAScript 2015
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 318 ms
+[info] [error] validationCheck[v111]: 1 errors (13.6), in 471 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v111\validation-check\com_example_v111.txt
+[info] [error] (v111 / validationCheck) validationCheck[v111]: 1 errors (13.6), in 471 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v111\validation-check\com_example_v111.txt
+[info] [error] elapsed time: 2 s, cache 33%, 2 disk cache hits, 4 onsite tasks
+[info] expected: error V111 v111/src/main/scala/app/V111.scala:11:54 app.Behind.s: the pattern '(?<=a)b' of @Pattern needs ECMAScript 2018 on Scala.js (look-behind), and the module links for ECMAScript 2015
+[info] [success] elapsed time: 0 s
+[info] [info] [v112] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v112\classes ...
+[info] [info] [v112] done compiling
+[info] [info] reflectionGenerate[com_example_v112]: classes=1 written=5 unchanged=0 deleted=0 warnings=2 infos=0 encoded-bytes=682 generator-ms=154 type-infos=34 type-bytes=8863 in 154 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v112/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v112/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v112/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v112/reflect-archive/com_example_v112.zip)
+[info] [warn] [reflection] warning R101 v112/src/main/scala/app/V112.scala:11:22: constructor app/Tags#`<init>`(). is not invocable: parameter tags: List[String @NotBlank] is outside the renderable subset
+[info] [warn] [reflection] warning R110 v112/src/main/scala/app/V112.scala:11:23: property app/Tags#tags. is not updatable: its type List[String @NotBlank] or a bound of the class is outside the renderable subset
+[info] [info] reflectionGenerate[com_example_v112]: declared the output archive (5370 bytes) in 7 ms; body 164 ms
+[info] [info] [v112] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v112\reflect-classes ...
+[info] [info] [v112] done compiling
+[info] [error] error V112 v112/src/main/scala/app/V112.scala:11:23 app.Tags.tags: @NotBlank on a type argument of List[String @NotBlank]: not validated while Scala EE Reflection does not render annotated types (RR-V2); write @Each(Array(new �())) on the property instead (6.4)
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 269 ms
+[info] [error] validationCheck[v112]: 1 errors (13.6), in 402 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v112\validation-check\com_example_v112.txt
+[info] [error] (v112 / validationCheck) validationCheck[v112]: 1 errors (13.6), in 402 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v112\validation-check\com_example_v112.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V112 v112/src/main/scala/app/V112.scala:11:23 app.Tags.tags: @NotBlank on a type argument of List[String @NotBlank]: not validated while Scala EE Reflection does not render annotated types (RR-V2); write @Each(Array(new …())) on the property instead (6.4)
+[info] [success] elapsed time: 0 s
+[info] [info] [v113] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v113\classes ...
+[info] [info] [v113] done compiling
+[info] [info] reflectionGenerate[com_example_v113]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1881 generator-ms=145 type-infos=18 type-bytes=1933 in 146 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v113/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v113/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v113/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v113/reflect-archive/com_example_v113.zip)
+[info] [info] reflectionGenerate[com_example_v113]: declared the output archive (4747 bytes) in 7 ms; body 154 ms
+[info] [info] [v113] compiling 3 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v113\reflect-classes ...
+[info] [info] [v113] done compiling
+[info] [error] error V113 v113/src/main/scala/app/V113.scala:12:13 app.BadOverride: app.BadOverride.max overrides com.anjunar.scalaee.validation.constraints.Size.maximum, which is not an attribute of a composing constraint
+[info] [error] error V113 v113/src/main/scala/app/V113.scala:17:47 app.UsesBadOverride.s: app.BadOverride.max overrides com.anjunar.scalaee.validation.constraints.Size.maximum, which is not an attribute of a composing constraint
+[info] [info] info V301 - summary: 2 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 2 errors, 0 warnings, 0 infos, 0 hints; 322 ms
+[info] [error] validationCheck[v113]: 2 errors (13.6), in 454 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v113\validation-check\com_example_v113.txt
+[info] [error] (v113 / validationCheck) validationCheck[v113]: 2 errors (13.6), in 454 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v113\validation-check\com_example_v113.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V113 v113/src/main/scala/app/V113.scala:12:13 app.BadOverride: app.BadOverride.max overrides com.anjunar.scalaee.validation.constraints.Size.maximum, which is not an attribute of a composing constraint
+[info] expected: error V113 v113/src/main/scala/app/V113.scala:17:47 app.UsesBadOverride.s: app.BadOverride.max overrides com.anjunar.scalaee.validation.constraints.Size.maximum, which is not an attribute of a composing constraint
+[info] [success] elapsed time: 0 s
+[info] [info] [v114] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v114\classes ...
+[info] [info] [v114] done compiling
+[info] [info] reflectionGenerate[com_example_v114]: classes=1 written=5 unchanged=0 deleted=0 warnings=1 infos=0 encoded-bytes=633 generator-ms=116 type-infos=15 type-bytes=1842 in 116 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v114/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v114/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v114/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v114/reflect-archive/com_example_v114.zip)
+[info] [warn] [reflection] warning R112 v114/src/main/scala/app/V114.scala:12:17: property app/NotReadable#scaled(). is not readable: its type ContextFunction1[String, String] is a context function type
+[info] [info] reflectionGenerate[com_example_v114]: declared the output archive (3392 bytes) in 8 ms; body 126 ms
+[info] [info] [v114] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v114\reflect-classes ...
+[info] [info] [v114] done compiling
+[info] [error] error V114 v114/src/main/scala/app/V114.scala:12:17 app.NotReadable.scaled: app.NotReadable.scaled carries constraints but is not readable
+[info] [info] info V301 - summary: 1 classes described, 0 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 423 ms
+[info] [error] validationCheck[v114]: 1 errors (13.6), in 572 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v114\validation-check\com_example_v114.txt
+[info] [error] (v114 / validationCheck) validationCheck[v114]: 1 errors (13.6), in 572 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v114\validation-check\com_example_v114.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V114 v114/src/main/scala/app/V114.scala:12:17 app.NotReadable.scaled: app.NotReadable.scaled carries constraints but is not readable
+[info] [success] elapsed time: 0 s
+[info] [info] [v201] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v201\classes ...
+[info] [info] [v201] done compiling
+[info] [info] reflectionGenerate[com_example_v201]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=638 generator-ms=114 type-infos=4 type-bytes=335 in 115 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v201/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v201/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v201/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v201/reflect-archive/com_example_v201.zip)
+[info] [info] [reflection] info R122 app/Hidden.tasty: 1 classes are outside the selection and not described (reflectionInclude, reflectionExclude, @unreflected): app.Hidden
+[info] [info] reflectionGenerate[com_example_v201]: declared the output archive (3020 bytes) in 10 ms; body 128 ms
+[info] [info] [v201] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v201\reflect-classes ...
+[info] [info] [v201] done compiling
+[info] [error] error V201 v201/src/main/scala/app/V201.scala:12:32 app.Holder.hidden: @Valid cascades into app.Hidden, which Scala EE Reflection does not describe (13.3)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 450 ms
+[info] [error] validationCheck[v201]: 1 errors (13.6), in 614 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v201\validation-check\com_example_v201.txt
+[info] [error] (v201 / validationCheck) validationCheck[v201]: 1 errors (13.6), in 614 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v201\validation-check\com_example_v201.txt
+[info] [error] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V201 v201/src/main/scala/app/V201.scala:12:32 app.Holder.hidden: @Valid cascades into app.Hidden, which Scala EE Reflection does not describe (13.3)
+[info] [success] elapsed time: 0 s
+[info] [info] [v201a] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v201a\classes ...
+[info] [info] [v201a] done compiling
+[info] [info] reflectionGenerate[com_example_v201a]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=1 encoded-bytes=793 generator-ms=138 type-infos=16 type-bytes=1738 in 139 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v201a/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v201a/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v201a/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v201a/reflect-archive/com_example_v201a.zip)
+[info] [info] [reflection] info R122 app/Plain.tasty: 1 classes are outside the selection and not described (reflectionScope Annotated, reflectionInclude, reflectionExclude, @unreflected): app.Plain
+[info] [info] reflectionGenerate[com_example_v201a]: declared the output archive (3496 bytes) in 9 ms; body 150 ms
+[info] [info] [v201a] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v201a\reflect-classes ...
+[info] [info] [v201a] done compiling
+[info] [error] error V201 v201a/src/main/scala/app/V201a.scala:11:1 app.Plain: carries @NotBlank but is not described: the module's reflectionScope is Annotated, which describes only classes marked with @reflect (13.3). Mark the class with @reflect, or set reflectionScope := ReflectionScope.All
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 2486 ms
+[info] [error] validationCheck[v201a]: 1 errors (13.6), in 2683 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v201a\validation-check\com_example_v201a.txt
+[info] [error] (v201a / validationCheck) validationCheck[v201a]: 1 errors (13.6), in 2683 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v201a\validation-check\com_example_v201a.txt
+[info] [error] elapsed time: 4 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: error V201 v201a/src/main/scala/app/V201a.scala:11:1 app.Plain: carries @NotBlank but is not described: the module's reflectionScope is Annotated, which describes only classes marked with @reflect (13.3). Mark the class with @reflect, or set reflectionScope := ReflectionScope.All
+[info] [success] elapsed time: 0 s
+[info] [info] [v202] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v202\classes ...
+[info] [info] [v202] done compiling
+[info] [info] reflectionGenerate[com_example_v202]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=644 generator-ms=112 type-infos=8 type-bytes=804 in 112 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v202/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v202/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v202/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v202/reflect-archive/com_example_v202.zip)
+[info] [info] reflectionGenerate[com_example_v202]: declared the output archive (3044 bytes) in 12 ms; body 126 ms
+[info] [info] [v202] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v202\reflect-classes ...
+[info] [info] [v202] done compiling
+[info] [warn] warning V202 v202/src/main/scala/app/V202.scala:11:33 app.Cascade.name: @Valid on a java.lang.String, which cannot cascade: it has no constrained properties
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 0 constraints, 0 cross-property, 0 dependencies; 0 errors, 1 warnings, 0 infos, 0 hints; 370 ms
+[info] [info] validationCheck[v202]: no errors, in 542 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v202\validation-check\com_example_v202.txt
+[info] [success] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V202 v202/src/main/scala/app/V202.scala:11:33 app.Cascade.name: @Valid on a java.lang.String, which cannot cascade: it has no constrained properties
+[info] [success] elapsed time: 0 s
+[info] [info] [v203] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v203\classes ...
+[info] [info] [v203] done compiling
+[info] [info] reflectionGenerate[com_example_v203]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=470 generator-ms=318 type-infos=14 type-bytes=1621 in 318 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v203/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v203/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v203/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v203/reflect-archive/com_example_v203.zip)
+[info] [info] reflectionGenerate[com_example_v203]: declared the output archive (3138 bytes) in 16 ms; body 336 ms
+[info] [info] [v203] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v203\reflect-classes ...
+[info] [info] [v203] done compiling
+[info] [info] info V203 v203/src/main/scala/app/V203.scala:12:17 app.Named.name: constraints on a def are validated, unlike with Hibernate Validator (Q-V4)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 0 errors, 0 warnings, 1 infos, 0 hints; 623 ms
+[info] [info] validationCheck[v203]: no errors, in 796 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v203\validation-check\com_example_v203.txt
+[info] [success] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: info V203 v203/src/main/scala/app/V203.scala:12:17 app.Named.name: constraints on a def are validated, unlike with Hibernate Validator (Q-V4)
+[info] [success] elapsed time: 0 s
+[info] [info] [v204] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v204\classes ...
+[info] [info] [v204] done compiling
+[info] [info] reflectionGenerate[com_example_v204]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=794 generator-ms=75 type-infos=16 type-bytes=1738 in 75 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v204/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v204/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v204/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v204/reflect-archive/com_example_v204.zip)
+[info] [info] reflectionGenerate[com_example_v204]: declared the output archive (3347 bytes) in 6 ms; body 83 ms
+[info] [info] [v204] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v204\reflect-classes ...
+[info] [info] [v204] done compiling
+[info] [warn] warning V204 v204/src/main/scala/app/V204.scala:11:54 app.Twice.s: @Size 2 times with the same groups (Default)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 2 constraints, 0 cross-property, 0 dependencies; 0 errors, 1 warnings, 0 infos, 0 hints; 299 ms
+[info] [info] validationCheck[v204]: no errors, in 414 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v204\validation-check\com_example_v204.txt
+[info] [success] elapsed time: 1 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V204 v204/src/main/scala/app/V204.scala:11:54 app.Twice.s: @Size 2 times with the same groups (Default)
+[info] [success] elapsed time: 0 s
+[info] [info] [v205] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v205\classes ...
+[info] [info] [v205] done compiling
+[info] [info] reflectionGenerate[com_example_v205]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=690 generator-ms=71 type-infos=16 type-bytes=1738 in 71 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v205/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v205/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v205/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v205/reflect-archive/com_example_v205.zip)
+[info] [info] reflectionGenerate[com_example_v205]: declared the output archive (3330 bytes) in 6 ms; body 79 ms
+[info] [info] [v205] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v205\reflect-classes ...
+[info] [info] [v205] done compiling
+[info] [warn] warning V205 v205/src/main/scala/app/V205.scala:11:41 app.Self.a: @GreaterThan depends on its own property a
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 1 cross-property, 1 dependencies; 0 errors, 1 warnings, 0 infos, 0 hints; 269 ms
+[info] [info] validationCheck[v205]: no errors, in 382 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v205\validation-check\com_example_v205.txt
+[info] [success] elapsed time: 1 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V205 v205/src/main/scala/app/V205.scala:11:41 app.Self.a: @GreaterThan depends on its own property a
+[info] [success] elapsed time: 0 s
+[info] [info] [v206] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v206\classes ...
+[info] [info] [v206] done compiling
+[info] [info] reflectionGenerate[com_example_v206]: classes=1 written=5 unchanged=0 deleted=0 warnings=2 infos=0 encoded-bytes=991 generator-ms=123 type-infos=44 type-bytes=10047 in 124 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v206/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v206/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v206/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v206/reflect-archive/com_example_v206.zip)
+[info] [warn] [reflection] warning R101 v206/src/main/scala/app/V206.scala:11:22: constructor app/Both#`<init>`(). is not invocable: parameter tags: List[String @NotBlank] is outside the renderable subset
+[info] [warn] [reflection] warning R110 v206/src/main/scala/app/V206.scala:11:52: property app/Both#tags. is not updatable: its type List[String @NotBlank] or a bound of the class is outside the renderable subset
+[info] [info] reflectionGenerate[com_example_v206]: declared the output archive (5823 bytes) in 2 ms; body 127 ms
+[info] [info] [v206] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v206\reflect-classes ...
+[info] [info] [v206] done compiling
+[info] [error] error V112 v206/src/main/scala/app/V206.scala:11:52 app.Both.tags: @NotBlank on a type argument of List[String @NotBlank]: not validated while Scala EE Reflection does not render annotated types (RR-V2); write @Each(Array(new �())) on the property instead (6.4)
+[info] [warn] warning V206 v206/src/main/scala/app/V206.scala:11:52 app.Both.tags: both container element syntaxes: @Each, @EachKey or @EachValue, and @NotBlank on a type argument (6.4)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 1 warnings, 0 infos, 0 hints; 313 ms
+[info] [error] validationCheck[v206]: 1 errors (13.6), in 442 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v206\validation-check\com_example_v206.txt
+[info] [error] (v206 / validationCheck) validationCheck[v206]: 1 errors (13.6), in 442 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v206\validation-check\com_example_v206.txt
+[info] [error] elapsed time: 1 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V206 v206/src/main/scala/app/V206.scala:11:52 app.Both.tags: both container element syntaxes: @Each, @EachKey or @EachValue, and @NotBlank on a type argument (6.4)
+[info] [success] elapsed time: 0 s
+[info] expected: error V112 v206/src/main/scala/app/V206.scala:11:52 app.Both.tags: @NotBlank on a type argument of List[String @NotBlank]: not validated while Scala EE Reflection does not render annotated types (RR-V2); write @Each(Array(new …())) on the property instead (6.4)
+[info] [success] elapsed time: 0 s
+[info] [info] [v207] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v207\classes ...
+[info] [info] [v207] done compiling
+[info] [info] reflectionGenerate[com_example_v207]: classes=3 written=7 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=2008 generator-ms=111 type-infos=18 type-bytes=1933 in 112 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/v207/src_managed/reflect;${OUT}/jvm/scala-3.9.0/v207/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/v207/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/v207/reflect-archive/com_example_v207.zip)
+[info] [info] reflectionGenerate[com_example_v207]: declared the output archive (5416 bytes) in 8 ms; body 122 ms
+[info] [info] [v207] compiling 4 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v207\reflect-classes ...
+[info] [info] [v207] done compiling
+[info] [warn] warning V207 v207/src/main/scala/app/V207.scala:15:31 app.Address.zip: the message key app.Zip.message of @Zip has no message for the default locale en (8.3)
+[info] [info] info V301 - summary: 3 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 0 errors, 1 warnings, 0 infos, 0 hints; 378 ms
+[info] [info] validationCheck[v207]: no errors, in 551 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_7aa484a9\target\out\jvm\scala-3.9.0\v207\validation-check\com_example_v207.txt
+[info] [success] elapsed time: 2 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] expected: warning V207 v207/src/main/scala/app/V207.scala:15:31 app.Address.zip: the message key app.Zip.message of @Zip has no message for the default locale en (8.3)
+[info] [success] elapsed time: 0 s
+[info] + validation/diagnostics 
+[info] Running validation/es2018
+[error] [info] [launcher] getting org.scala-sbt sbt 2.1.2  (this may take some time)...
+[error] WARNING: A restricted method in java.lang.System has been called
+[error] WARNING: java.lang.System::loadLibrary has been called by xsbt.boot.internal.shaded.coursier.jniutils.LoadWindowsLibrary in an unnamed module (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[error] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[error] 
+[error] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[error] [info] [launcher] getting Scala 3.9.0 (for sbt)...
+[info] [info] Updated file C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\project\build.properties: set sbt.version to 2.1.2
+[info] [info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] [info] loading project definition from C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\project
+[info] [info] set current project to root (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_ba920ca2/)
+[info] [success] elapsed time: 0 s
+[info] [info] [shared] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\jvm\scala-3.9.0\shared\classes ...
+[info] [info] [shared] done compiling
+[info] [info] reflectionGenerate[com_example_shared]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1010 generator-ms=1702 type-infos=16 type-bytes=1738 in 1844 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/shared/src_managed/reflect;${OUT}/jvm/scala-3.9.0/shared/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/shared/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/shared/reflect-archive/com_example_shared.zip)
+[info] [info] reflectionGenerate[com_example_shared]: declared the output archive (4132 bytes) in 11 ms; body 1861 ms
+[info] [info] [shared] compiling 3 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\jvm\scala-3.9.0\shared\reflect-classes ...
+[info] [info] [shared] done compiling
+[info] [info] info V301 - summary: 2 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 266 ms
+[info] [info] validationCheck[shared]: no errors, in 380 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\jvm\scala-3.9.0\shared\validation-check\com_example_shared.txt
+[info] [success] elapsed time: 7 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] [info] validationCheck[sharedJS]: skipped on platform sjs1; the module's JVM row checks it
+[info] [success] elapsed time: 0 s
+[info] [info] [sharedJS] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\classes ...
+[info] [info] [sharedJS] done compiling
+[info] [info] reflectionGenerate[com_example_shared]: classes=2 written=6 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=1010 generator-ms=397 type-infos=16 type-bytes=1738 in 399 ms (class loader, cached, layout ${OUT}/sjs1/scala-3.9.0/shared/src_managed/reflect;${OUT}/sjs1/scala-3.9.0/shared/resource_managed/reflect;${OUT}/sjs1/scala-3.9.0/shared/reflect-diagnostics/reflect;${OUT}/sjs1/scala-3.9.0/shared/reflect-archive/com_example_shared.zip)
+[info] [info] reflectionGenerate[com_example_shared]: declared the output archive (4132 bytes) in 1 ms; body 403 ms
+[info] [info] [sharedJS] compiling 3 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\reflect-classes ...
+[info] [info] [sharedJS] done compiling
+[info] [info] reflectionModuleList[sharedJS/compile]: modules=2 written=1 problems=0 ids=com_anjunar_scala_ee_validation,com_example_shared
+[info] [info] [sharedJS] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\reflect-link-classes ...
+[info] [info] [sharedJS] done compiling
+[info] [info] Fast optimizing C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt
+[info] [info] Running app.Main.
+[info] violations: domain: must match "(?<=@)[a-z]+"
+[info] [success] elapsed time: 8 s, cache 33%, 3 disk cache hits, 6 onsite tasks
+[info] [info] Defining sharedJS / scalaJSLinkerConfig
+[info] [info] The new value will be used by sharedJS / Compile / fastLinkJS / scalaJSLinkerConfig, sharedJS / Compile / fastOptJS and 2 others.
+[info] [info] 	Run `last` for details.
+[info] [info] Reapplying settings...
+[info] [info] set current project to root (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_ba920ca2/)
+[info] [success] elapsed time: 0 s
+[info] [error] error V111 shared/src/main/scala/app/Main.scala:6:58 app.Login.domain: the pattern '(?<=@)[a-z]+' of @Pattern needs ECMAScript 2018 on Scala.js (look-behind), and the module links for ECMAScript 2015
+[info] [info] info V301 - summary: 2 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 284 ms
+[info] [error] validationCheck[shared]: 1 errors (13.6), in 440 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\jvm\scala-3.9.0\shared\validation-check\com_example_shared.txt
+[info] [error] (shared / validationCheck) validationCheck[shared]: 1 errors (13.6), in 440 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\jvm\scala-3.9.0\shared\validation-check\com_example_shared.txt
+[info] [error] elapsed time: 1 s, cache 100%, 5 disk cache hits
+[info] [success] elapsed time: 0 s
+[info] [info] reflectionModuleList[sharedJS/compile]: modules=2 written=0 problems=0 ids=com_anjunar_scala_ee_validation,com_example_shared
+[info] [info] Fast optimizing C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt
+[info] [info] Running app.Main.
+[error] C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:11676
+[error]       throw new $c_Lcom_anjunar_scalaee_validation_ConstraintDeclarationException(((((("V110: @" + constraint) + "(regexp = ") + regexp) + ") does not compile: ") + $n(e$3).getMessage__T()));
+[error]       ^
+[error] 
+[error] com.anjunar.scalaee.validation.ConstraintDeclarationException: V110: @Pattern(regexp = (?<=@)[a-z]+) does not compile: Look-behind group is not supported because it requires RegExp features of ECMAScript 2018.
+[error] If you only target environments with ES2018+, you can enable ES2018 features with
+[error]   scalaJSLinkerConfig ~= { _.withESFeatures(_.withESVersion(ESVersion.ES2018)) }
+[error] or an equivalent configuration depending on your build tool. near index 0
+[error] (?<=@)[a-z]+
+[error] ^
+[error]     at $c_Lcom_anjunar_scalaee_validation_internal_validators_Text$package$.compile__T__T__ALcom_anjunar_scalaee_validation_constraints_Pattern$Flag__ju_regex_Pattern (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:11676:13)
+[error]     at $c_Lcom_anjunar_scalaee_validation_internal_validators_PatternValidator$.prepare__s_annotation_StaticAnnotation__O (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:31000:81)
+[error]     at $c_Lcom_anjunar_scalaee_validation_internal_validators_PatternValidator$.prepareAny__s_annotation_StaticAnnotation__O (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:24621:15)
+[error]     at $p_Lcom_anjunar_scalaee_validation_internal_MetadataBuilder__describe__s_annotation_StaticAnnotation__s_Option__Lcom_anjunar_scalaee_reflection_ClassDescriptor__Lcom_anjunar_scalaee_reflection_Property__sci_Set__Lcom_anjunar_scalaee_validation_metadata_ConstraintDescriptor (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:9066:100)
+[error]     at $p_Lcom_anjunar_scalaee_validation_internal_MetadataBuilder__buildNode__sci_Seq__Lcom_anjunar_scalaee_reflection_ClassDescriptor__Lcom_anjunar_scalaee_reflection_Property__Z__Lcom_anjunar_scalaee_validation_metadata_ConstraintNode (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:8963:17)
+[error]     at $c_Lcom_anjunar_scalaee_validation_internal_MetadataBuilder.propertyNode__Lcom_anjunar_scalaee_reflection_ClassDescriptor__Lcom_anjunar_scalaee_reflection_Property__Lcom_anjunar_scalaee_validation_metadata_ConstraintNode (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:9348:14)
+[error]     at $c_Lcom_anjunar_scalaee_validation_internal_MetadataBuilder.build__Lcom_anjunar_scalaee_reflection_ClassDescriptor__Lcom_anjunar_scalaee_validation_metadata_ClassConstraints (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:9305:21)
+[error]     at $c_Lcom_anjunar_scalaee_validation_internal_Engine.planOf__jl_Class__Lcom_anjunar_scalaee_validation_internal_ClassPlan (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:7856:84)
+[error]     at $c_Lcom_anjunar_scalaee_validation_internal_Run.visit__O__Lcom_anjunar_scalaee_validation_internal_PathRef__sci_List__sci_Vector__F1__V (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:10143:19)
+[error]     at $c_Lapp_Main$.main__AT__V (C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\sjs1\scala-3.9.0\shared\shared-fastopt\main.js:1318:9) {
+[error]   jl_Throwable__f_message: 'V110: @Pattern(regexp = (?<=@)[a-z]+) does not compile: Look-behind group is not supported because it requires RegExp features of ECMAScript 2018.\n' +
+[error]     'If you only target environments with ES2018+, you can enable ES2018 features with\n' +
+[error]     '  scalaJSLinkerConfig ~= { _.withESFeatures(_.withESVersion(ESVersion.ES2018)) }\n' +
+[error]     'or an equivalent configuration depending on your build tool. near index 0\n' +
+[error]     '(?<=@)[a-z]+\n' +
+[error]     '^',
+[error]   'jl_Throwable__f_java$lang$Throwable$$initCauseDone': true,
+[error]   'jl_Throwable__f_java$lang$Throwable$$cause': null
+[error] }
+[error] 
+[error] Node.js v26.4.0
+[info] [error] org.scalajs.jsenv.ExternalJSRun$NonZeroExitException: exited with code 1
+[info] [error] 	at org.scalajs.jsenv.ExternalJSRun$$anon$1.run(ExternalJSRun.scala:200)
+[info] [error] stack trace is suppressed; run 'last sharedJS / Compile / run' for the full output
+[info] [error] (sharedJS / Compile / run) org.scalajs.jsenv.ExternalJSRun$NonZeroExitException: exited with code 1
+[info] [error] elapsed time: 6 s, cache 80%, 8 disk cache hits, 1 onsite task, 1 error
+[info] [info] Defining sharedJS / scalaJSLinkerConfig
+[info] [info] The new value will be used by sharedJS / Compile / fastLinkJS / scalaJSLinkerConfig, sharedJS / Compile / fastOptJS and 2 others.
+[info] [info] 	Run `last` for details.
+[info] [info] Reapplying settings...
+[info] [info] set current project to root (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_ba920ca2/)
+[info] [info] info V301 - summary: 2 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 268 ms
+[info] [info] validationCheck[shared]: no errors, in 380 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_ba920ca2\target\out\jvm\scala-3.9.0\shared\validation-check\com_example_shared.txt
+[info] [success] elapsed time: 1 s, cache 100%, 5 disk cache hits
+[info] + validation/es2018 
+[info] Running validation/hundred
+[error] [info] [launcher] getting org.scala-sbt sbt 2.1.2  (this may take some time)...
+[error] WARNING: A restricted method in java.lang.System has been called
+[error] WARNING: java.lang.System::loadLibrary has been called by xsbt.boot.internal.shaded.coursier.jniutils.LoadWindowsLibrary in an unnamed module (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[error] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[error] 
+[error] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[error] [info] [launcher] getting Scala 3.9.0 (for sbt)...
+[info] [info] Updated file C:\Users\Patrick\AppData\Local\Temp\sbt_a5715df2\project\build.properties: set sbt.version to 2.1.2
+[info] [info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] [info] loading project definition from C:\Users\Patrick\AppData\Local\Temp\sbt_a5715df2\project
+[info] [info] set current project to app (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_a5715df2/)
+[info] [info] [app] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_a5715df2\target\out\jvm\scala-3.9.0\app\classes ...
+[info] [info] [app] done compiling
+[info] [info] reflectionGenerate[com_example_app]: classes=101 written=105 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=216974 generator-ms=3884 type-infos=45 type-bytes=10176 in 4031 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/app/src_managed/reflect;${OUT}/jvm/scala-3.9.0/app/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-archive/com_example_app.zip)
+[info] [info] reflectionGenerate[com_example_app]: declared the output archive (185121 bytes) in 13 ms; body 4051 ms
+[info] [info] [app] compiling 102 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_a5715df2\target\out\jvm\scala-3.9.0\app\reflect-classes ...
+[info] [info] [app] done compiling
+[info] [success] elapsed time: 27 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] [info] info V301 - summary: 101 classes described, 101 with constraints; 901 constraints, 100 cross-property, 100 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 434 ms
+[info] [info] validationCheck[app]: no errors, in 564 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_a5715df2\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [success] elapsed time: 1 s, cache 100%, 5 disk cache hits
+[info] [info] Defining validationCheckJavaOptions
+[info] [info] The new value will be used by no settings or tasks.
+[info] [info] Reapplying settings...
+[info] [info] set current project to app (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_a5715df2/)
+[info] [info] info V301 - summary: 101 classes described, 101 with constraints; 901 constraints, 100 cross-property, 100 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 434 ms
+[info] [info] validationCheck[app]: no errors, in 554 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_a5715df2\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [success] elapsed time: 1 s, cache 100%, 5 disk cache hits
+[info] [info] Defining validationCheckJavaOptions
+[info] [info] The new value will be used by no settings or tasks.
+[info] [info] Reapplying settings...
+[info] [info] set current project to app (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_a5715df2/)
+[info] [info] info V301 - summary: 101 classes described, 101 with constraints; 901 constraints, 100 cross-property, 100 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 502 ms
+[info] [info] validationCheck[app]: no errors, in 642 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_a5715df2\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [success] elapsed time: 1 s, cache 100%, 5 disk cache hits
+[info] [info] validationCheck[app]: up to date, C:\Users\Patrick\AppData\Local\Temp\sbt_a5715df2\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [success] elapsed time: 0 s, cache 100%, 5 disk cache hits
+[info] + validation/hundred 
+[info] Running validation/wiring
+[error] [info] [launcher] getting org.scala-sbt sbt 2.1.2  (this may take some time)...
+[error] WARNING: A restricted method in java.lang.System has been called
+[error] WARNING: java.lang.System::loadLibrary has been called by xsbt.boot.internal.shaded.coursier.jniutils.LoadWindowsLibrary in an unnamed module (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[error] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[error] 
+[error] WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset has been called by scala.runtime.LazyVals$ (file:/C:/Users/Patrick/AppData/Local/Coursier/cache/v1/https/repo1.maven.org/maven2/org/scala-sbt/sbt-launch/2.1.2/sbt-launch-2.1.2.jar)
+[error] WARNING: Please consider reporting this to the maintainers of class scala.runtime.LazyVals$
+[error] WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[error] [info] [launcher] getting Scala 3.9.0 (for sbt)...
+[info] [info] Updated file C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\project\build.properties: set sbt.version to 2.1.2
+[info] [info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[info] [info] loading project definition from C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\project
+[info] [info] set current project to app (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_7e84367e/)
+[info] [info] [app] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\classes ...
+[info] [info] [app] done compiling
+[info] [info] reflectionGenerate[com_example_app]: classes=1 written=5 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=659 generator-ms=1329 type-infos=16 type-bytes=1738 in 1462 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/app/src_managed/reflect;${OUT}/jvm/scala-3.9.0/app/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-archive/com_example_app.zip)
+[info] [info] reflectionGenerate[com_example_app]: declared the output archive (3292 bytes) in 10 ms; body 1477 ms
+[info] [info] [app] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\reflect-classes ...
+[info] [info] [app] done compiling
+[info] [error] error V104 src/main/scala/app/Form.scala:6:38 app.Form.n: no validator of @Size accepts the declared type int (its validators take java.lang.CharSequence, scala.collection.Iterable, java.util.Collection, java.util.Map, java.lang.Object)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 264 ms
+[info] [error] validationCheck[app]: 1 errors (13.6), in 411 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [error] (validationCheck) validationCheck[app]: 1 errors (13.6), in 411 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [error] elapsed time: 7 s, cache 40%, 2 disk cache hits, 3 onsite tasks
+[info] [info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[error] WARNING: A restricted method in java.lang.System has been called
+[error] WARNING: java.lang.System::load has been called by lmcoursier.internal.shaded.coursier.jniutils.LoadWindowsLibrary in an unnamed module (file:/C:/Users/Patrick/AppData/Local/Temp/sbt_7e84367e/global/boot/scala-3.9.0/org.scala-sbt/sbt/2.1.2/librarymanagement-coursier_3-2.1.2.jar)
+[error] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[error] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[error] 
+[info] [info] loading project definition from C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\project
+[info] [info] set current project to app (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_7e84367e/)
+[info] [error] error V104 src/main/scala/app/Form.scala:6:38 app.Form.n: no validator of @Size accepts the declared type int (its validators take java.lang.CharSequence, scala.collection.Iterable, java.util.Collection, java.util.Map, java.lang.Object)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 275 ms
+[info] [error] validationCheck[app]: 1 errors (13.6), in 391 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [error] (validationCheck) validationCheck[app]: 1 errors (13.6), in 391 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [error] elapsed time: 1 s, cache 100%, 5 disk cache hits
+[info] [info] welcome to sbt 2.1.2 (Oracle Corporation Java 25.0.4.1)
+[error] WARNING: A restricted method in java.lang.System has been called
+[error] WARNING: java.lang.System::load has been called by lmcoursier.internal.shaded.coursier.jniutils.LoadWindowsLibrary in an unnamed module (file:/C:/Users/Patrick/AppData/Local/Temp/sbt_7e84367e/global/boot/scala-3.9.0/org.scala-sbt/sbt/2.1.2/librarymanagement-coursier_3-2.1.2.jar)
+[error] WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+[error] WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+[error] 
+[info] [info] loading project definition from C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\project
+[info] [info] set current project to app (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_7e84367e/)
+[info] [info] Defining validationCheckAuto
+[info] [info] The new value will be used by validationCheckIfAuto
+[info] [info] Reapplying settings...
+[info] [info] set current project to app (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_7e84367e/)
+[info] [info] reflectionGenerate[com_example_app_test]: classes=0 written=0 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=31 generator-ms=71 type-infos=0 type-bytes=0 in 206 ms (class loader, new, layout ${OUT}/jvm/scala-3.9.0/app/src_managed/reflect-test;${OUT}/jvm/scala-3.9.0/app/resource_managed/reflect-test;${OUT}/jvm/scala-3.9.0/app/reflect-diagnostics/reflect-test;${OUT}/jvm/scala-3.9.0/app/reflect-archive/com_example_app_test.zip)
+[info] [info] reflectionGenerate[com_example_app_test]: declared the output archive (188 bytes) in 8 ms; body 219 ms
+[info] [success] elapsed time: 1 s, cache 41%, 5 disk cache hits, 7 onsite tasks
+[info] [success] elapsed time: 0 s, cache 71%, 5 disk cache hits, 2 onsite tasks
+[info] [info] Defining validationCheckAuto
+[info] [info] The new value will be used by validationCheckIfAuto
+[info] [info] Reapplying settings...
+[info] [info] set current project to app (in build file:/C:/Users/Patrick/AppData/Local/Temp/sbt_7e84367e/)
+[info] [error] error V104 src/main/scala/app/Form.scala:6:38 app.Form.n: no validator of @Size accepts the declared type int (its validators take java.lang.CharSequence, scala.collection.Iterable, java.util.Collection, java.util.Map, java.lang.Object)
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 1 errors, 0 warnings, 0 infos, 0 hints; 274 ms
+[info] [error] validationCheck[app]: 1 errors (13.6), in 383 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [error] (validationCheck) validationCheck[app]: 1 errors (13.6), in 383 ms; C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [error] elapsed time: 1 s, cache 100%, 5 disk cache hits
+[info] [info] [app] compiling 1 Scala source to C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\classes ...
+[info] [info] [app] done compiling
+[info] [info] reflectionGenerate[com_example_app]: classes=1 written=3 unchanged=2 deleted=0 warnings=0 infos=0 encoded-bytes=660 generator-ms=1340 type-infos=16 type-bytes=1738 in 1341 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/app/src_managed/reflect;${OUT}/jvm/scala-3.9.0/app/resource_managed/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-diagnostics/reflect;${OUT}/jvm/scala-3.9.0/app/reflect-archive/com_example_app.zip)
+[info] [info] reflectionGenerate[com_example_app]: declared the output archive (3287 bytes) in 8 ms; body 1350 ms
+[info] [info] [app] compiling 2 Scala sources to C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\reflect-classes ...
+[info] [info] [app] done compiling
+[info] [info] info V301 - summary: 1 classes described, 1 with constraints; 1 constraints, 0 cross-property, 0 dependencies; 0 errors, 0 warnings, 0 infos, 0 hints; 266 ms
+[info] [info] validationCheck[app]: no errors, in 379 ms (forked JVM); C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [success] elapsed time: 6 s, cache 42%, 3 disk cache hits, 4 onsite tasks
+[info] [info] validationCheck[app]: up to date, C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [info] reflectionGenerate[com_example_app_test]: classes=0 written=0 unchanged=0 deleted=0 warnings=0 infos=0 encoded-bytes=31 generator-ms=1 type-infos=0 type-bytes=0 in 2 ms (class loader, cached, layout ${OUT}/jvm/scala-3.9.0/app/src_managed/reflect-test;${OUT}/jvm/scala-3.9.0/app/resource_managed/reflect-test;${OUT}/jvm/scala-3.9.0/app/reflect-diagnostics/reflect-test;${OUT}/jvm/scala-3.9.0/app/reflect-archive/com_example_app_test.zip)
+[info] [info] reflectionGenerate[com_example_app_test]: declared the output archive (188 bytes) in 1 ms; body 4 ms
+[info] [success] elapsed time: 1 s, cache 58%, 7 disk cache hits, 5 onsite tasks
+[info] [success] elapsed time: 0 s, cache 0%, 1 onsite task
+[info] [info] validationCheck[app]: up to date, C:\Users\Patrick\AppData\Local\Temp\sbt_7e84367e\target\out\jvm\scala-3.9.0\app\validation-check\com_example_app.txt
+[info] [success] elapsed time: 0 s, cache 100%, 5 disk cache hits
+[info] [success] elapsed time: 0 s, cache 0%, 1 onsite task
+[info] + validation/wiring 
+[success] elapsed time: 245 s (0:04:05.0), cache 82%, 39 disk cache hits, 8 onsite tasks

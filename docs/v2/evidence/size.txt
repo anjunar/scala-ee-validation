@@ -1,0 +1,5 @@
+# fullLinkJS main.js of size/base and size/core (bytes; gzip -9), V2's final core, measured 2026-12-04T23:36:27+01:00
+size-base fullLinkJS 1181999 gzip 176658
+size-core fullLinkJS 1932848 gzip 274547
+growth fullLinkJS +750849 (+63.5 %) gzip +97889 (+55.4 %); budget of Q-V15 +83226; over by 14663
+# V1 (docs/v1/evidence/size.txt): size-core fullLinkJS 1932528 gzip 274379, growth gzip +97721; V2 adds 320 B raw, 168 B gzip (its changes to the core, docs/v2/report.md §2)
