@@ -18,9 +18,39 @@
 //
 // Consumes the published Scala EE Reflection plugin and artifacts from the local Ivy repository (project/plugins.sbt).
 
+import com.jsuereth.sbtpgp.PgpKeys.gpgCommand
+
 lazy val scalaV = "3.9.0"
 
-ThisBuild / organization := "com.anjunar"
+ThisBuild / organization         := "com.anjunar"
+ThisBuild / organizationName     := "Anjunar"
+ThisBuild / organizationHomepage := Some(uri("https://github.com/anjunar"))
+// The metadata of the published POMs (docs/release.md), as in Scala EE Reflection: the repository's address on GitHub,
+// its author, and the licences. The project is MIT, the owner's choice for every member of the family (2026-12-05);
+// what is ported from Hibernate Validator stays under the Apache License 2.0 (NOTICE.md, LICENSE-APACHE-2.0), so the
+// POMs name both. No e-mail address is published.
+ThisBuild / description   := "Scala EE Validation: constraint validation for Scala 3 with cross-property constraints, on the JVM, in native images and on Scala.js."
+ThisBuild / homepage      := Some(uri("https://github.com/anjunar/scala-ee-validation"))
+ThisBuild / scmInfo       := Some(ScmInfo(uri("https://github.com/anjunar/scala-ee-validation"), "scm:git:https://github.com/anjunar/scala-ee-validation.git"))
+ThisBuild / developers    := List(Developer("anjunar", "Patrick Bittner", "", uri("https://github.com/anjunar")))
+ThisBuild / licenses      := List(License.MIT, License.Apache2)
+ThisBuild / versionScheme := Some("early-semver")
+// Maven Central as in Scala EE Reflection: a release's `publishSigned` (`publishAllSigned` below) stages into
+// target/sona-staging, and scripts/publish-central.ps1 zips that bundle and uploads it through the Central Portal API with
+// the owner's credentials. Nothing here runs without the owner (docs/release.md).
+ThisBuild / pomIncludeRepository := { _ => false }
+ThisBuild / publishMavenStyle    := true
+ThisBuild / publishTo := {
+  if (isSnapshot.value) Some("central-snapshots" at "https://central.sonatype.com/repository/maven-snapshots/")
+  else localStaging.value
+}
+// Signing with the owner's GnuPG: GPG_COMMAND, else the Windows default installation, else gpg on the PATH.
+Global / gpgCommand := {
+  val windowsDefault = file("C:/Program Files/GnuPG/bin/gpg.exe")
+  sys.env.get("GPG_COMMAND")
+    .orElse(if (windowsDefault.exists()) Some(windowsDefault.getAbsolutePath) else None)
+    .getOrElse("gpg")
+}
 ThisBuild / scalaVersion := scalaV
 ThisBuild / scalacOptions ++= Seq("-deprecation", "-feature", "-unchecked")
 
@@ -200,7 +230,7 @@ lazy val sizeCore = projectMatrix
 // Phase V2: the build check and the sbt plugin (13.1, 13.2)
 
 /** The version of Scala EE Reflection this build consumes: its plugin (project/plugins.sbt) and its artifacts. */
-lazy val reflectionV = "1.0.0-SNAPSHOT"
+lazy val reflectionV = "1.0.0"
 
 lazy val check = project
   .in(file("scala-ee-validation-check"))
@@ -289,9 +319,20 @@ lazy val regexOracleJS = project
 // ---------------------------------------------------------------------------------------------------------------------
 // The root
 
+lazy val publishedProjects = Seq(
+  "scalaEeValidation", "scalaEeValidationJS", "scalaEeValidationTime", "scalaEeValidationTimeJS",
+  "scalaEeValidationExtras", "scalaEeValidationExtrasJS", "check", "plugin"
+)
+
 lazy val rootProject = (project in file("."))
   .aggregate((core.projectRefs ++ time.projectRefs ++ extras.projectRefs ++ tests.projectRefs ++ sizeBase.projectRefs ++ sizeCore.projectRefs :+ (bench: ProjectReference) :+ (check: ProjectReference)) *)
   .settings(name := "scala-ee-validation-root", notPublished, scanSettings, classpathSettings)
+  .settings(
+    // The published artifacts (docs/release.md): the core, -time and -extras for the JVM and Scala.js, the check and the
+    // plugin; the plugin is not aggregated, its publish is named here.
+    addCommandAlias("publishAllLocal", publishedProjects.map(_ + "/publishLocal").mkString(";", ";", "")),
+    addCommandAlias("publishAllSigned", publishedProjects.map(_ + "/publishSigned").mkString(";", ";", ""))
+  )
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Checks and helpers

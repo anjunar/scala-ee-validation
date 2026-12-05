@@ -1,0 +1,23 @@
+# Changelog
+
+Scala EE Validation follows semantic versioning from 1.0.0.
+
+## 1.0.0 (unreleased)
+
+The first release, on Scala EE Reflection 1.0.0, for the JVM, native images and Scala.js. What it contains is
+described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); the reports of phases V1 to V3 in `docs/v1` to `docs/v3`
+record how each part was built and verified.
+
+- **The core** (phase V1, `scala-ee-validation`): Jakarta Validation's model for Scala 3 with property constraints
+  only: constraints, composition, groups, sequences, cascading, paths and messages; cross-property constraints; the
+  built-in catalog in English and German.
+- **The build** (phase V2, `sbt-scala-ee-validation`, `scala-ee-validation-check`): generated catalogs and
+  `validationCheck` with the diagnostics V101 to V301.
+- **Time and extras** (phase V3, `scala-ee-validation-time`, `scala-ee-validation-extras`): the temporal and duration
+  constraints, the check-digit constraints and `@Normalized`; `@Email` and `@URL` completed, each against Hibernate
+  Validator's own test vectors.
+
+Not in 1.0: `-property` with live validation (V4) and `-cdi` (V5) follow in 1.x as new modules.
+
+Parts of this release are derived from Hibernate Validator 9.1.4.Final under the Apache License 2.0; `NOTICE.md` lists
+them.

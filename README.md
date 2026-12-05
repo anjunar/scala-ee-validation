@@ -59,7 +59,7 @@ The proof of concept AP0 (section 16) came before V1. Its report is [`docs/ap0/r
 
 ## Building
 
-The build consumes Scala EE Reflection 1.0.0-SNAPSHOT from the local Ivy repository (`ap0/` and `spikes/` keep 0.1.0-SNAPSHOT, revision 13, which their evidence records). With sbt 2.1:
+The build consumes Scala EE Reflection 1.0.0 (the tag v1.0.0) from the local Ivy repository until the Scala EE family is published to Maven Central (`ap0/` and `spikes/` keep 0.1.0-SNAPSHOT, revision 13, which their evidence records). With sbt 2.1:
 
 * `sbt scalaEeValidationTests/run` and `sbt scalaEeValidationTestsJS/run`: the conformance suite on the JVM and on Node.js;
 * `sbt "bench/runMain com.anjunar.scalaee.validation.bench.Golden"`: the suite's golden files, written again from Hibernate Validator and the JDK;
@@ -102,3 +102,7 @@ The native image and the size measurements are described in [`docs/v1/evidence/R
 | `spikes/usage-count/` | Counts how anjunar uses Jakarta Validation today (read only) |
 
 The spikes are experiments, and AP0 is a prototype: neither is the product, and nothing in them is reused without review.
+
+## Licence
+
+MIT ([LICENSE](LICENSE)), as every member of the Scala EE family. What is derived from Hibernate Validator stays under the Apache License 2.0 ([LICENSE-APACHE-2.0](LICENSE-APACHE-2.0)); [NOTICE.md](NOTICE.md) lists it. Releasing: [docs/release.md](docs/release.md).
