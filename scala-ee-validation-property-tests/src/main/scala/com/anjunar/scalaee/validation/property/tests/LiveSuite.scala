@@ -206,6 +206,11 @@ object LiveSuite:
     val form = CustomerForm()
     val pool = Vector.fill(4)(Address())
     val live = LiveValidation(form, validator)
+    // A second one that is only asked for its fields, as a form asks: it never gathers every violation (XR-UI8).
+    val names  = Vector("name", "tags", "addresses", "billing", "roles", "quotas", "age", "retirement")
+    val fields = LiveValidation(form, validator)
+    names.foreach(fields.violations(_))
+    var fieldsBad = Vector.empty[String]
     var bad  = Vector.empty[String]
     var sizes = Set.empty[Int]
     def step(): Unit = rnd.nextInt(9) match
@@ -227,6 +232,15 @@ object LiveSuite:
       val (ok, detail) = same(live)
       sizes += live.violations.size
       if !ok && bad.size < 3 then bad :+= s"step $i: $detail"
+      val expected = validator.withFailFast(FailFast.FirstPerProperty).validate(form).all
+      names.foreach { name =>
+        val want = lines(expected.filter(_.path.nodes.headOption.contains(PathNode.Property(name))))
+        val got  = lines(fields.violations(name).snapshot)
+        if got != want && fieldsBad.size < 3 then fieldsBad :+= s"step $i $name: $got != $want"
+      }
+      if fields.isValid.get != expected.isEmpty && fieldsBad.size < 3 then fieldsBad :+= s"step $i: isValid ${fields.isValid.get}"
     check("random/400-steps")(bad.isEmpty, bad.mkString("; "))
     check("random/varied")(sizes.size >= 5, sizes.toString)
     live.close()
+    check("random/fields-only")(fieldsBad.isEmpty, fieldsBad.mkString("; "))
+    fields.close()

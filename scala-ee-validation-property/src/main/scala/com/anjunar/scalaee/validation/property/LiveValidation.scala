@@ -77,8 +77,9 @@ final class LiveValidation[T <: AnyRef] private (
   private var closed     = false
   private var root: Node = null
 
-  private val all    = ListProperty[Violation]()
-  private val valid  = Property(true)
+  /** Every violation; kept from the first call of `violations` on, and until then not gathered on a change. */
+  private var all: ListProperty[Violation] = null
+  private val valid                        = Property(true)
   private val fields = mutable.HashMap.empty[String, (ListProperty[Violation], ListProperty[String])]
 
   attach()
@@ -86,8 +87,12 @@ final class LiveValidation[T <: AnyRef] private (
   // -------------------------------------------------------------------------------------------------------------------
   // The API
 
-  /** Every violation, in the order of 6.5. */
-  def violations: ReadOnlyListProperty[Violation] = all
+  /** Every violation, in the order of 6.5. Kept up to date from its first call on: a form that shows only its fields'
+    * violations does not pay for gathering every violation on each change.
+    */
+  def violations: ReadOnlyListProperty[Violation] =
+    if all == null then all = ListProperty[Violation](current*)
+    all
 
   /** The violations of the target's property `name` and of what it contains (its elements, the objects it cascades
     * into): what a form's control for it shows.
@@ -127,6 +132,7 @@ final class LiveValidation[T <: AnyRef] private (
   def close(): Unit =
     if !closed then
       closed = true
+      violations // its last value, taken while the cascaded objects are still attached
       if root != null then root.close()
 
   // -------------------------------------------------------------------------------------------------------------------
@@ -215,7 +221,12 @@ final class LiveValidation[T <: AnyRef] private (
         if meta.property(name).exists(_.node.cascadesAnywhere) then
           n.children.get(name).foreach(_.foreach(_.close()))
           n.children(name) = cascade(n, name)
-        publish()
+        // The target's properties whose violations this change can change: at the target, the changed one and those
+        // with a cross-property constraint that reads it; below a cascade, the one the object hangs under.
+        val affected =
+          if n eq root then dependents.iterator.map(_._1).toSet + name
+          else n.prefix.nodes.headOption.flatMap(root.byNode.get).toSet
+        publish(Some(affected))
 
   /** The violations of a call on `n.obj`, by the property they belong to, with the target as their root (7.1). */
   private def byProperty(n: Node, vs: Vector[Violation]): Map[String, Vector[Violation]] =
@@ -271,12 +282,42 @@ final class LiveValidation[T <: AnyRef] private (
     val head = PathNode.Property(pathName(rootMeta, name))
     vs.filter(_.path.nodes.headOption.contains(head))
 
-  private def publish(): Unit =
-    val vs = current
+  /** The violations of the target's property `name` and of what it cascades into: `under(name, current)`, gathered
+    * from that property alone. `FirstViolation` keeps the first violation of all, so it needs everything.
+    */
+  private def ofField(name: String): Vector[Violation] =
+    if root == null then Vector.empty
+    else if failFast == FailFast.FirstViolation then under(name, current)
+    else
+      val b = Vector.newBuilder[Violation]
+      root.own.get(name).foreach { vs =>
+        vs.foreach(v => if !v.constraint.crossProperty then b += v)
+        vs.foreach(v => if v.constraint.crossProperty then b += v)
+      }
+      root.children.get(name).foreach(_.foreach(collect(_, b)))
+      val vs = b.result()
+      if failFast == FailFast.Off then vs
+      else
+        val seen = mutable.HashSet.empty[Path]
+        vs.filter(v => seen.add(v.path))
+
+  /** True while no object holds a violation; allocates nothing. */
+  private def noViolation(n: Node): Boolean =
+    n == null || (n.own.valuesIterator.forall(_.isEmpty) && n.children.valuesIterator.forall(_.forall(noViolation)))
+
+  /** Publishes the results: `isValid`, every violation if `violations` was asked for, and the fields named in
+    * `affected`, or every field. A change publishes only the fields it can change, so that its cost does not grow with
+    * the number of fields a form shows (XR-UI8 of Scala EE UI).
+    */
+  private def publish(affected: Option[Set[String]] = None): Unit =
     Property.batch {
-      if all.snapshot != vs then all.setAll(vs)
-      valid.set(vs.isEmpty)
-      fields.foreach { case (name, (fv, fm)) => update(fv, fm, under(name, vs)) }
+      if all != null then
+        val vs = current
+        if all.snapshot != vs then all.setAll(vs)
+      valid.set(noViolation(root))
+      if affected.isEmpty || failFast == FailFast.FirstViolation then
+        fields.foreach { case (name, (fv, fm)) => update(fv, fm, ofField(name)) }
+      else affected.get.foreach(name => fields.get(name).foreach((fv, fm) => update(fv, fm, ofField(name))))
     }
 
   private def update(fv: ListProperty[Violation], fm: ListProperty[String], vs: Vector[Violation]): Unit =
@@ -288,7 +329,8 @@ final class LiveValidation[T <: AnyRef] private (
     fields.getOrElseUpdate(
       name, {
         if rootMeta.member(name).isEmpty then throw new IllegalArgumentException(s"${rootMeta.descriptor.fullName} has no property $name")
-        val vs = under(name, all.snapshot)
+        // Once closed, the cascaded objects are detached: the last value of everything holds the answer.
+        val vs = if closed then under(name, violations.snapshot) else ofField(name)
         (ListProperty[Violation](vs*), ListProperty[String](vs.map(_.message)*))
       }
     )

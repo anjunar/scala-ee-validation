@@ -23,5 +23,9 @@ record how each part was built and verified; V4 and V5 are described in its sect
   injectable, obtains validator classes from the container and destroys them with the factory, and takes the factory's
   SPIs from beans; on Scala EE CDI 1.0.0.
 
+- **Live validation per field** (2026-12-07, Scala EE UI's XR-UI8): a change publishes only the fields it can
+  change, and the list of every violation is kept from the first call of `violations` on; an `Int` message parameter
+  prints its digits on Scala.js as on the JVM.
+
 Parts of this release are derived from Hibernate Validator 9.1.4.Final under the Apache License 2.0; `NOTICE.md` lists
 them.

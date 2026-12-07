@@ -40,3 +40,8 @@ object FloatingPoint:
       golden.nonEmpty && golden.size == ours.size && diffs.isEmpty,
       s"golden ${golden.size}, ours ${ours.size}; ${diffs.size} differ: ${diffs.take(5).map((o, g) => s"ours $o, jdk $g").mkString("; ")}"
     )
+    // A message parameter that is an Int prints its digits on every platform (8.5), also where a Float holds it only
+    // approximately: on Scala.js an Int is a number that Float matches too (XR-UI8 of Scala EE UI).
+    val ints    = Vector(0, 40, -7, 16777216, 16777217, 1073741888, 2147483520, Int.MaxValue, Int.MinValue)
+    val printed = ints.map(i => com.anjunar.scalaee.validation.internal.Interpolator.formatDefault(i))
+    check("format-int-digits")(printed == ints.map(_.toString), printed.mkString(", "))

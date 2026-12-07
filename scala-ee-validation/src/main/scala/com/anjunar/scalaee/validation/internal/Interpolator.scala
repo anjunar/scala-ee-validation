@@ -123,6 +123,9 @@ private[validation] object Interpolator:
   def formatDefault(value: Any): String = value match
     case null                      => "null"
     case s: CharSequence           => s.toString
+    // First: on Scala.js an Int is a number that Float and Double match too, and an Int a Float holds only
+    // approximately must print as the JVM prints it (8.5). A whole Float or Double in Int's range prints as its digits.
+    case i: Int                    => Integer.toString(i)
     case f: Float                  => formatFloat(f) // before Double: on Scala.js a number a Float can hold is both
     case d: Double                 => formatDouble(d)
     case b: java.math.BigDecimal   => b.toPlainString
