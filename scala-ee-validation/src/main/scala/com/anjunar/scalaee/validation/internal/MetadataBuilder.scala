@@ -15,10 +15,12 @@ import scala.collection.immutable.AbstractMap
 /** Builds the metadata of a class from Reflection's descriptors (ARCHITECTURE.md 6.8, 12.3): constraints with typed
   * instances, composing constraints, chosen validators, prepared attributes, dependencies and the dependents index.
   * One per `ValidatorFactory`: it instantiates the classes of `validatedByClass` once, through `validatorFactory`.
+  * `access` is the factory's `ValueAccess`: what a property is read as decides what a rule must accept (V106, A-V2).
   */
 private[validation] final class MetadataBuilder(
     registered: Map[Class[?], Vector[ConstraintValidator[?, ?]]],
-    validatorFactory: ConstraintValidatorFactory
+    validatorFactory: ConstraintValidatorFactory,
+    access: ValueAccess = ValueAccess.Default
 ):
 
   // The metadata is built once per class, mostly cold: a further class of a fresh JVM runs this code interpreted, and
@@ -340,7 +342,9 @@ private[validation] final class MetadataBuilder(
     val validators = ai.validators
     val cross      = ai.cross
     val ci         = cross.iterator
-    while ci.hasNext do ci.next().declare(a, owner, property)
+    if ci.hasNext then
+      val read = access.valueClass(owner, property)
+      while ci.hasNext do ci.next().declare(a, owner, property, read)
     val preparedB = Vector.newBuilder[Any]
     val vi        = validators.iterator
     while vi.hasNext do preparedB += vi.next().asInstanceOf[ConstraintValidator[StaticAnnotation, Any]].prepareAny(a)

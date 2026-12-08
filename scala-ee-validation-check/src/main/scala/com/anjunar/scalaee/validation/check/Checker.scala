@@ -40,10 +40,26 @@ final case class Result(
 final class Checker(options: Options, loader: ClassLoader):
 
   private val registry = Reflection.registry
-  private val types    = new Types(loader)
   private val found    = mutable.LinkedHashSet.empty[Diagnostic]
 
-  private val builder = new MetadataBuilder(Map.empty, ConstraintValidatorFactory.Default)
+  // A module with Scala EE Validation's `-property` on its class path validates the holders of Scala EE Property through
+  // `PropertyValueAccess`, which reads a holder as its value (9.3): the check reads them so too (A-V2).
+  private val holders =
+    try
+      Class.forName("com.anjunar.scalaee.validation.property.PropertyValueAccess", false, loader)
+      true
+    catch case _: ClassNotFoundException | _: LinkageError => false
+  private val types = new Types(loader, holders)
+
+  /** What the metadata compares a rule's value type with (V106): a holder as the module reads it, else the member. */
+  private val access: ValueAccess = new ValueAccess:
+    def get(target: AnyRef, property: MemberProperty[?, ?]): Any = ValueAccess.Default.get(target, property)
+    override def valueClass(owner: ClassDescriptor[?], property: MemberProperty[?, ?]): Option[Class[?]] =
+      types.read(property.tpe) match
+        case Some(t) => types.erasure(t)
+        case None    => Some(property.runtimeClass)
+
+  private val builder = new MetadataBuilder(Map.empty, ConstraintValidatorFactory.Default, access)
   private val locale  = LocaleTag(options.defaultLocale)
   private val engine = new Engine(
     builder,

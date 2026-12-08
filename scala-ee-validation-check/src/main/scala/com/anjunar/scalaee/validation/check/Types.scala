@@ -7,14 +7,42 @@ import scala.collection.mutable
 /** Reflection's types (Refl. 6.3) as the build check reads them: the class a type erases to, and the type that the
   * constraints of each container level see (6.4). Best effort: where a type is not a plain class, an applied class or an
   * annotated one, the check has no class and skips the checks that need one.
+  *
+  * With `holders`, a member declared with a holder type of Scala EE Property is read as `PropertyValueAccess` reads it
+  * (9.3, A-V2): the module validates its holders' values, not the holders.
   */
-private[check] final class Types(loader: ClassLoader):
+private[check] final class Types(loader: ClassLoader, holders: Boolean = false):
 
   private val classes = mutable.Map.empty[SymbolId, Option[Class[?]]]
 
   private val Option_     = SymbolId("scala/Option#")
   private val Some_       = SymbolId("scala/Some#")
   private val ArraySymbol = SymbolId("scala/Array#")
+
+  // Scala EE Property's holder types as its resolution engine recognises them: by the declared type, from a closed table
+  // (Prop. 12.3); a list or set is read as a `Vector` of its elements, a map as a `VectorMap` (PropertyValueAccess).
+  private val Core      = "com/anjunar/scalaee/property/"
+  private val Scalars   = Set(s"${Core}Property#", s"${Core}ReadOnlyProperty#")
+  private val Sequences = Set(s"${Core}ListProperty#", s"${Core}ReadOnlyListProperty#", s"${Core}SetProperty#", s"${Core}ReadOnlySetProperty#")
+  private val Maps      = Set(s"${Core}MapProperty#", s"${Core}ReadOnlyMapProperty#")
+  private val VectorT    = Type.Class(SymbolId("scala/collection/immutable/Vector#"))
+  private val VectorMapT = Type.Class(SymbolId("scala/collection/immutable/VectorMap#"))
+
+  /** What a member of type `t` is read as when `t` is one of Property's holder types and the check reads holders: the
+    * value type of a `Property` or `ReadOnlyProperty`, a `Vector` of a list's or set's elements, a `VectorMap` of a map's
+    * entries. `None` for any other type.
+    */
+  def read(t: Type): Option[Type] =
+    if !holders then None
+    else
+      t match
+        case Type.Annotated(u, _) => read(u)
+        case Type.Applied(Type.Class(s), args) =>
+          if args.size == 1 && Scalars(s.value) then Some(args.head)
+          else if args.size == 1 && Sequences(s.value) then Some(Type.Applied(VectorT, args))
+          else if args.size == 2 && Maps(s.value) then Some(Type.Applied(VectorMapT, args))
+          else None
+        case _ => None
 
   private val primitives: Map[String, Class[?]] = Map(
     "scala/Int#"     -> classOf[Int],
@@ -56,13 +84,13 @@ private[check] final class Types(loader: ClassLoader):
     case Type.Param(_, _) | Type.Wildcard(_, _)         => Some(classOf[Object])
     case _                                              => None
 
-  /** The type a property's own constraints see: an `Option` unwrapped, as the engine unwraps it (6.4), and type
-    * annotations dropped.
+  /** The type a property's own constraints see: an `Option` unwrapped, as the engine unwraps it (6.4), a holder read as
+    * its value (`read`), and type annotations dropped.
     */
   def value(t: Type): Type = t match
     case Type.Annotated(u, _)                                         => value(u)
     case Type.Applied(Type.Class(s), Seq(a)) if s == Option_ || s == Some_ => value(a)
-    case other                                                        => other
+    case other                                                        => read(other).fold(other)(value)
 
   enum Level:
     case Each, Key, Value

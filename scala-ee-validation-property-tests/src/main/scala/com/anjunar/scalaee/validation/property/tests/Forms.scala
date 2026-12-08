@@ -63,3 +63,31 @@ final case class SignupForm(
     @Min(18) age: Property[Int],
     @GreaterThan("age") retirement: Property[Int]
 )
+
+/** A-V2: rules on holders. Each dependency is typed as the rule is handed it, the holder's value (an `Int`, not a
+  * `Property[Int]`), so the rules need no cast; the rule on a list property checks its elements as a `Vector`.
+  */
+final class Schedule:
+  val start: Property[Int]                                = Property(10)
+  @Satisfies(EndNotBeforeStart) val end: Property[Int]    = Property(5)
+  val limit: Property[Int]                                = Property(2)
+  @Satisfies(WithinLimit) val slots: ListProperty[String] = ListProperty()
+
+object EndNotBeforeStart extends PropertyRule[Schedule, Int]:
+  private val start = dependency(_.start)
+  def isValid(end: Int, in: Snapshot[Schedule], context: ConstraintContext): Boolean =
+    val from: Int = in(start)
+    end >= from
+
+object WithinLimit extends PropertyRule[Schedule, Vector[String]]:
+  private val limit = dependency(_.limit)
+  def isValid(slots: Vector[String], in: Snapshot[Schedule], context: ConstraintContext): Boolean =
+    val most: Int = in(limit)
+    slots.size <= most
+
+/** A rule whose value type is not what the holder holds: V106 when the metadata is built. */
+object NotACount extends PropertyRule[Mismatched, String]:
+  def isValid(value: String, in: Snapshot[Mismatched], context: ConstraintContext): Boolean = true
+
+final class Mismatched:
+  @Satisfies(NotACount) val count: Property[Int] = Property(1)

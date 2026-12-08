@@ -19,8 +19,11 @@ abstract class CrossPropertyValidator[A <: StaticAnnotation, V: ClassTag] extend
   /** The names of the properties this declaration reads besides its own. */
   def dependencies(constraint: A): Seq[String]
 
-  /** Checks the declaration when the metadata is built (V105, V106); throws `ConstraintDeclarationException`. */
-  def declare(constraint: A, owner: ClassDescriptor[?], property: MemberProperty[?, ?]): Unit = ()
+  /** Checks the declaration when the metadata is built (V105, V106); throws `ConstraintDeclarationException`.
+    * `valueClass` is the class of the values the factory's `ValueAccess` reads from the property, `None` where it cannot
+    * tell before a value exists (A-V2).
+    */
+  def declare(constraint: A, owner: ClassDescriptor[?], property: MemberProperty[?, ?], valueClass: Option[Class[?]]): Unit = ()
 
   def isValid(value: V, constraint: A, in: PropertyValues, context: ConstraintContext): Boolean
   def isValidAbsent(constraint: A, in: PropertyValues, context: ConstraintContext): Boolean = true

@@ -49,6 +49,7 @@ object LiveSuite:
   def main(args: Array[String]): Unit =
     valueAccess()
     booking()
+    rules()
     customer()
     unobservable()
     constructorParameters()
@@ -117,6 +118,32 @@ object LiveSuite:
     check("booking/closed")(live.isValid.get && live.violations.snapshot.isEmpty)
     live.close()
     check("booking/closed-twice")(true)
+
+  // A-V2: @Satisfies on holders, read as their values: the rule's dependencies are typed as their values, a rule on a
+  // list sees a Vector, and V106 compares the rule's value type with what the holder holds.
+  private def rules(): Unit =
+    val form = Schedule()
+    def found(vs: Seq[Violation]): Vector[String] = vs.toVector.map(v => s"${v.path.render} @${v.constraint.name}")
+    check("rules/holder-value")(found(validator.validate(form).all) == Vector("end @Satisfies"), found(validator.validate(form).all).toString)
+    val live = LiveValidation(form, validator)
+    agrees("rules/initial", live)
+    form.start.set(4)
+    agrees("rules/after-dependency", live)
+    check("rules/dependency-reruns")(live.violations.snapshot.isEmpty, lines(live.violations.snapshot).toString)
+    form.slots.addAll(Seq("a", "b", "c"))
+    agrees("rules/after-list", live)
+    check("rules/list-as-vector")(found(live.violations.snapshot) == Vector("slots @Satisfies"), found(live.violations.snapshot).toString)
+    form.limit.set(3)
+    agrees("rules/after-limit", live)
+    check("rules/valid")(live.isValid.get)
+    live.close()
+    def v106(v: Validator, target: AnyRef): String =
+      try { v.validate(target); "no exception" }
+      catch case e: ConstraintDeclarationException => e.getMessage
+    val mismatch = v106(validator, Mismatched())
+    check("rules/v106-holder-value")(mismatch.startsWith("V106: ") && mismatch.contains("read as int"), mismatch)
+    val default = v106(ValidatorFactory.builder.build().validator, Schedule())
+    check("rules/v106-without-property-access")(default.startsWith("V106: ") && default.contains("is a com.anjunar.scalaee.property.Property"), default)
 
   private def customer(): Unit =
     val form = CustomerForm()

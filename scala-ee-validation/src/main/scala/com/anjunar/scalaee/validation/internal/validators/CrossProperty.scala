@@ -82,24 +82,30 @@ object SatisfiesValidator extends CrossPropertyValidator[Satisfies, Any]:
 
   private def ruleName(rule: PropertyRule[?, ?]): String = rule.getClass.getName.stripSuffix("$")
 
-  /** V106: the rule's owner type must accept the class, and its value type the property's (5.3). */
-  override def declare(c: Satisfies, owner: ClassDescriptor[?], property: MemberProperty[?, ?]): Unit =
+  /** V106: the rule's owner type must accept the class, and its value type the values the property is read as (5.3):
+    * the member's own class, or what the factory's `ValueAccess` reads it as, such as the value of a `Property[T]`
+    * holder through `PropertyValueAccess` (9.3, A-V2). Where the access cannot tell, each value's class is checked.
+    */
+  override def declare(c: Satisfies, owner: ClassDescriptor[?], property: MemberProperty[?, ?], valueClass: Option[Class[?]]): Unit =
     val rule = c.rule
     if !rule.ownerClass.runtimeClass.isAssignableFrom(owner.runtimeClass) then
       throw new ConstraintDeclarationException(
         s"V106: ${ruleName(rule)} is a rule on ${rule.ownerClass.runtimeClass.getName}, but is declared on ${owner.fullName}.${property.name}"
       )
-    val declared = ConstraintValidator.boxed(property.runtimeClass)
-    val expected = ConstraintValidator.boxed(rule.valueClass.runtimeClass)
-    if !expected.isAssignableFrom(declared) && !declared.isAssignableFrom(expected) then
-      throw new ConstraintDeclarationException(
-        s"V106: ${ruleName(rule)} checks values of ${rule.valueClass.runtimeClass.getName}, but ${owner.fullName}.${property.name} is a ${property.runtimeClass.getName}"
-      )
+    valueClass.foreach { read =>
+      val declared = ConstraintValidator.boxed(read)
+      val expected = ConstraintValidator.boxed(rule.valueClass.runtimeClass)
+      if !expected.isAssignableFrom(declared) && !declared.isAssignableFrom(expected) then
+        val as = if read == property.runtimeClass then "" else s", read as ${read.getName}"
+        throw new ConstraintDeclarationException(
+          s"V106: ${ruleName(rule)} checks values of ${rule.valueClass.runtimeClass.getName}, but ${owner.fullName}.${property.name} is a ${property.runtimeClass.getName}$as"
+        )
+    }
 
   def isValid(value: Any, c: Satisfies, values: PropertyValues, context: ConstraintContext): Boolean =
     val rule = c.rule.asInstanceOf[PropertyRule[Any, Any]]
     if !ConstraintValidator.boxed(rule.valueClass.runtimeClass).isInstance(value) then
-      throw new ConstraintDeclarationException(s"${ruleName(rule)} checks values of ${rule.valueClass.runtimeClass.getName}, not ${value.getClass.getName}")
+      throw new ConstraintDeclarationException(s"V106: ${ruleName(rule)} checks values of ${rule.valueClass.runtimeClass.getName}, not ${value.getClass.getName}")
     rule.isValid(value, snapshot(values), context)
 
   override def isValidAbsent(c: Satisfies, values: PropertyValues, context: ConstraintContext): Boolean =

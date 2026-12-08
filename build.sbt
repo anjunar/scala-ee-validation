@@ -466,11 +466,13 @@ lazy val plugin = project
     ) ++ sys.props.get("sbt.ivy.home").map(home => "-Dsbt.ivy.home=" + home),
     scriptedBufferLog := false,
     // The plugin resolves the core for the platform of the project that enables it, and the check: both rows of the
-    // core and the check are published locally first, with the plugin itself.
+    // core and the check are published locally first, with the plugin itself; and -property's JVM row, which the test
+    // `holders` depends on (A-V2).
     scriptedDependencies := Def.uncached {
       val _ = (core.jvm(scalaV) / publishLocal).value
       val _ = (core.js(scalaV) / publishLocal).value
       val _ = (check / publishLocal).value
+      val _ = (property.jvm(scalaV) / publishLocal).value
       scriptedDependencies.value
     }
   )

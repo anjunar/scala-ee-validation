@@ -158,6 +158,13 @@ object ValueFormatter:
 trait ValueAccess:
   def get(target: AnyRef, property: MemberProperty[?, ?]): Any
 
+  /** The class of what `get` returns for `property` of `owner`, as far as it is known before any value exists: what the
+    * metadata compares a rule's value type with (V106, 5.3). By default the member's own class. An access that reads a
+    * member as something else returns that class, or `None` where it cannot tell; the check then waits for the values
+    * (`@Satisfies` checks each value's class, 9.3; A-V2).
+    */
+  def valueClass(owner: ClassDescriptor[?], property: MemberProperty[?, ?]): Option[Class[?]] = Some(property.runtimeClass)
+
 object ValueAccess:
   val Default: ValueAccess = (target: AnyRef, property: MemberProperty[?, ?]) =>
     property.asInstanceOf[MemberProperty[AnyRef, Any]].get(target)

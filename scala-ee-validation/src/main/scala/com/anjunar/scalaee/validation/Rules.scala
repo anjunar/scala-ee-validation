@@ -25,9 +25,13 @@ abstract class PropertyRule[T, V](using val ownerClass: ClassTag[T], val valueCl
   private val declared   = ArrayBuffer.empty[Dependency[T, ?]]
   private var sealedRule = false
 
-  /** Declares a dependency on the property that `selector` selects; checked by the compiler (5.4). */
-  protected inline def dependency[W](inline selector: T => W): Dependency[T, W] =
-    register[W](PropertyRef.name[T, W](selector))
+  /** Declares a dependency on the property that `selector` selects; checked by the compiler (5.4). Its type is what the
+    * rule is handed: the member's type, or for a holder of Scala EE Property what `PropertyValueAccess` reads it as
+    * (9.3): the value `W` of a `Property[W]` or `ReadOnlyProperty[W]`, a `Vector` of the elements of a list or set
+    * property, a `VectorMap` of a map property (A-V2). A rule on holders is validated through `PropertyValueAccess`.
+    */
+  protected transparent inline def dependency[W](inline selector: T => W): Dependency[T, ?] =
+    ${ PropertyRule.dependencyImpl[T, W]('this, 'selector) }
 
   protected final def register[W](name: String): Dependency[T, W] = synchronized {
     if sealedRule then
@@ -46,13 +50,51 @@ abstract class PropertyRule[T, V](using val ownerClass: ClassTag[T], val valueCl
   def isValid(value: V, in: Snapshot[T], context: ConstraintContext): Boolean
   def isValidAbsent(in: Snapshot[T], context: ConstraintContext): Boolean = true
 
+object PropertyRule:
+
+  /** The holder types of Scala EE Property by their full names, as its resolution engine recognises them (a closed
+    * table, Prop. 12.3), with the type arguments they take. Named, not referenced: the core does not depend on Property.
+    */
+  private val Scalars = Set("com.anjunar.scalaee.property.Property", "com.anjunar.scalaee.property.ReadOnlyProperty")
+  private val Sequences = Set(
+    "com.anjunar.scalaee.property.ListProperty",
+    "com.anjunar.scalaee.property.ReadOnlyListProperty",
+    "com.anjunar.scalaee.property.SetProperty",
+    "com.anjunar.scalaee.property.ReadOnlySetProperty"
+  )
+  private val Maps = Set("com.anjunar.scalaee.property.MapProperty", "com.anjunar.scalaee.property.ReadOnlyMapProperty")
+
+  /** The macro of `dependency`: public because a macro implementation must be reachable from every call site. */
+  def dependencyImpl[T: Type, W: Type](rule: Expr[PropertyRule[T, ?]], selector: Expr[T => W])(using
+      Quotes
+  ): Expr[Dependency[T, ?]] =
+    import quotes.reflect.*
+    val name = PropertyRef.selected[T, W](selector)
+    def bounded(t: TypeRepr): TypeRepr = t match
+      case TypeBounds(_, hi) => hi
+      case other             => other
+    def read(t: TypeRepr): TypeRepr = t.dealias match
+      case AnnotatedType(u, _) => read(u)
+      case AppliedType(tycon, args) =>
+        val holder = tycon.typeSymbol.fullName
+        if args.size == 1 && Scalars(holder) then bounded(args.head)
+        else if args.size == 1 && Sequences(holder) then TypeRepr.of[Vector].appliedTo(bounded(args.head))
+        else if args.size == 2 && Maps(holder) then TypeRepr.of[scala.collection.immutable.VectorMap].appliedTo(args.map(bounded))
+        else t
+      case _ => t
+    read(TypeRepr.of[W]).asType match
+      case '[u] => '{ $rule.register[u](${ Expr(name) }) }
+
 /** A compile-time checked property reference: `PropertyRef.name[Booking, LocalDate](_.start)` is the literal
   * `"start"`, and anything but the selection of a parameterless member of `T` is a compile error (5.4, E-V16).
   */
 object PropertyRef:
   inline def name[T, W](inline selector: T => W): String = ${ nameImpl[T, W]('selector) }
 
-  private def nameImpl[T: Type, W: Type](selector: Expr[T => W])(using Quotes): Expr[String] =
+  private def nameImpl[T: Type, W: Type](selector: Expr[T => W])(using Quotes): Expr[String] = Expr(selected[T, W](selector))
+
+  /** The name `selector` selects, or a compile error. */
+  private[validation] def selected[T: Type, W: Type](selector: Expr[T => W])(using Quotes): String =
     import quotes.reflect.*
     def member(body: Term, param: Symbol): Option[String] = body match
       case Inlined(_, Nil, inner) => member(inner, param)
@@ -66,6 +108,6 @@ object PropertyRef:
       case Block(List(DefDef(_, List(TermParamClause(List(p))), _, Some(body))), _: Closure) => member(body, p.symbol)
       case _                                                                                  => None
     lambda(selector.asTerm) match
-      case Some(n) => Expr(n)
+      case Some(n) => n
       case None =>
         report.errorAndAbort(s"expected the selection of a property of ${Type.show[T]}, such as _.start, but got ${selector.show}")

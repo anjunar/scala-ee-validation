@@ -2,10 +2,11 @@ package com.anjunar.scalaee.validation.property
 
 import com.anjunar.scalaee.property.{Observable, ReadOnlyListProperty, ReadOnlyMapProperty, ReadOnlyProperty, ReadOnlySetProperty}
 import com.anjunar.scalaee.property.resolution.{LogicalProperty, PropertyModel, PropertyResolver}
-import com.anjunar.scalaee.reflection.{Reflection, Property as MemberProperty}
+import com.anjunar.scalaee.reflection.{ClassDescriptor, Reflection, Type, Property as MemberProperty}
 import com.anjunar.scalaee.validation.spi.ValueAccess
 
 import java.util.concurrent.ConcurrentHashMap
+import scala.collection.immutable.VectorMap
 
 /** Reads a property through the Property Framework's logical model, so that constraints see values, not holders
   * (ARCHITECTURE.md 9.3):
@@ -41,9 +42,56 @@ final class PropertyValueAccess(val resolver: PropertyResolver) extends ValueAcc
       case Some(p) => PropertyValueAccess.read(p, target)
       case None    => ValueAccess.Default.get(target, property)
 
+  /** The class `get` reads `property` as, so that a rule on a holder is compared with its value (V106, A-V2): the value
+    * type's class of a scalar holder where the access can name it (a primitive, `String`, a Java box or a class
+    * Reflection describes; else `None`, and each value is checked), `Vector` for a list or set, `VectorMap` for a map,
+    * the member's own class for a plain member.
+    */
+  override def valueClass(owner: ClassDescriptor[?], property: MemberProperty[?, ?]): Option[Class[?]] =
+    val model = models.get(owner.runtimeClass) match
+      case null =>
+        val m     = Some(resolver.resolve(owner.asInstanceOf[ClassDescriptor[AnyRef]]).asInstanceOf[PropertyModel[AnyRef]])
+        val prior = models.putIfAbsent(owner.runtimeClass, m)
+        if prior != null then prior else m
+      case cached => cached
+    model.flatMap(_.property(property.name)) match
+      case Some(s: LogicalProperty.Scalar[?]) => PropertyValueAccess.erasedClass(s.valueType)
+      case Some(_: LogicalProperty.ListOf[?]) => Some(classOf[Vector[?]])
+      case Some(_: LogicalProperty.SetOf[?])  => Some(classOf[Vector[?]])
+      case Some(_: LogicalProperty.MapOf[?])  => Some(classOf[VectorMap[?, ?]])
+      case _                                  => ValueAccess.Default.valueClass(owner, property)
+
 object PropertyValueAccess:
   /** One instance with its own resolver, for applications that need no other. */
   lazy val default: PropertyValueAccess = new PropertyValueAccess(new PropertyResolver)
+
+  private val named: Map[String, Class[?]] = Map(
+    "scala/Int#"            -> classOf[Int],
+    "scala/Long#"           -> classOf[Long],
+    "scala/Double#"         -> classOf[Double],
+    "scala/Float#"          -> classOf[Float],
+    "scala/Short#"          -> classOf[Short],
+    "scala/Byte#"           -> classOf[Byte],
+    "scala/Char#"           -> classOf[Char],
+    "scala/Boolean#"        -> classOf[Boolean],
+    "java/lang/String#"     -> classOf[String],
+    "scala/Predef.String#"  -> classOf[String],
+    "java/lang/Integer#"    -> classOf[java.lang.Integer],
+    "java/lang/Long#"       -> classOf[java.lang.Long],
+    "java/lang/Double#"     -> classOf[java.lang.Double],
+    "java/lang/Float#"      -> classOf[java.lang.Float],
+    "java/lang/Short#"      -> classOf[java.lang.Short],
+    "java/lang/Byte#"       -> classOf[java.lang.Byte],
+    "java/lang/Character#"  -> classOf[java.lang.Character],
+    "java/lang/Boolean#"    -> classOf[java.lang.Boolean]
+  )
+
+  /** The class a value type erases to, where it can be named on every platform without loading classes by name. */
+  private[property] def erasedClass(t: Type): Option[Class[?]] = t match
+    case Type.Annotated(u, _)             => erasedClass(u)
+    case Type.Class(sym)                  => named.get(sym.value).orElse(Reflection.registry.bySymbol(sym).map(_.runtimeClass))
+    case Type.Applied(Type.Class(sym), _) => Reflection.registry.bySymbol(sym).map(_.runtimeClass)
+    case _                                => None
 
   private def raw(p: LogicalProperty[AnyRef], target: AnyRef): Any =
     p.member.asInstanceOf[MemberProperty[AnyRef, Any]].get(target)

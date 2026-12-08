@@ -127,7 +127,7 @@ object ValidatorFactory:
       this
 
     def build(): ValidatorFactory =
-      val metadata = new MetadataBuilder(registered, factory)
+      val metadata = new MetadataBuilder(registered, factory, access)
       val engine = new Engine(
         metadata,
         access,

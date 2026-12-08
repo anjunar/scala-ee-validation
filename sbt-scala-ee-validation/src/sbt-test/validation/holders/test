@@ -1,0 +1,10 @@
+# Holders read as their values: no error, no warning (A-V2).
+> app/validationCheck
+> expectClean app
+# The program validates through PropertyValueAccess and compares the violations; packaging runs the check first.
+> app/run
+> app/package
+
+# A rule on String declared on an Int property holder: V106, naming what the holder is read as.
+-> mismatch/validationCheck
+> expect mismatch error V106 read
