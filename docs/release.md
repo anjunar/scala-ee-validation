@@ -35,7 +35,10 @@ Portal, the Portal user token (`SONATYPE_CENTRAL_USERNAME` and `SONATYPE_CENTRAL
 ## 3. Before the release
 
 1. Reflection 1.0.0, Property 1.0.0 and CDI 1.0.0 on Maven Central, published by the owner with the rest of the family;
-   `propertyV` and `cdiV` in `build.sbt` set to `1.0.0` instead of the snapshots.
+   `propertyV` and `cdiV` in `build.sbt` set to `1.0.0` instead of the snapshots. Reflection's fix after its tag
+   (`0f3c37d`) is released as Reflection 1.0.1 together with 1.0.0 (decided by the owner on 2026-12-08); shortly before
+   the publication every member of the family moves to 1.0.1 at once, here Reflection's version in `build.sbt` and its
+   plug-in in `project/plugins.sbt`, so that no application mixes two Reflection releases.
 2. The README's checks green: the conformance suite on the JVM, on Node.js and as a native image, V4's and V5's suites on
    the JVM and on Node.js, `forbiddenApiScan`, `plugin/scripted`.
 3. `scripts/verify-compatibility.sh` green (against the last commit: "no released baseline yet").
