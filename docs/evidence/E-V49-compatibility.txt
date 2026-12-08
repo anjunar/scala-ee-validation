@@ -96,3 +96,18 @@ Findings:
   Scala.js, each naming the member.
 * The compatibility of a release is proven only from 1.0.1 on, against the tag v1.0.0 or the artifacts on Maven Central
   (`--use-published`).
+
+3. The checks of docs/release.md section 3 on the same build (commit 0922c89, whose build.sbt is fcecbbf's: the
+   generated TASTy files kept in the JARs, PluginInfo private), 2026-12-08:
+
+     sbt --server -batch "scalaEeValidationTests/run; scalaEeValidationTestsJS/run; scalaEeValidationPropertyTests/run;
+       scalaEeValidationPropertyTestsJS/run; scalaEeValidationCdiTests/run; scalaEeValidationCdiTestsJS/run;
+       forbiddenApiScan; writeClasspath"
+     native-image --exact-reachability-metadata -cp (Get-Content target\native-cp-tests.txt)
+       com.anjunar.scalaee.validation.tests.Conformance -o target\native\conformance   (PowerShell), then the image
+     sbt --server -batch "plugin/scripted"
+
+   Results: the conformance suite "summary 176 passed, 0 failed" on the JVM, on Node.js and as a native image, its check
+   and summary lines identical in the three; V4's suite "64 passed, 0 failed" and V5's "20 passed, 0 failed" on the JVM
+   and on Node.js; forbiddenApiScan "21 sources, 378 class files, 0 hits"; the plugin's scripted tests catalog,
+   diagnostics, es2018, hundred and wiring pass (the [error] lines in their log are the diagnostics the tests expect).
