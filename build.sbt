@@ -234,7 +234,7 @@ lazy val extras = projectMatrix
 // Phase V4: -property, the Property Framework's logical values and live validation (9.3). Consumes Scala EE Property
 // 1.0.0-SNAPSHOT from the local Ivy repository until the family is published together (docs/release.md).
 
-lazy val propertyV = "1.0.0-SNAPSHOT"
+lazy val propertyV = "1.0.0"
 
 lazy val property = projectMatrix
   .in(file("scala-ee-validation-property"))
@@ -268,7 +268,7 @@ lazy val propertyTests = projectMatrix
 // Phase V5: -cdi, Bean Validation's CDI integration with Scala EE CDI (9.4). Consumes Scala EE CDI 1.0.0-SNAPSHOT from
 // the local Ivy repository until the family is published together (docs/release.md).
 
-lazy val cdiV = "1.0.0-SNAPSHOT"
+lazy val cdiV = "1.0.0"
 
 lazy val cdi = projectMatrix
   .in(file("scala-ee-validation-cdi"))
@@ -408,7 +408,7 @@ lazy val sizeCore = projectMatrix
   * 2026-12-08 the family's 1.0.1 (the owner's decision: every member moves at once, docs/release.md section 3), its
   * snapshot until Reflection's release commit, which drops "-SNAPSHOT" here and in project/plugins.sbt.
   */
-lazy val reflectionV = "1.0.1-SNAPSHOT"
+lazy val reflectionV = "1.0.1"
 
 lazy val check = project
   .in(file("scala-ee-validation-check"))

@@ -2,7 +2,7 @@
 
 Scala EE Validation follows semantic versioning from 1.0.0 ([docs/compatibility.md](docs/compatibility.md)).
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-08)
 
 The first release, on Scala EE Reflection 1.0.1 (the release the whole family moves to), for the JVM, native images and Scala.js. What it contains is
 described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); the reports of phases V1 to V3 in `docs/v1` to `docs/v3`

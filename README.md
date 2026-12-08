@@ -31,13 +31,13 @@ ValidatorFactory.default.validator.validate(booking).all.map(v => v.path.render 
 
 **Phase V5, the CDI module, is built** (2026-12-05), and the design is at **architecture draft 0.15**. By the owner's decision it is part of 1.0.
 
-* **`scala-ee-validation-cdi`**, for the JVM and Scala.js, on Scala EE CDI 1.0.0-SNAPSHOT. `ValidationExtension` adds `Validator` and `ValidatorFactory` as `@ApplicationScoped` beans, unless the application produces its own. Validator classes named in `validatedByClass` are injected and destroyed with the factory. A `LocaleResolver`, `MessageCatalog` and the other SPIs are taken from beans, and a `ValidatorFactoryCustomizer` bean can set the rest.
+* **`scala-ee-validation-cdi`**, for the JVM and Scala.js, on Scala EE CDI 1.0.0. `ValidationExtension` adds `Validator` and `ValidatorFactory` as `@ApplicationScoped` beans, unless the application produces its own. Validator classes named in `validatedByClass` are injected and destroyed with the factory. A `LocaleResolver`, `MessageCatalog` and the other SPIs are taken from beans, and a `ValidatorFactoryCustomizer` bean can set the rest.
 * **Tested** in CDI's test kit: 20 checks pass on the JVM and on Node.js.
 * **Not here.** The JSON mapper's switch is that repository's work.
 
 **Phase V4, live validation for the Property Framework** (2026-12-05), was built on architecture draft 0.14. By the owner's decision it is part of 1.0, with V1 to V3.
 
-* **`scala-ee-validation-property`**, for the JVM and Scala.js, on Scala EE Property 1.0.0-SNAPSHOT. `PropertyValueAccess` reads properties through Property's logical model, so that `@NotBlank` on `val title: Property[String]` sees the `String`, and `@Size` and `@Each` on a `ListProperty` see its elements.
+* **`scala-ee-validation-property`**, for the JVM and Scala.js, on Scala EE Property 1.0.0. `PropertyValueAccess` reads properties through Property's logical model, so that `@NotBlank` on `val title: Property[String]` sees the `String`, and `@Size` and `@Each` on a `ListProperty` see its elements.
 * **`LiveValidation(form, validator)`** observes a form's holders and those of the objects `@Valid` reaches, and gives `violations(_.field)`, `messages(_.field)` and `isValid` as properties. A change re-runs the changed property's constraints and the cross-property constraints that depend on it, nothing else. `unobserved` lists plain `var`s and unstable holders; `revalidate()` covers them.
 * **A-V7 holds.** The suite `scala-ee-validation-property-tests` passes 54 checks on the JVM and on Node.js. After each of 400 random changes, single and batched, the live violations equal one `validate` call.
 * **Not here.** The adapters for `scalajs-ui`'s forms are that repository's work.
@@ -78,7 +78,7 @@ The proof of concept AP0 (section 16) came before V1. Its report is [`docs/ap0/r
 
 ## Building
 
-The build consumes Scala EE Reflection 1.0.1-SNAPSHOT (the family's move to Reflection 1.0.1, [`docs/release.md`](docs/release.md) section 3) from the local Ivy repository until the Scala EE family is published to Maven Central (`ap0/` and `spikes/` keep 0.1.0-SNAPSHOT, revision 13, which their evidence records). With sbt 2.1:
+The build consumes Scala EE Reflection 1.0.1, Property 1.0.0 and CDI 1.0.0 from Maven Central ([`docs/release.md`](docs/release.md) section 3) (`ap0/` and `spikes/` keep 0.1.0-SNAPSHOT, revision 13, which their evidence records). With sbt 2.1:
 
 * `sbt scalaEeValidationTests/run` and `sbt scalaEeValidationTestsJS/run`: the conformance suite on the JVM and on Node.js;
 * `sbt scalaEeValidationPropertyTests/run` and `sbt scalaEeValidationPropertyTestsJS/run`: V4's suite of live validation on the JVM and on Node.js;
