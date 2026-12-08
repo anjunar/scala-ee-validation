@@ -138,6 +138,30 @@ if (-not (Test-Path $bundleDir)) {
     throw "Bundle directory not found: $bundleDir"
 }
 
+# The modules with work derived from Hibernate Validator carry the Apache License and the notice in every binary and
+# source JAR (NOTICE.md; build.sbt, legalFiles; release audit F-AS14). A bundle without them is not uploaded.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$derived = @(Get-ChildItem -Path $bundleDir -Recurse -Filter *.jar |
+    Where-Object { $_.Name -match '^scala-ee-validation(-time|-extras)?_(sjs1_)?3-.*(?<!-javadoc)\.jar$' })
+if ($derived.Count -eq 0) {
+    throw "No JAR of the core, -time or -extras in $bundleDir."
+}
+foreach ($jar in $derived) {
+    $zip = [IO.Compression.ZipFile]::OpenRead($jar.FullName)
+    try {
+        $names = @($zip.Entries | ForEach-Object { $_.FullName })
+        foreach ($required in "META-INF/LICENSE-APACHE-2.0", "META-INF/NOTICE.md") {
+            if ($names -notcontains $required) {
+                throw "$($jar.Name) has no $required (build.sbt, legalFiles)."
+            }
+        }
+    }
+    finally {
+        $zip.Dispose()
+    }
+}
+Write-Host "Licence files present in $($derived.Count) JARs of the core, -time and -extras."
+
 if (Test-Path $bundleZip) {
     Remove-Item $bundleZip -Force
 }

@@ -28,4 +28,5 @@ record how each part was built and verified; V4 and V5 are described in its sect
   prints its digits on Scala.js as on the JVM.
 
 Parts of this release are derived from Hibernate Validator 9.1.4.Final under the Apache License 2.0; `NOTICE.md` lists
-them.
+them. The JARs of the core, `-time` and `-extras`, binary and source, carry `LICENSE`, `LICENSE-APACHE-2.0` and
+`NOTICE.md` in `META-INF`.

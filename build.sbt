@@ -159,6 +159,20 @@ lazy val keepGeneratedTasty: Seq[Setting[?]] = Seq(
   }
 )
 
+/** The licence files in the binary and the source JAR of a module that holds work derived from Hibernate Validator
+  * (NOTICE.md: the core, -time and -extras). The Apache License 2.0 asks that a copy of it and the notice go with every
+  * copy of such a work, in object and in source form (its section 4), so `META-INF` gets the project's MIT licence, the
+  * Apache License and the notice (release audit, F-AS14).
+  */
+lazy val legalFiles: Seq[Setting[?]] = Seq(Compile / packageBin, Compile / packageSrc).map { pkg =>
+  pkg / mappings ++= Def.uncached {
+    val c    = fileConverter.value
+    val base = (ThisBuild / baseDirectory).value
+    Seq("LICENSE", "LICENSE-APACHE-2.0", "NOTICE.md")
+      .map(n => (c.toVirtualFile((base / n).toPath): HashedVirtualFileRef, "META-INF/" + n))
+  }
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 // The core
 
@@ -174,6 +188,7 @@ lazy val core = projectMatrix
     catalog("scala-ee-validation", "com.anjunar.scalaee.validation.internal", "BuiltInMessages")
   )
   .settings(keepGeneratedTasty)
+  .settings(legalFiles)
   .jvmPlatform(scalaVersions = Seq(scalaV), settings = jvmCompatibility)
   .jsPlatform(scalaVersions = Seq(scalaV), settings = jsCompatibility)
 
@@ -195,6 +210,7 @@ lazy val time = projectMatrix
     catalogResource("com.anjunar.scalaee.validation.time.TimeMessages")
   )
   .settings(keepGeneratedTasty)
+  .settings(legalFiles)
   .jvmPlatform(scalaVersions = Seq(scalaV), settings = jvmCompatibility)
   .jsPlatform(scalaVersions = Seq(scalaV), settings = jsCompatibility :+ (libraryDependencies += scalaJavaTime))
 
@@ -210,6 +226,7 @@ lazy val extras = projectMatrix
     catalogResource("com.anjunar.scalaee.validation.extras.ExtrasMessages")
   )
   .settings(keepGeneratedTasty)
+  .settings(legalFiles)
   .jvmPlatform(scalaVersions = Seq(scalaV), settings = jvmCompatibility)
   .jsPlatform(scalaVersions = Seq(scalaV), settings = jsCompatibility)
 
