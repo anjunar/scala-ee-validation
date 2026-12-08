@@ -5,7 +5,8 @@ For the owner: the steps that publish a release to Maven Central. They follow Sc
 by itself, and nothing here runs without the owner's credentials and key. No session signs, uploads, tags or pushes.
 
 The owner's plan (2026-12-05): the Scala EE family is published to Maven Central **together, once every member is at
-1.0**. Until then Reflection 1.0.0, Property 1.0.0-SNAPSHOT and CDI 1.0.0-SNAPSHOT come from the local Ivy repository.
+1.0**. Until then Reflection 1.0.1-SNAPSHOT, Property 1.0.0-SNAPSHOT and CDI 1.0.0-SNAPSHOT come from the local Ivy
+repository.
 
 ## 1. What 1.0 contains
 
@@ -34,11 +35,14 @@ Portal, the Portal user token (`SONATYPE_CENTRAL_USERNAME` and `SONATYPE_CENTRAL
 
 ## 3. Before the release
 
-1. Reflection 1.0.0, Property 1.0.0 and CDI 1.0.0 on Maven Central, published by the owner with the rest of the family;
+1. Reflection 1.0.1, Property 1.0.0 and CDI 1.0.0 on Maven Central, published by the owner with the rest of the family;
    `propertyV` and `cdiV` in `build.sbt` set to `1.0.0` instead of the snapshots. Reflection's fix after its tag
-   (`0f3c37d`) is released as Reflection 1.0.1 together with 1.0.0 (decided by the owner on 2026-12-08); shortly before
-   the publication every member of the family moves to 1.0.1 at once, here Reflection's version in `build.sbt` and its
-   plug-in in `project/plugins.sbt`, so that no application mixes two Reflection releases.
+   (`0f3c37d`) is released as Reflection 1.0.1 together with 1.0.0 (decided by the owner on 2026-12-08), and every
+   member of the family moves to 1.0.1 at once, so that no application mixes two Reflection releases. **Done on
+   2026-12-08 against the snapshot:** `reflectionV` in `build.sbt` and the plug-in in `project/plugins.sbt` name
+   `1.0.1-SNAPSHOT` (Reflection `510ca35` in the local Ivy repository), the checks of item 2 passed on it against
+   Property and CDI republished on it, and `publishAllLocal` published the snapshot again. Left for the release: once
+   Reflection's release commit sets 1.0.1, both drop `-SNAPSHOT` (no other change).
 2. The README's checks green: the conformance suite on the JVM, on Node.js and as a native image, V4's and V5's suites on
    the JVM and on Node.js, `forbiddenApiScan`, `plugin/scripted`.
 3. `scripts/verify-compatibility.sh` green (against the last commit: "no released baseline yet").

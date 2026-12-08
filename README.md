@@ -78,7 +78,7 @@ The proof of concept AP0 (section 16) came before V1. Its report is [`docs/ap0/r
 
 ## Building
 
-The build consumes Scala EE Reflection 1.0.0 (the tag v1.0.0) from the local Ivy repository until the Scala EE family is published to Maven Central (`ap0/` and `spikes/` keep 0.1.0-SNAPSHOT, revision 13, which their evidence records). With sbt 2.1:
+The build consumes Scala EE Reflection 1.0.1-SNAPSHOT (the family's move to Reflection 1.0.1, [`docs/release.md`](docs/release.md) section 3) from the local Ivy repository until the Scala EE family is published to Maven Central (`ap0/` and `spikes/` keep 0.1.0-SNAPSHOT, revision 13, which their evidence records). With sbt 2.1:
 
 * `sbt scalaEeValidationTests/run` and `sbt scalaEeValidationTestsJS/run`: the conformance suite on the JVM and on Node.js;
 * `sbt scalaEeValidationPropertyTests/run` and `sbt scalaEeValidationPropertyTestsJS/run`: V4's suite of live validation on the JVM and on Node.js;

@@ -1,5 +1,5 @@
 # Continuous integration of the checks the README lists under "Building" (Windows and Linux).
-# Scala EE Validation consumes Scala EE Reflection 1.0.0, Scala EE Property and Scala EE CDI. On a developer's machine they
+# Scala EE Validation consumes Scala EE Reflection 1.0.1, Scala EE Property and Scala EE CDI. On a developer's machine they
 # come from the local Ivy repository; here only from Maven Central, where the owner publishes the family together once
 # every member is at 1.0 (docs/release.md, section 3). Until then, and until build.sbt names Property's and CDI's 1.0.0
 # instead of their snapshots, the jobs fail at dependency resolution, as Scala EE CDI's do.

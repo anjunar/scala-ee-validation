@@ -387,8 +387,11 @@ lazy val sizeCore = projectMatrix
 // ---------------------------------------------------------------------------------------------------------------------
 // Phase V2: the build check and the sbt plugin (13.1, 13.2)
 
-/** The version of Scala EE Reflection this build consumes: its plugin (project/plugins.sbt) and its artifacts. */
-lazy val reflectionV = "1.0.0"
+/** The version of Scala EE Reflection this build consumes: its plugin (project/plugins.sbt) and its artifacts. Since
+  * 2026-12-08 the family's 1.0.1 (the owner's decision: every member moves at once, docs/release.md section 3), its
+  * snapshot until Reflection's release commit, which drops "-SNAPSHOT" here and in project/plugins.sbt.
+  */
+lazy val reflectionV = "1.0.1-SNAPSHOT"
 
 lazy val check = project
   .in(file("scala-ee-validation-check"))
