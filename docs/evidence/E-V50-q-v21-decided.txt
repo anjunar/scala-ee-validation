@@ -1,0 +1,36 @@
+E-V50: Q-V21 (Property's Q-P54) decided by the owner, 2026-12-08 (ARCHITECTURE.md draft 0.18; 15.3, 15.4, 17.1).
+Kind: record.
+
+Property's Q-P54 asked whether validation should adopt Property's canonical paths: name the dependencies of
+cross-property constraints by `PropertyPath` and build the `Path` of a violation as a canonical path with the
+instance's indices and keys. In validation's core that means admitting `scala-ee-property-path` (which depends on
+Reflection's api only) under ADR-V08 and exempting its package, `com.anjunar.scalaee.property.path`, from the scan
+for `com.anjunar.scalaee.property`. Validation received the request on 2026-12-05 and noted it as a question for its
+owner, Q-V21 (`docs/siblings/2026-12-05.md`, section 2).
+
+On 2026-12-08 two lists of decisions reached the owner, each with recommendations: the ORM's thread recommended that
+the ORM and validation adopt `PropertyPath`; the thread that brought Property, Validation, CDI, UI and Reflection to 1.0
+recommended "not in Validation 1.0, because it changes its path model and its dependency rule". He answered both "as
+recommended". That thread put the conflict to him, in German:
+
+    Meine Empfehlung bleibt: Das ORM übernimmt `PropertyPath` jetzt. Validation 1.0 bleibt, wie sie ist, und bekommt
+    `PropertyPath` in 1.1 als Ergänzung ohne Bruch.
+
+("My recommendation stands: the ORM adopts `PropertyPath` now. Validation 1.0 stays as it is and gets `PropertyPath`
+in 1.1, as an addition without a break.")
+
+He answered in the project chat, verbatim (the rest of the sentence concerns budgets of another member):
+
+    Alles wie empfohlen, aber die Budgets dürfen ruhig höher sein, es ist schon klein genug
+
+The project's coordinator recorded it the same way: decided as recommended. Property records the same decision as
+its E-P78.
+
+Decision
+--------
+
+* Validation 1.0 stays as it is: its API, its `Path`, its selector macro and ADR-V08 unchanged; nothing in this
+  repository changes for 1.0.
+* Validation 1.1 adopts `PropertyPath`, as an addition without a break: dependencies and the `Path` of a violation in
+  terms of canonical paths, beside what 1.0 offers. Then the core admits the path artifact under ADR-V08. The design is
+  1.1's and is checked by MiMa and TASTy-MiMa against 1.0 (17.1).
