@@ -87,6 +87,79 @@ def catalogResource(objectName: String) = Seq(
 lazy val notPublished = Seq(publish / skip := true)
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Compatibility (docs/compatibility.md)
+//
+// From 1.0.0 on, every release stays binary (MiMa) and TASTy (TASTy-MiMa) compatible with each published version of
+// project/compatibility-baselines.txt until a major release, as in Scala EE Reflection and Scala EE CDI. Until 1.0.0 is
+// published, scripts/verify-compatibility.sh publishes the baseline from a commit into a scratch Ivy home. Checked are the
+// libraries an application compiles against, the core, -time, -extras, -property and -cdi (the JVM rows with both tools,
+// the Scala.js rows with TASTy-MiMa), and the plugin. The check is not API: the plugin runs the check of its own release.
+
+def compatibilityBaselines(root: File): Seq[String] =
+  IO.readLines(root / "project" / "compatibility-baselines.txt").map(_.trim).filter(l => l.nonEmpty && !l.startsWith("#"))
+
+// Not API, so the checks leave it out:
+// * the code Reflection generates into a described module, its metadata classes (`C$$Reflection`) and its module class
+//   (`com.anjunar.scalaee.reflection.generated.<module>.Module`): Reflection's ABI, not this build's API (its 5.4, ABI 4);
+// * the internal packages of the core, -time and -extras (11.1). Their classes are public in the class files and the
+//   TASTy; `private[validation]` members (the engine, `ValidatorImpl`) are private to the artifacts for TASTy-MiMa, and
+//   MiMa reads their Scala visibility. -property and the check call the core's engine, which neither tool can hold to a
+//   promise across artifacts: the artifacts of one release go together (docs/compatibility.md).
+val notApi = Seq(
+  "*$$Reflection*",
+  "com.anjunar.scalaee.reflection.generated.*",
+  "com.anjunar.scalaee.validation.internal.*",
+  "com.anjunar.scalaee.validation.time.internal.*",
+  "com.anjunar.scalaee.validation.extras.internal.*"
+)
+
+/** MiMa and TASTy-MiMa of a JVM row or the plugin against every baseline; `artifact` names the published module. */
+def compatibilitySettings(artifact: (String, String) => String): Seq[Setting[?]] = TastyMima.settings ++ Seq(
+  mimaPreviousArtifacts := compatibilityBaselines((ThisBuild / baseDirectory).value)
+    .map(v => organization.value % artifact(moduleName.value, scalaBinaryVersion.value) % v).toSet,
+  // MiMa compares the JAR, what is published, as TASTy-MiMa does: Reflection's pass writes its generated classes into a
+  // class directory of its own, which MiMa's default, `Compile / classDirectory`, does not hold (Scala EE CDI's E-C52).
+  mimaCurrentClassfiles := Def.uncached(fileConverter.value.toPath((Compile / packageBin).value).toFile),
+  mimaBinaryIssueFilters ++= notApi.map(com.typesafe.tools.mima.core.ProblemFilters.exclude[com.typesafe.tools.mima.core.Problem](_)),
+  TastyMima.tastyMiMaPreviousArtifacts := compatibilityBaselines((ThisBuild / baseDirectory).value)
+    .map(v => organization.value % artifact(moduleName.value, scalaBinaryVersion.value) % v).toSet,
+  TastyMima.tastyMiMaProblemFilters          := notApi,
+  TastyMima.tastyMiMaArtifactPrivatePackages := Seq("com.anjunar.scalaee.validation")
+)
+
+/** TASTy-MiMa of a Scala.js row: the TASTy of the published `<name>_sjs1_3`. MiMa runs on the JVM rows, whose class files
+  * come from the same shared sources.
+  */
+lazy val jsCompatibility: Seq[Setting[?]] = TastyMima.settings ++ Seq(
+  TastyMima.tastyMiMaPreviousArtifacts := compatibilityBaselines((ThisBuild / baseDirectory).value)
+    .map(v => organization.value % (moduleName.value + "_sjs1_" + scalaBinaryVersion.value) % v).toSet,
+  TastyMima.tastyMiMaProblemFilters          := notApi,
+  TastyMima.tastyMiMaArtifactPrivatePackages := Seq("com.anjunar.scalaee.validation")
+)
+
+lazy val jvmCompatibility = compatibilitySettings((name, binary) => name + "_" + binary)
+
+/** The TASTy files of Reflection's generated metadata classes kept in the JAR of a described library, as Scala EE CDI
+  * keeps them (its RR-35). Reflection's plugin leaves them out (its Q-18), but the generated class files keep their TASTy
+  * attribute, and MiMa, which reads the TASTy a class file names, fails on a JAR without it. The libraries describe only
+  * their constraint and meta-annotation classes (`reflectionScope := Annotated`), so the files are small, and nothing of
+  * them reaches a native image or a Scala.js bundle.
+  */
+lazy val keepGeneratedTasty: Seq[Setting[?]] = Seq(
+  Compile / packageBin / mappings := Def.uncached {
+    val c     = fileConverter.value
+    val kept  = (Compile / packageBin / mappings).value
+    val paths = kept.map(_._2).toSet
+    val tasty = kept.collect {
+      case (file, path) if path.endsWith("$$Reflection.class") =>
+        val cls = c.toPath(file)
+        (cls.resolveSibling(cls.getFileName.toString.stripSuffix(".class") + ".tasty"), path.stripSuffix(".class") + ".tasty")
+    }.collect { case (file, path) if java.nio.file.Files.exists(file) && !paths(path) => (c.toVirtualFile(file): HashedVirtualFileRef, path) }
+    kept ++ tasty
+  }
+)
+
+// ---------------------------------------------------------------------------------------------------------------------
 // The core
 
 lazy val core = projectMatrix
@@ -100,8 +173,9 @@ lazy val core = projectMatrix
     reflectionScope := ReflectionScope.Annotated,
     catalog("scala-ee-validation", "com.anjunar.scalaee.validation.internal", "BuiltInMessages")
   )
-  .jvmPlatform(scalaVersions = Seq(scalaV))
-  .jsPlatform(scalaVersions = Seq(scalaV))
+  .settings(keepGeneratedTasty)
+  .jvmPlatform(scalaVersions = Seq(scalaV), settings = jvmCompatibility)
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = jsCompatibility)
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Phase V3: -time and -extras (11.1)
@@ -120,8 +194,9 @@ lazy val time = projectMatrix
     catalog("scala-ee-validation-time", "com.anjunar.scalaee.validation.time", "TimeMessages"),
     catalogResource("com.anjunar.scalaee.validation.time.TimeMessages")
   )
-  .jvmPlatform(scalaVersions = Seq(scalaV))
-  .jsPlatform(scalaVersions = Seq(scalaV), settings = Seq(libraryDependencies += scalaJavaTime))
+  .settings(keepGeneratedTasty)
+  .jvmPlatform(scalaVersions = Seq(scalaV), settings = jvmCompatibility)
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = jsCompatibility :+ (libraryDependencies += scalaJavaTime))
 
 lazy val extras = projectMatrix
   .in(file("scala-ee-validation-extras"))
@@ -134,8 +209,9 @@ lazy val extras = projectMatrix
     catalog("scala-ee-validation-extras", "com.anjunar.scalaee.validation.extras", "ExtrasMessages"),
     catalogResource("com.anjunar.scalaee.validation.extras.ExtrasMessages")
   )
-  .jvmPlatform(scalaVersions = Seq(scalaV))
-  .jsPlatform(scalaVersions = Seq(scalaV))
+  .settings(keepGeneratedTasty)
+  .jvmPlatform(scalaVersions = Seq(scalaV), settings = jvmCompatibility)
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = jsCompatibility)
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Phase V4: -property, the Property Framework's logical values and live validation (9.3). Consumes Scala EE Property
@@ -154,8 +230,8 @@ lazy val property = projectMatrix
       "com.anjunar" %% "scala-ee-property-resolution" % propertyV
     )
   )
-  .jvmPlatform(scalaVersions = Seq(scalaV))
-  .jsPlatform(scalaVersions = Seq(scalaV))
+  .jvmPlatform(scalaVersions = Seq(scalaV), settings = jvmCompatibility)
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = jsCompatibility)
 
 /** V4's suite: one main program, run on the JVM and on Node.js (A-V7). Not published. */
 lazy val propertyTests = projectMatrix
@@ -193,8 +269,9 @@ lazy val cdi = projectMatrix
       Seq("com.anjunar.scalaee.validation.Validator")
     )
   )
-  .jvmPlatform(scalaVersions = Seq(scalaV))
-  .jsPlatform(scalaVersions = Seq(scalaV))
+  .settings(keepGeneratedTasty)
+  .jvmPlatform(scalaVersions = Seq(scalaV), settings = jvmCompatibility)
+  .jsPlatform(scalaVersions = Seq(scalaV), settings = jsCompatibility)
 
 /** V5's suite: one main program in CDI's test kit, run on the JVM and on Node.js. Not published. */
 lazy val cdiTests = projectMatrix
@@ -336,18 +413,24 @@ lazy val plugin = project
     // The Scala version of sbt 2.1's metabuild.
     scalaVersion := scalaV,
     addSbtPlugin("com.anjunar" % "sbt-scala-ee-reflection" % reflectionV),
+    // MiMa and TASTy-MiMa of the plugin (docs/compatibility.md), as Scala EE Reflection and Scala EE CDI check theirs: the
+    // artifact is `<name>_sbt2_3`, and its POM leaves sbt out, so the previous plugin's class path gets the current one.
+    compatibilitySettings((name, _) => name + "_sbt2_3"),
+    TastyMima.tastyMiMaPreviousWithProvided := true,
     // The catalog generator, which the metabuild of this repository compiles as well (project/build.sbt).
     Compile / unmanagedSourceDirectories += baseDirectory.value / "src" / "main" / "generator",
     Compile / sourceGenerators += Def.task {
       val file = (Compile / sourceManaged).value / "PluginInfo.scala"
+      // Typed as `String`, not as constants, and private to the plugin, so that a new version changes no type the
+      // compatibility checks see (Scala EE CDI's E-C52).
       IO.write(
         file,
         s"""package com.anjunar.scalaee.validation.sbt
            |
            |/** Generated by the build: the organisation and version in which the plugin resolves the core and the check. */
-           |object PluginInfo:
-           |  final val organization = "${organization.value}"
-           |  final val version = "${version.value}"
+           |private[sbt] object PluginInfo:
+           |  val organization: String = "${organization.value}"
+           |  val version: String = "${version.value}"
            |""".stripMargin
       )
       Seq(file)

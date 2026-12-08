@@ -6,3 +6,7 @@ addSbtPlugin("org.scala-js" % "sbt-scalajs"             % "1.23.0")
 // Signing for Maven Central (docs/release.md), as in Scala EE Reflection. The keys stay with the owner; nothing in this
 // build signs or publishes on its own.
 addSbtPlugin("com.github.sbt" % "sbt-pgp" % "2.4.0")
+// The compatibility checks from 1.0 on (docs/compatibility.md), as in Scala EE Reflection and Scala EE CDI: MiMa's plugin,
+// and TASTy-MiMa through its interface (project/TastyMima.scala; sbt-tasty-mima exists for sbt 1 only).
+addSbtPlugin("com.typesafe" % "sbt-mima-plugin" % "1.2.1")
+libraryDependencies += "ch.epfl.scala" % "tasty-mima-interface" % "1.4.1"

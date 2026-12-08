@@ -1,0 +1,138 @@
+# Continuous integration of the checks the README lists under "Building" (Windows and Linux).
+# Scala EE Validation consumes Scala EE Reflection 1.0.0, Scala EE Property and Scala EE CDI. On a developer's machine they
+# come from the local Ivy repository; here only from Maven Central, where the owner publishes the family together once
+# every member is at 1.0 (docs/release.md, section 3). Until then, and until build.sbt names Property's and CDI's 1.0.0
+# instead of their snapshots, the jobs fail at dependency resolution, as Scala EE CDI's do.
+#
+# Toolchain as in Scala EE Reflection's and Scala EE CDI's CI: GraalVM for JDK 25 with native-image, sbt 2.1.2, one-shot
+# `sbt --server -batch` invocations, Node.js of the runner image for the Scala.js rows; action versions as theirs
+# (checkout v7, setup-graalvm v1, setup-sbt v1, upload-artifact v7).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Suites, scan, scripted tests, native image (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    env:
+      SBT_OPTS: -Xmx4g -Xss4M
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out Scala EE Validation
+        uses: actions/checkout@v7
+        with:
+          path: scala-ee-validation
+
+      - name: GraalVM for JDK 25 with native-image
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '25'
+          distribution: 'graalvm'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: 'sbt'
+
+      - name: sbt launcher
+        uses: sbt/setup-sbt@v1
+        with:
+          sbt-runner-version: 2.1.2
+          disk-cache: false
+
+      - name: Native toolchain (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y build-essential zlib1g-dev
+
+      - name: Toolchain versions
+        run: |
+          java -version
+          node --version
+          if [ "$RUNNER_OS" = "Windows" ]; then native-image.cmd --version; else native-image --version; fi
+
+      # Each suite throws when a check fails, so its run fails the step (17.2). The plugin's scripted tests publish the
+      # core, the check and the plugin into the runner's local Ivy repository first.
+      - name: Conformance suite, V4's and V5's suites (JVM and Node.js), the forbidden-API scan, the plugin's scripted tests
+        working-directory: scala-ee-validation
+        run: |
+          mkdir -p target/ci
+          sbt --server -batch "scalaEeValidationTests/run; scalaEeValidationTestsJS/run; scalaEeValidationPropertyTests/run; scalaEeValidationPropertyTestsJS/run; scalaEeValidationCdiTests/run; scalaEeValidationCdiTestsJS/run; forbiddenApiScan; writeClasspath; plugin/scripted" 2>&1 | tee target/ci/sbt.txt
+          exit "${PIPESTATUS[0]}"
+
+      # The conformance suite as a native image, closed world and without reachability metadata (10.2, 17.2).
+      - name: Conformance suite as a native image
+        working-directory: scala-ee-validation
+        run: |
+          mkdir -p target/native
+          if [ "$RUNNER_OS" = "Windows" ]; then ni=native-image.cmd; exe=target/native/conformance.exe; else ni=native-image; exe=target/native/conformance; fi
+          $ni --exact-reachability-metadata -cp "$(cat target/native-cp-tests.txt)" com.anjunar.scalaee.validation.tests.Conformance -o target/native/conformance 2>&1 | tee target/ci/native-build.txt
+          "$exe" 2>&1 | tee target/ci/suite-native.txt
+          exit "${PIPESTATUS[0]}"
+
+      - name: Logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: checks-${{ matrix.os }}
+          path: scala-ee-validation/target/ci/
+          if-no-files-found: ignore
+
+  # MiMa and TASTy-MiMa of the core, -time, -extras, -property, -cdi and the plugin against the baselines of
+  # project/compatibility-baselines.txt (docs/compatibility.md). Until 1.0.0 is tagged the baseline is the last commit
+  # ("no released baseline yet"), afterwards the tag v1.0.0, so the checkout needs the history and the tags. Linux only,
+  # since the check compares artifacts, not platforms.
+  compatibility:
+    name: Compatibility (MiMa, TASTy-MiMa)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SBT_OPTS: -Xmx4g -Xss4M
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out Scala EE Validation
+        uses: actions/checkout@v7
+        with:
+          path: scala-ee-validation
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: GraalVM for JDK 25
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '25'
+          distribution: 'graalvm'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: 'sbt'
+
+      - name: sbt launcher
+        uses: sbt/setup-sbt@v1
+        with:
+          sbt-runner-version: 2.1.2
+          disk-cache: false
+
+      - name: MiMa and TASTy-MiMa against the baselines
+        working-directory: scala-ee-validation
+        run: scripts/verify-compatibility.sh
+
+      - name: Logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: compatibility
+          path: |
+            scala-ee-validation/target/compatibility/*.txt
+            scala-ee-validation/target/compatibility/*.log
+          if-no-files-found: ignore

@@ -1,0 +1,41 @@
+E-V48: XR-V1 (ARCHITECTURE.md 15.4), constraints on a case class's constructor parameters that hold properties,
+2026-12-08.
+
+Setup: Windows 11, Oracle GraalVM 25.3.4.1 (JDK 25.0.4.1), sbt 2.1.2, Scala 3.9.0, Scala.js 1.23.0, Node.js 26.4.0;
+Scala EE Reflection 1.0.0 and Scala EE Property 1.0.0-SNAPSHOT from the local Ivy repository. V4's suite
+(scala-ee-validation-property-tests) with the new form `SignupForm` (Forms.scala):
+
+  final case class SignupForm(
+      @NotBlank name: Property[String],
+      @Min(18) age: Property[Int],
+      @GreaterThan("age") retirement: Property[Int]
+  )
+
+and the checks `parameters/*` of LiveSuite.constructorParameters: one `validate` call on
+SignupForm(Property(""), Property(16), Property(10)), then live validation through three changes.
+
+Commands (PowerShell, repository root):
+  sbt --server -batch "scalaEeValidationPropertyTests/run"
+  sbt --server -batch "scalaEeValidationPropertyTestsJS/run"
+
+Output: the suite's lines (check and summary lines) are identical on the JVM and on Node.js (cmp); the new ones:
+
+check ok parameters/validate
+check ok parameters/cross-property-skipped
+check ok parameters/initial
+check ok parameters/name
+check ok parameters/name-field
+check ok parameters/age
+check ok parameters/cross-property
+check ok parameters/retirement
+check ok parameters/valid
+summary: 64 passed, 0 failed
+
+Findings:
+* The constraints declared on the constructor parameters reach the properties the engine validates, and the values
+  are read through the holders (`PropertyValueAccess`, Scala EE Property's logical properties): `validate` finds
+  @NotBlank on `name` and @Min on `age`, and reports @GreaterThan("age") on `retirement` as skipped while `age`
+  violates @Min (5.6), not as missing.
+* Live validation agrees with one `validate` call after each change (A-V7), and the cross-property constraint of a
+  parameter is re-run when the property it reads changes (`parameters/cross-property`).
+* XR-V1's assumption [A] of 15.4 holds; nothing is asked of Scala EE Property.

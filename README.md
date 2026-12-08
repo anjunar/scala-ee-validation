@@ -88,6 +88,7 @@ The build consumes Scala EE Reflection 1.0.0 (the tag v1.0.0) from the local Ivy
 * `sbt bench/run`: the benchmark against Hibernate Validator;
 * `sbt plugin/scripted`: the scripted tests of the sbt plugin (phase V2). They publish the core (JVM and Scala.js), the check and the plugin to the local Ivy repository first, and need Node.js for the cross-built test;
 * `sbt regexGate/run` and `sbt regexOracleJS/run`: the oracle of V111, the check's verdicts on its patterns against Scala.js's own (`docs/v2/tools/regex-oracle.py`).
+* `scripts/verify-compatibility.sh` (Git Bash): MiMa and TASTy-MiMa of the libraries and the plugin against the baselines of `project/compatibility-baselines.txt` ([`docs/compatibility.md`](docs/compatibility.md)); CI (`.github/workflows/ci.yml`) runs it and the checks above.
 
 The native image and the size measurements are described in [`docs/v1/evidence/README.md`](docs/v1/evidence/README.md), and V3's runs in [`docs/v3/evidence/README.md`](docs/v3/evidence/README.md).
 

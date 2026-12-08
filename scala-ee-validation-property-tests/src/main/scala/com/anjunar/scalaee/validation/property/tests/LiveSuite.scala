@@ -51,6 +51,7 @@ object LiveSuite:
     booking()
     customer()
     unobservable()
+    constructorParameters()
     randomized()
     println(s"summary: $passed passed, ${failed.size} failed")
     if failed.nonEmpty then
@@ -198,6 +199,33 @@ object LiveSuite:
     agrees("unobserved/revalidate", live)
     form.fine.set("")
     agrees("unobserved/stable-observed", live)
+    live.close()
+
+  /** XR-V1 (15.4): the constraints of constructor parameters that hold properties reach their logical properties, for
+    * `validate` and for live validation alike.
+    */
+  private def constructorParameters(): Unit =
+    val form  = SignupForm(Property(""), Property(16), Property(10))
+    val first = validator.validate(form)
+    val found = first.all.map(v => s"${v.path.render} @${v.constraint.name}").toSet
+    check("parameters/validate")(found == Set("name @NotBlank", "age @Min"), found.toString)
+    // @GreaterThan("age") is skipped while age violates @Min (5.6): it is found, and not evaluated.
+    val skipped = first.skipped.map(s => s"${s.path.render} @${s.constraint.name}")
+    check("parameters/cross-property-skipped")(skipped == Vector("retirement @GreaterThan"), skipped.toString)
+    val live = LiveValidation(form, validator)
+    agrees("parameters/initial", live)
+    form.name.set("Ann")
+    agrees("parameters/name", live)
+    check("parameters/name-field")(live.violations(_.name).snapshot.isEmpty, live.violations(_.name).snapshot.toString)
+    form.age.set(70)
+    agrees("parameters/age", live)
+    check("parameters/cross-property")(
+      live.violations(_.retirement).snapshot.map(_.constraint.name) == Vector("GreaterThan"),
+      live.violations(_.retirement).snapshot.toString
+    )
+    form.retirement.set(75)
+    agrees("parameters/retirement", live)
+    check("parameters/valid")(live.isValid.get)
     live.close()
 
   /** A-V7: random changes, single and batched, against one `validate` call after each. */

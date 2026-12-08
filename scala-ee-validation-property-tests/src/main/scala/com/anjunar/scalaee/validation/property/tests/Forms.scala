@@ -54,3 +54,12 @@ final class Unobservable:
 
 /** A plain object (no holders) for the value access alone. */
 final case class Plain(@NotBlank name: String, @Size(max = 1) items: List[Int])
+
+/** XR-V1 (ARCHITECTURE.md 15.4): constraints declared on a case class's constructor parameters that hold properties,
+  * a cross-property constraint among them.
+  */
+final case class SignupForm(
+    @NotBlank name: Property[String],
+    @Min(18) age: Property[Int],
+    @GreaterThan("age") retirement: Property[Int]
+)

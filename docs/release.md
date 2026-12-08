@@ -25,6 +25,8 @@ Scala.js, `scala-ee-validation-check` and `sbt-scala-ee-validation` | `published
 | Signing: `sbt-pgp` 2.4.0 with the GnuPG of `GPG_COMMAND`, else `C:/Program Files/GnuPG/bin/gpg.exe`, else `gpg` | `project/plugins.sbt`, `build.sbt` |
 | Staging: `publishTo` is sbt's `localStaging` (`target/sona-staging`) for releases, Central's snapshot repository for snapshots | `build.sbt` |
 | The upload: zips `target/sona-staging`, uploads it to the Central Portal API, waits for its state; refuses snapshots and a checkout other than the clean tag `v<version>` | `scripts/publish-central.ps1`, ported from Reflection |
+| The compatibility baselines (1.0.0) and their check, MiMa and TASTy-MiMa of the libraries and the plugin; a CI job (2026-12-08) | `project/compatibility-baselines.txt`, `scripts/verify-compatibility.sh`, [compatibility.md](compatibility.md) |
+| CI on Linux and Windows: the suites, the scan, the scripted tests, the native image; it resolves the siblings from Maven Central only, so it passes once the family is published (section 3) | `.github/workflows/ci.yml` |
 
 What the owner already has for Reflection serves here as well: the verified namespace `com.anjunar` in the Central
 Portal, the Portal user token (`SONATYPE_CENTRAL_USERNAME` and `SONATYPE_CENTRAL_PASSWORD`, or
@@ -36,13 +38,15 @@ Portal, the Portal user token (`SONATYPE_CENTRAL_USERNAME` and `SONATYPE_CENTRAL
    `propertyV` and `cdiV` in `build.sbt` set to `1.0.0` instead of the snapshots.
 2. The README's checks green: the conformance suite on the JVM, on Node.js and as a native image, V4's and V5's suites on
    the JVM and on Node.js, `forbiddenApiScan`, `plugin/scripted`.
+3. `scripts/verify-compatibility.sh` green (against the last commit: "no released baseline yet").
 
 ## 4. Releasing 1.0.0
 
 **The release commit**, on `master`, when the owner asks for it:
 
 1. `version.sbt`: `ThisBuild / version := "1.0.0"`; `CHANGELOG.md`'s heading `1.0.0` with the date.
-2. Commit as "Release 1.0.0" and tag that commit `v1.0.0` (annotated).
+2. Commit as "Release 1.0.0" and tag that commit `v1.0.0` (annotated). From then on the compatibility check builds its
+   baseline from this tag.
 3. The next commit sets `version.sbt` to the next snapshot (`1.0.1-SNAPSHOT` or `1.1.0-SNAPSHOT`).
 
 **Publishing** (the owner), from PowerShell and a clean checkout of the tag:
@@ -64,3 +68,12 @@ pwsh -File scripts/publish-central.ps1 -SkipPublishSigned -PublishingType USER_M
 
 and publish the deployment in the Portal's web interface. Central may stay in PUBLISHING longer than the script polls;
 a timeout is not a failed release, so check the deployment's state and never upload twice.
+
+## 5. Later releases
+
+* Patch or minor: the same steps; `scripts/verify-compatibility.sh` must pass against every baseline, or the release is
+  a major one ([compatibility.md](compatibility.md)). Once published, its version is added to
+  `project/compatibility-baselines.txt`.
+* Major: the list in `project/compatibility-baselines.txt` is replaced with the new major's first release once it is
+  published.
+* `CHANGELOG.md` gets a section per release before the tag.
