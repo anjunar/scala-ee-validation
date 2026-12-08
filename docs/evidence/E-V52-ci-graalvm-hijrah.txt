@@ -1,0 +1,79 @@
+E-V52: the first CI runs after the release read; HijrahDate in a native image needs a GraalVM that initialises
+HijrahChronology at build time, 2026-12-08 (ARCHITECTURE.md draft 0.22; 10.2).
+Kind: CI runs read through `gh run view --log` (no artifact downloaded), GraalVM's sources read on GitHub, and a local
+native build of the suite on master at afa06ba.
+
+1. The runs
+-----------
+
+  Run          Ref      Native suite (Linux, Windows)   Other jobs and steps
+  48077802327  v1.0.0   failed, both                     compatibility, the JVM and Node.js suites, the scan and the
+  48077801687  master   failed, both                     plugin's scripted tests passed
+  48077800049  1.0.x    failed, both
+  48058908057  master   (not reached)                    failed earlier: Reflection 1.0.1-SNAPSHOT not on Maven Central,
+                                                         before the move to the release (0bef398)
+
+Every native suite printed its checks up to `check ok x2-golden`, then (Linux, run 48077802327; Windows alike):
+
+  Exception in thread "main" java.lang.ExceptionInInitializerError
+    at java.base@25.0.4/java.time.chrono.HijrahDate.from(HijrahDate.java:257)
+    at com.anjunar.scalaee.validation.tests.V3Corpus$.entity(V3Corpus.scala:283)
+    ...
+    at com.anjunar.scalaee.validation.tests.Conformance$.main(Conformance.scala:353)
+  Caused by: java.lang.NullPointerException
+    at java.base@25.0.4/java.util.Objects.requireNonNull(Objects.java:220)
+    at java.base@25.0.4/sun.nio.fs.UnixFileSystem.getPath(UnixFileSystem.java:257)
+    at java.base@25.0.4/java.nio.file.Path.of(Path.java:148)
+    at java.base@25.0.4/java.time.chrono.HijrahChronology.<clinit>(HijrahChronology.java:291)
+
+The runner's GraalVM (setup-graalvm with java-version '25', distribution 'graalvm'):
+  Oracle GraalVM 25.0.4+7.1 (build 25.0.4+7-LTS-jvmci-b01), the 25.0 line.
+This repository's local toolchain:
+  Oracle GraalVM 25.3.4.1+1.1 (build 25.0.4.1+1-LTS-jvmci-25.3-b22), the innovation release 25.3.
+
+2. The cause
+------------
+
+JDK 25's HijrahChronology.<clinit> (openjdk/jdk25u, HijrahChronology.java:291):
+  CONF_PATH = Path.of(StaticProperty.javaHome(), "conf", "chronology");
+In a native image java.home is null at run time, so a run-time initialisation of the class throws.
+
+GraalVM (oracle/graal):
+  * substratevm/.../jdk/HijrahChronologyFeature.java initialises every HijrahChronology in the image heap at build time
+    and deletes CONF_PATH, registerCustomChrono, loadCalendarData and readConfigProperties; JDKInitializationFeature
+    marks java.time.chrono.HijrahChronology "Needs to be fully initialized at build time".
+  * On master: fcd4a6686c "svm: Support for build-time initialization of HijrahChronology", 2025-09-09, so in the
+    innovation releases from 25.1 on (release/graal-vm/25.1 has the file).
+  * On release/graal-vm/25.0: d64dce8191 "Add HijrahChronologyFeature which registers the required resources" and
+    c3a3d21bb2 "svm: Support for build-time initialization of HijrahChronology", both 2026-09-01, after 25.0.4
+    (2026-07-21).
+So Oracle GraalVM 25.0.4 initialises HijrahChronology at run time and fails at its first use; 25.3.4.1 does not.
+Scala EE Validation is not involved: the suite's own HijrahDate.from in V3Corpus fails, before any validation.
+
+3. The same suite with the local GraalVM
+----------------------------------------
+
+On master at afa06ba, Windows 11, Oracle GraalVM 25.3.4.1, on the E-cores of a shared machine:
+
+  sbt --server -batch writeClasspath
+  native-image.cmd --exact-reachability-metadata -cp "$(cat target/native-cp-tests.txt)" \
+    com.anjunar.scalaee.validation.tests.Conformance -o target/native-v52/conformance
+    Finished generating 'conformance' in 2m 4s; 21.10 MiB
+  target/native-v52/conformance.exe
+    ... check ok v3-time-order-valid ... check ok v3-time-order-broken ...
+    summary 193 passed, 0 failed    (exit code 0)
+
+An image of the release's suite built the same way earlier that day (V3Corpus.scala unchanged since f96e122) printed
+"summary 176 passed, 0 failed".
+
+4. The change
+-------------
+
+  * .github/workflows/ci.yml: both setup-graalvm steps take version: '25.3' instead of java-version: '25', so CI builds
+    with the GraalVM this repository is verified with; the header says why, and no longer that the jobs fail at
+    dependency resolution (the family is on Maven Central since the release).
+  * ARCHITECTURE.md 10.2 names the limit for applications; CHANGELOG.md says it for 1.1.0, applying to 1.0.0 as well.
+
+Not verified: that setup-graalvm resolves version '25.3' to 25.3.4.1 on GitHub's runners, and the next CI run; both
+come with the owner's next push. Not tried: running a 25.0.4 image with -Djava.home, or initialising the class at build
+time by option on 25.0.4 (by d64dce8191's title, the feature also registers the calendar's resources).

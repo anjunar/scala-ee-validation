@@ -15,6 +15,9 @@ Scala EE Validation follows semantic versioning from 1.0.0 ([docs/compatibility.
   `dependency(PropertyPath[Booking](_.start))`, typed as `dependency(_.start)`. Live validation keeps the canonical
   paths of the objects it cascades into. The core now depends on `scala-ee-property-path` 1.0.0, which needs
   Reflection's api only (ADR-V08 amended); additions only, `Path` and the API of 1.0 are unchanged.
+- **`HijrahDate` in a native image** (ARCHITECTURE 10.2, E-V52): documented that it needs a GraalVM that
+  initialises `HijrahChronology` at build time, as the innovation releases from 25.1 on do; Oracle GraalVM 25.0.4
+  does not, and the first `HijrahDate` fails there. This applies to 1.0.0 as well; CI builds with Oracle GraalVM 25.3.
 
 ## 1.0.0 (2026-12-08)
 

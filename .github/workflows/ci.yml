@@ -1,10 +1,12 @@
 # Continuous integration of the checks the README lists under "Building" (Windows and Linux).
-# Scala EE Validation consumes Scala EE Reflection 1.0.1, Scala EE Property and Scala EE CDI. On a developer's machine they
-# come from the local Ivy repository; here only from Maven Central, where the owner publishes the family together once
-# every member is at 1.0 (docs/release.md, section 3). Until then, and until build.sbt names Property's and CDI's 1.0.0
-# instead of their snapshots, the jobs fail at dependency resolution, as Scala EE CDI's do.
+# Scala EE Validation consumes Scala EE Reflection, Scala EE Property and Scala EE CDI from Maven Central, where the owner
+# published the family's 1.0 on 2026-12-08 (docs/release.md, section 3).
 #
-# Toolchain as in Scala EE Reflection's and Scala EE CDI's CI: GraalVM for JDK 25 with native-image, sbt 2.1.2, one-shot
+# Toolchain: Oracle GraalVM 25.3, the innovation release this repository is built and verified with locally (25.3.4.1),
+# not the 25.0 line that `java-version: '25'` installs: Oracle GraalVM 25.0.4 initialises java.time.chrono.HijrahChronology
+# at run time, where java.home is null, and the native suite's first HijrahDate failed in its static initialiser (the
+# first CI run, 2026-12-08; docs/ARCHITECTURE.md 10.2, E-V52). Otherwise as in Scala EE Reflection's and Scala EE CDI's
+# CI: native-image, sbt 2.1.2, one-shot
 # `sbt --server -batch` invocations, Node.js of the runner image for the Scala.js rows; action versions as theirs
 # (checkout v7, setup-graalvm v1, setup-sbt v1, upload-artifact v7).
 name: CI
@@ -40,7 +42,7 @@ jobs:
       - name: GraalVM for JDK 25 with native-image
         uses: graalvm/setup-graalvm@v1
         with:
-          java-version: '25'
+          version: '25.3'
           distribution: 'graalvm'
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache: 'sbt'
@@ -112,7 +114,7 @@ jobs:
       - name: GraalVM for JDK 25
         uses: graalvm/setup-graalvm@v1
         with:
-          java-version: '25'
+          version: '25.3'
           distribution: 'graalvm'
           github-token: ${{ secrets.GITHUB_TOKEN }}
           cache: 'sbt'
