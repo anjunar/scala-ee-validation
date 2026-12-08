@@ -1,0 +1,98 @@
+E-V49: the compatibility checks of 1.0 (ARCHITECTURE.md 17.1, docs/compatibility.md), a positive and a negative run,
+2026-12-08.
+
+Setup: Windows 11, Oracle GraalVM 25.3.4.1 (JDK 25.0.4.1), sbt 2.1.2, Scala 3.9.0, Scala.js 1.23.0, Git Bash;
+sbt-mima-plugin 1.2.1, tasty-mima 1.4.1 through project/TastyMima.scala. The siblings' artifacts (Scala EE Reflection
+1.0.0, Property, CDI and CDI's annotations, 37 modules) copied from ~/.ivy2/local into the scratch Ivy home of each run.
+
+1. Positive run, commit fcecbbf, version 1.0.0-SNAPSHOT. There is no tag v1.0.0, so the baseline is the commit itself,
+   published into a scratch Ivy home as 1.0.0: this proves the wiring, not the compatibility of a release.
+
+   Command (Git Bash, repository root):
+     scripts/verify-compatibility.sh
+
+   Summary (target/compatibility/compatibility-summary.txt; the user's home shortened to <home>):
+
+# verify-compatibility.sh, 2026-12-08T06:21:41: this checkout fcecbbf, version 1.0.0-SNAPSHOT, Scala 3.9.0
+# baselines (project/compatibility-baselines.txt): 1.0.0
+# scratch Ivy home: <home>/IdeaProjects/scala-ee-validation/target/compatibility/ivy-20261208062141
+# the siblings' artifacts copied from <home>/.ivy2: 37 modules
+# baseline 1.0.0 built from HEAD = fcecbbf (Compatibility checks for 1.0, CI workflow, XR-V1 verified) - no released baseline yet: no tag v1.0.0, and version 1.0.0-SNAPSHOT is not above 1.0.0, so the baseline is this checkout's last commit; that proves the wiring, not the compatibility of a release
+# published baseline 1.0.0: 23 JARs
+PASS the baseline 1.0.0 is in the scratch repository (23 JARs)
+PASS scalaEeValidation/mimaReportBinaryIssues
+PASS scalaEeValidationTime/mimaReportBinaryIssues
+PASS scalaEeValidationExtras/mimaReportBinaryIssues
+PASS scalaEeValidationProperty/mimaReportBinaryIssues
+PASS scalaEeValidationCdi/mimaReportBinaryIssues
+PASS plugin/mimaReportBinaryIssues
+PASS scalaEeValidation/tastyMiMaReportIssues
+PASS scalaEeValidationTime/tastyMiMaReportIssues
+PASS scalaEeValidationExtras/tastyMiMaReportIssues
+PASS scalaEeValidationProperty/tastyMiMaReportIssues
+PASS scalaEeValidationCdi/tastyMiMaReportIssues
+PASS plugin/tastyMiMaReportIssues
+PASS scalaEeValidationJS/tastyMiMaReportIssues
+PASS scalaEeValidationTimeJS/tastyMiMaReportIssues
+PASS scalaEeValidationExtrasJS/tastyMiMaReportIssues
+PASS scalaEeValidationPropertyJS/tastyMiMaReportIssues
+PASS scalaEeValidationCdiJS/tastyMiMaReportIssues
+# every check passed
+
+   "23 JARs" counted every JAR under a path containing "validation", the repository's own directory in the scratch Ivy
+   home's path included, so the siblings' JARs were counted too. The script now counts below com.anjunar/ only
+   (`-path "*/com.anjunar/*validation*/<version>/jars/*.jar"`); run 2 counts the 12 JARs of the release.
+
+2. Negative run: the baseline built from an export of fcecbbf (git archive) with one public method more in the core,
+   which this checkout lacks, as if a later release had removed it:
+
+     // scala-ee-validation/src/main/scala/com/anjunar/scalaee/validation/Results.scala, class Violations, after `def size`
+     def compatibilityProbe: Int = 1
+
+   Command:
+     COMPAT_DIR=target/compatibility-negative scripts/verify-compatibility.sh --baseline-dir <the export>
+
+   Summary (target/compatibility-negative/compatibility-summary.txt; exit code 1):
+
+# verify-compatibility.sh, 2026-12-08T06:27:09: this checkout fcecbbf, version 1.0.0-SNAPSHOT, Scala 3.9.0
+# baselines (project/compatibility-baselines.txt): 1.0.0
+# scratch Ivy home: <home>/IdeaProjects/scala-ee-validation/target/compatibility-negative/ivy-20261208062706
+# the siblings' artifacts copied from <home>/.ivy2: 37 modules
+# baseline 1.0.0 built from the directory <temp>/val-negative-baseline (--baseline-dir)
+# published baseline 1.0.0: 12 JARs
+PASS the baseline 1.0.0 is in the scratch repository (12 JARs)
+[error] scala-ee-validation: Failed binary compatibility check against com.anjunar:scala-ee-validation_3:1.0.0! Found 1 potential problems
+[error]  * method compatibilityProbe()Int in class com.anjunar.scalaee.validation.Violations does not have a correspondent in current version
+[error] To accept the incompatible changes above, add the lines below to mimaBinaryIssueFilters, or to src/main/mima-filters/<version>.backwards.excludes.
+[error] Leaving out a signature (paramTypes)resultType filters every overload of that name.
+[error]    ProblemFilters.exclude[DirectMissingMethodProblem]("com.anjunar.scalaee.validation.Violations.compatibilityProbe()Int"),
+[error] java.lang.RuntimeException: Failed binary compatibility check against com.anjunar:scala-ee-validation_3:1.0.0! Found 1 potential problems
+[error] (scalaEeValidation / mimaReportBinaryIssues) Failed binary compatibility check against com.anjunar:scala-ee-validation_3:1.0.0! Found 1 potential problems
+[error] elapsed time: 9 s, cache 25%, 2 disk cache hits, 6 onsite tasks
+FAIL the compatibility checks (see <home>/IdeaProjects/scala-ee-validation/target/compatibility-negative/checks.log)
+# 1 failed
+
+   sbt stops at the first check that fails, so TASTy-MiMa was run on its own afterwards, with the same scratch Ivy home,
+   for the JVM and the Scala.js row of the core:
+
+     SBT_OPTS="-Xmx4g -Xss4M -Dsbt.ivy.home=<the scratch Ivy home>" sbt --server -batch "scalaEeValidation/tastyMiMaReportIssues"
+     SBT_OPTS=(the same) sbt --server -batch "scalaEeValidationJS/tastyMiMaReportIssues"
+
+   Both exit with code 1:
+
+[error] tastyMiMaReportIssues[scalaEeValidation]: 1 TASTy incompatibilities with com.anjunar:scala-ee-validation_3:1.0.0:
+[error] * The member com.anjunar.scalaee.validation.Violations.compatibilityProbe with signature ():scala.Int does not have a correspondant in current version
+[error]   filter with: ProblemMatcher.make(ProblemKind.MissingTermMember, "com.anjunar.scalaee.validation.Violations.compatibilityProbe")
+
+[error] tastyMiMaReportIssues[scalaEeValidationJS]: 1 TASTy incompatibilities with com.anjunar:scala-ee-validation_sjs1_3:1.0.0:
+[error] * The member com.anjunar.scalaee.validation.Violations.compatibilityProbe with signature ():scala.Int does not have a correspondant in current version
+[error]   filter with: ProblemMatcher.make(ProblemKind.MissingTermMember, "com.anjunar.scalaee.validation.Violations.compatibilityProbe")
+
+Findings:
+* The checks are wired: the baseline is built from the commit (or a directory), published into a scratch Ivy home
+  without touching ~/.ivy2/local, and resolved from there by MiMa and TASTy-MiMa; every check passes when the baseline
+  is the checkout itself.
+* They are not vacuous: a public method removed from the core fails MiMa on the JVM and TASTy-MiMa on the JVM and on
+  Scala.js, each naming the member.
+* The compatibility of a release is proven only from 1.0.1 on, against the tag v1.0.0 or the artifacts on Maven Central
+  (`--use-published`).
