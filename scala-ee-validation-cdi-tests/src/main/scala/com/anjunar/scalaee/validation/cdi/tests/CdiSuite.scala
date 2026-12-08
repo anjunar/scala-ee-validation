@@ -4,6 +4,7 @@ import com.anjunar.scalaee.cdi.testkit.CdiTestKit
 import com.anjunar.scalaee.reflection.Reflection
 import com.anjunar.scalaee.validation.*
 import com.anjunar.scalaee.validation.cdi.ValidationExtension
+import com.anjunar.scalaee.validation.property.LiveValidation
 
 /** V5's suite (ARCHITECTURE.md 9.4, 17.1): one main program in Scala EE CDI's test kit, run on the JVM and on Node.js.
   * Prints one line per check (`check ok <name>` or `check FAIL <name>: ...`) and a summary; throws if a check failed.
@@ -35,6 +36,7 @@ object CdiSuite:
     managed()
     spis()
     ownFactory()
+    live()
     println(s"summary: $passed passed, ${failed.size} failed")
     if failed.nonEmpty then throw new AssertionError(s"${failed.size} checks failed")
 
@@ -81,4 +83,26 @@ object CdiSuite:
       check("own/no-ambiguity")(c.select[ValidatorFactory].isResolvable)
       check("own/factory-used")(c.select[ValidatorFactory].get.validator.validate(Booking("", 0)).size == 1)
       check("own/validator-from-own-factory")(c.select[Validator].get.validate(Booking("", 0)).size == 1)
+    }
+
+  /** A-V3 (1.1): the factory takes a `ValueAccess` bean, and live validation takes the injected validator, a client
+    * proxy, without a customizer or a factory of its own (9.3, 9.4).
+    */
+  private def live(): Unit =
+    kit(named("PropertyAccess")).run { c =>
+      val v    = c.select[Validator].get
+      val form = SignupForm()
+      check("live/access-bean")(v.validate(form).lines == Vector("name: must not be blank"), v.validate(form).lines.toString)
+      val live = LiveValidation(form, v)
+      check("live/injected-validator")(!live.isValid.get && live.messages(_.name).snapshot == Vector("must not be blank"), live.messages(_.name).snapshot.toString)
+      form.name.set("Ann")
+      check("live/follows-the-form")(live.isValid.get && live.messages(_.name).snapshot.isEmpty, live.messages(_.name).snapshot.toString)
+      live.close()
+    }
+    kit(Reflection.of[BookingService]).run { c =>
+      check("live/without-access-bean")(
+        try { LiveValidation(SignupForm(), c.select[Validator].get); false }
+        catch case e: IllegalArgumentException => e.getMessage.contains("ValueAccess bean"),
+        "no IllegalArgumentException naming the ValueAccess bean"
+      )
     }

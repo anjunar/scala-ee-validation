@@ -2,6 +2,12 @@
 
 Scala EE Validation follows semantic versioning from 1.0.0 ([docs/compatibility.md](docs/compatibility.md)).
 
+## 1.1.0 (not yet released)
+
+- **Live validation with CDI** (the Anjunar stack plan's A-V3): `ValidationExtension` takes a `ValueAccess` bean, so
+  `PropertyValueAccess.default` needs no `ValidatorFactoryCustomizer` (declare it `@Dependent` or `@Singleton`), and
+  `LiveValidation` accepts an injected `Validator`, CDI's client proxy, which 1.0.0 rejected. No change of the API.
+
 ## 1.0.0 (2026-12-08)
 
 The first release, on Scala EE Reflection 1.0.1 (the release the whole family moves to), for the JVM, native images and Scala.js. What it contains is

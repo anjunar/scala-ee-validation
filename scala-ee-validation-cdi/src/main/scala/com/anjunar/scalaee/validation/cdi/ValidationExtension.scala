@@ -12,7 +12,7 @@ import com.anjunar.scalaee.validation.spi.*
 import scala.collection.mutable
 
 /** Adjusts the factory that [[ValidationExtension]] builds, for what has no bean type of its own: a `ClockProvider` of
-  * `-time` (`builder.extension(ClockProvider.Key, ...)`), a `ValueAccess`, a fail-fast mode. Every bean of this type is
+  * `-time` (`builder.extension(ClockProvider.Key, ...)`), a fail-fast mode. Every bean of this type is
   * applied, in no defined order.
   */
 trait ValidatorFactoryCustomizer:
@@ -23,7 +23,7 @@ trait ValidatorFactoryCustomizer:
   *   - **Injectable beans.** `ValidatorFactory` and `Validator`, `@ApplicationScoped` and `@Default`, each added only if
   *     the application declares no `@Default` bean of that type itself, such as a producer.
   *   - **Factory SPIs as beans.** The factory takes a `LocaleResolver`, `TraversalPolicy`, `Unwrapper`,
-  *     `PropertyNameProvider`, `ValueFormatter` and `ConstraintValidatorFactory` bean if there is one, every
+  *     `PropertyNameProvider`, `ValueFormatter`, `ValueAccess` and `ConstraintValidatorFactory` bean if there is one, every
   *     `MessageCatalog` bean in front of the built-in catalog, and every [[ValidatorFactoryCustomizer]] last.
   *   - **Managed validators.** Unless a `ConstraintValidatorFactory` bean replaces it, a class named in
   *     `validatedByClass` that is a bean is obtained from CDI, one that is not is created and injected as a non-contextual
@@ -82,6 +82,9 @@ object ValidationExtension:
     one(lookup.select[Unwrapper])(builder.unwrapper)
     one(lookup.select[PropertyNameProvider])(builder.names)
     one(lookup.select[ValueFormatter])(builder.formatter)
+    // 1.1 (A-V3): `PropertyValueAccess.default` as a bean, for holders and live validation without a customizer. A
+    // normal-scoped one would be a client proxy, which LiveValidation cannot recognise; no shape is registered for it.
+    one(lookup.select[ValueAccess])(builder.valueAccess)
     val catalogs = lookup.select[MessageCatalog]
     if !catalogs.isUnsatisfied then builder.messages(catalogs.iterator.toSeq*)
     val custom = lookup.select[ConstraintValidatorFactory]

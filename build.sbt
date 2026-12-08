@@ -294,7 +294,7 @@ lazy val cdi = projectMatrix
 lazy val cdiTests = projectMatrix
   .in(file("scala-ee-validation-cdi-tests"))
   .withId("scalaEeValidationCdiTests")
-  .dependsOn(cdi)
+  .dependsOn(cdi, property) // -property: live validation with an injected validator (A-V3)
   .enablePlugins(ScalaEeReflectionPlugin)
   .settings(
     name := "scala-ee-validation-cdi-tests",

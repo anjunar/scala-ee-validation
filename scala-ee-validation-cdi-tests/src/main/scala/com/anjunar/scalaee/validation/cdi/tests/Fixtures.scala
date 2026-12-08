@@ -3,10 +3,12 @@ package com.anjunar.scalaee.validation.cdi.tests
 import com.anjunar.scalaee.annotation.{PostConstruct, PreDestroy}
 import com.anjunar.scalaee.cdi.context.{ApplicationScoped, Dependent, RequestScoped}
 import com.anjunar.scalaee.cdi.inject.{Produces, Singleton}
+import com.anjunar.scalaee.property.Property
 import com.anjunar.scalaee.validation.*
 import com.anjunar.scalaee.validation.cdi.ValidatorFactoryCustomizer
 import com.anjunar.scalaee.validation.constraints.*
-import com.anjunar.scalaee.validation.spi.{ConstraintContext, ConstraintValidator, LocaleResolver, MessageCatalog}
+import com.anjunar.scalaee.validation.property.PropertyValueAccess
+import com.anjunar.scalaee.validation.spi.{ConstraintContext, ConstraintValidator, LocaleResolver, MessageCatalog, ValueAccess}
 
 import scala.annotation.StaticAnnotation
 import scala.collection.mutable.ArrayBuffer
@@ -78,3 +80,15 @@ final case class Pair(@Even count: Int)
 @Singleton object OwnFactory:
   val made: ValidatorFactory = ValidatorFactory.builder.failFast(FailFast.FirstViolation).build()
   @Produces @ApplicationScoped def factory: ValidatorFactory = made
+
+// ---- Live validation with an injected validator (A-V3, 1.1) ----------------------------------------------------------
+
+/** The Property Framework's access as a bean, without a customizer: a producer in the default pseudo-scope, so the
+  * factory gets the access itself and not a client proxy (9.4).
+  */
+@Singleton object PropertyAccess:
+  @Produces def access: ValueAccess = PropertyValueAccess.default
+
+/** A form whose properties are holders (9.3). */
+final class SignupForm:
+  @NotBlank val name: Property[String] = Property("")

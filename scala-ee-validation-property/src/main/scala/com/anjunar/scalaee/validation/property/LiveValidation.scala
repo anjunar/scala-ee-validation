@@ -18,12 +18,13 @@ import scala.collection.mutable
   * live.close()                                // ends every subscription
   * }}}
   *
-  * The validator's factory must read values through [[PropertyValueAccess]]. On creation the object is validated, and
-  * every stable holder whose change can change a result is observed: the object's own, and those of the objects that
-  * `@Valid` reaches. A change calls `validateAffected` with the changed name (5.9): it re-runs the changed property's
-  * constraints and the cross-property constraints that depend on it, nothing else, and their results replace the
-  * earlier ones per property and constraint. A change of a property that cascades also attaches to the objects it now
-  * reaches and detaches from those it no longer reaches.
+  * The validator's factory must read values through [[PropertyValueAccess]]; an injected `Validator`, CDI's client
+  * proxy, will do (9.4: a `ValueAccess` bean in a pseudo-scope gives the factory the access). On creation the object is
+  * validated, and every stable holder whose change can change a result is observed: the object's own, and those of the
+  * objects that `@Valid` reaches. A change calls `validateAffected` with the changed name (5.9): it re-runs the changed
+  * property's constraints and the cross-property constraints that depend on it, nothing else, and their results replace
+  * the earlier ones per property and constraint. A change of a property that cascades also attaches to the objects it
+  * now reaches and detaches from those it no longer reaches.
   *
   * Results are kept without fail-fast and the fail-fast mode is applied to the whole when they are published, so that
   * after the last delivery of a batch the violations equal those of one `validate` call with the same groups and mode,
@@ -50,7 +51,8 @@ final class LiveValidation[T <: AnyRef] private (
     case _ =>
       throw new IllegalArgumentException(
         "LiveValidation reads holders through PropertyValueAccess: build the factory with " +
-          "ValidatorFactory.builder.valueAccess(PropertyValueAccess.default)"
+          "ValidatorFactory.builder.valueAccess(PropertyValueAccess.default), or with CDI declare a ValueAccess bean that " +
+          "is PropertyValueAccess.default, @Dependent or @Singleton (9.4)"
       )
   private val rootObject = engine.unwrapper.unwrap(target)
   private val rootClass  = Engine.className(target)
@@ -344,9 +346,9 @@ object LiveValidation:
       groups: Seq[Class[?]] = Nil
   ): LiveValidation[T] =
     if target == null then throw new IllegalArgumentException("cannot validate null")
-    validator match
-      case v: ValidatorImpl =>
-        // The results are kept without fail-fast; `failFast` applies when they are published.
-        new LiveValidation[T](target, v.withFailFast(FailFast.Off).asInstanceOf[ValidatorImpl], failFast, groups)
-      case other =>
-        throw new IllegalArgumentException(s"LiveValidation needs a validator of a ValidatorFactory, not ${other.getClass.getName}")
+    // The results are kept without fail-fast; `failFast` applies when they are published. Asked of the validator itself,
+    // so that a client proxy of CDI (an injected `Validator`, 9.4) answers with the validator it stands for (A-V3, 1.1).
+    validator.withFailFast(FailFast.Off) match
+      case v: ValidatorImpl => new LiveValidation[T](target, v, failFast, groups)
+      case _ =>
+        throw new IllegalArgumentException(s"LiveValidation needs a validator of a ValidatorFactory, not ${validator.getClass.getName}")
