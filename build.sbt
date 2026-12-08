@@ -185,7 +185,10 @@ lazy val core = projectMatrix
     // Only the classes that carry @reflect are described: the constraint and meta-annotation classes (4.1). The engine
     // itself needs no metadata, and a library must not describe what its users never validate.
     reflectionScope := ReflectionScope.Annotated,
-    catalog("scala-ee-validation", "com.anjunar.scalaee.validation.internal", "BuiltInMessages")
+    catalog("scala-ee-validation", "com.anjunar.scalaee.validation.internal", "BuiltInMessages"),
+    // Scala EE Property's canonical paths (Q-V21, 1.1): `Violation.propertyPath` and rules' dependencies by path. The
+    // artifact needs Reflection's api only; the rest of the Property Framework stays out of the core (ADR-V08, 17.2).
+    libraryDependencies += "com.anjunar" %% "scala-ee-property-path" % propertyV
   )
   .settings(keepGeneratedTasty)
   .settings(legalFiles)

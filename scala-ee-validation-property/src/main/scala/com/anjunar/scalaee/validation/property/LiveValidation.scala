@@ -1,7 +1,9 @@
 package com.anjunar.scalaee.validation.property
 
 import com.anjunar.scalaee.property.{ListProperty, Property, ReadOnlyListProperty, ReadOnlyProperty, Subscription}
+import com.anjunar.scalaee.property.path.{PathStep, PropertyPath}
 import com.anjunar.scalaee.property.resolution.LogicalProperty
+import com.anjunar.scalaee.reflection.TypeToken
 import com.anjunar.scalaee.validation.*
 import com.anjunar.scalaee.validation.internal.{Engine, ValidatorImpl}
 import com.anjunar.scalaee.validation.metadata.{ClassConstraints, ConstraintDescriptor, ConstraintNode}
@@ -57,9 +59,12 @@ final class LiveValidation[T <: AnyRef] private (
   private val rootObject = engine.unwrapper.unwrap(target)
   private val rootClass  = Engine.className(target)
   private val rootMeta   = engine.metadataOf(rootObject.getClass)
+  private val rootToken  = new TypeToken[Any](rootMeta.descriptor.tpe) // the root of the canonical paths (Q-V21)
 
-  /** One object that live validation observes: the target, or one that `@Valid` reaches from it at `prefix`. */
-  private final class Node(val obj: AnyRef, val prefix: Path, val onPath: List[AnyRef]):
+  /** One object that live validation observes: the target, or one that `@Valid` reaches from it at `prefix`, whose
+    * canonical steps (Q-V21) are `steps`.
+    */
+  private final class Node(val obj: AnyRef, val prefix: Path, val steps: Vector[PathStep], val onPath: List[AnyRef]):
     val meta: ClassConstraints[?] = engine.metadataOf(obj.getClass)
     /** The property each path node stands for. */
     val byNode: Map[PathNode, String] = meta.properties.iterator.map(pc => (PathNode.Property(pathName(meta, pc.name)): PathNode) -> pc.name).toMap
@@ -141,14 +146,14 @@ final class LiveValidation[T <: AnyRef] private (
   // Attaching
 
   private def attach(): Unit =
-    root = node(rootObject, Path.root, Nil).orNull
+    root = node(rootObject, Path.root, Vector.empty, Nil).orNull
     publish()
 
   /** The node of `obj` at `prefix`, validated and observed; `None` on a cycle (BV 5.7.1). */
-  private def node(obj: AnyRef, prefix: Path, onPath: List[AnyRef]): Option[Node] =
+  private def node(obj: AnyRef, prefix: Path, steps: Vector[PathStep], onPath: List[AnyRef]): Option[Node] =
     if onPath.exists(_ eq obj) then None
     else
-      val n     = new Node(obj, prefix, onPath)
+      val n     = new Node(obj, prefix, steps, onPath)
       val names = n.meta.properties.map(_.name)
       if names.nonEmpty then
         val vs = byProperty(n, validator.validateAffected(obj, names.toSet, groups*).all)
@@ -166,17 +171,21 @@ final class LiveValidation[T <: AnyRef] private (
       val b     = Vector.newBuilder[Node]
       val on    = n.obj :: n.onPath
       def at(path: Path, pn: PathNode): Path = if pn == null then path else Path(path.nodes :+ pn)
-      def walk(cn: ConstraintNode, v: Any, path: Path): Unit =
+      def stepsAt(steps: Vector[PathStep], pn: PathNode): Vector[PathStep] = pn match
+        case null              => steps
+        case PathNode.Index(_) => steps :+ PathStep.Element
+        case _                 => steps :+ PathStep.Value // foreachElement gives an index or a map value's key
+      def walk(cn: ConstraintNode, v: Any, path: Path, steps: Vector[PathStep]): Unit =
         if cn.cascades then
           Engine.foreachTarget(v) { (pn, x) =>
             x match
-              case r: AnyRef => b ++= node(engine.unwrapper.unwrap(r), at(path, pn), on)
+              case r: AnyRef => b ++= node(engine.unwrapper.unwrap(r), at(path, pn), stepsAt(steps, pn), on)
               case _         => ()
           }
-        cn.each.filter(_.cascadesAnywhere).foreach(en => Engine.foreachElement(v)((pn, x) => walk(en, x, at(path, pn))))
-        cn.eachKey.filter(_.cascadesAnywhere).foreach(kn => Engine.foreachKey(v)(k => walk(kn, k, path.atMapKey(k))))
-        cn.eachValue.filter(_.cascadesAnywhere).foreach(vn => Engine.foreachEntry(v)((k, x) => walk(vn, x, path.atKey(k))))
-      walk(pc.node, value, n.prefix / pathName(n.meta, name))
+        cn.each.filter(_.cascadesAnywhere).foreach(en => Engine.foreachElement(v)((pn, x) => walk(en, x, at(path, pn), stepsAt(steps, pn))))
+        cn.eachKey.filter(_.cascadesAnywhere).foreach(kn => Engine.foreachKey(v)(k => walk(kn, k, path.atMapKey(k), steps :+ PathStep.Key)))
+        cn.eachValue.filter(_.cascadesAnywhere).foreach(vn => Engine.foreachEntry(v)((k, x) => walk(vn, x, path.atKey(k), steps :+ PathStep.Value)))
+      walk(pc.node, value, n.prefix / pathName(n.meta, name), n.steps :+ PathStep.Member(name))
       b.result()
 
   /** Subscribes to every holder of `n.obj` whose change can change a result: a constrained property's, and that of a
@@ -234,8 +243,16 @@ final class LiveValidation[T <: AnyRef] private (
   private def byProperty(n: Node, vs: Vector[Violation]): Map[String, Vector[Violation]] =
     vs.groupBy(v => v.path.nodes.headOption.flatMap(n.byNode.get).getOrElse(""))
       .view
-      .mapValues(_.map(v => if v.rootClass == rootClass then v else v.copy(rootClass = rootClass)))
+      .mapValues(_.map(v => if v.rootClass == rootClass then v else keepPath(v, v.copy(rootClass = rootClass))))
       .toMap
+
+  /** `moved` with `v`'s canonical path, which `copy` does not take over. */
+  private def keepPath(v: Violation, moved: Violation): Violation = v.propertyPath.fold(moved)(moved.withPropertyPath)
+
+  /** `v`, found at `n`, with the target as its root: its path under `n.prefix`, its canonical path under `n.steps`. */
+  private def prefixed(n: Node, v: Violation): Violation =
+    val moved = v.copy(path = n.prefix ++ v.path.nodes)
+    v.propertyPath.fold(moved)(p => moved.withPropertyPath(PropertyPath.fromSteps(rootToken, (n.steps ++ p.steps)*)))
 
   /** A property's violations in the order of 6.5: simple constraints as they were, then cross-property ones in their
     * declaration order.
@@ -259,7 +276,7 @@ final class LiveValidation[T <: AnyRef] private (
     def add(cross: Boolean): Unit =
       n.meta.properties.foreach { pc =>
         n.own.get(pc.name).foreach(_.foreach { v =>
-          if v.constraint.crossProperty == cross then b += (if n.prefix.isRoot then v else v.copy(path = n.prefix ++ v.path.nodes))
+          if v.constraint.crossProperty == cross then b += (if n.prefix.isRoot then v else prefixed(n, v))
         })
       }
     add(cross = false)

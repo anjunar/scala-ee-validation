@@ -1,0 +1,90 @@
+E-V51: canonical paths for 1.1 (Q-V21, the Anjunar stack plan's A-V4), 2026-12-08 (ARCHITECTURE.md draft 0.21;
+7.2, 5.4, 9.1, ADR-V08, 17.1).
+Kind: experiment, run on the working tree of master after b976c68, before its commit.
+
+Setup
+  sbt 2.1.2 on Oracle Java 25.0.4.1, Scala 3.9.0, Node.js v26.4.0, Windows 11.
+  Scala EE Reflection 1.0.1 (the build's reflectionV), Scala EE Property 1.0.0 (propertyV): the core now depends on
+  "com.anjunar" %% "scala-ee-property-path" % "1.0.0", which itself needs scala-ee-reflection-api only.
+  SBT_OPTS="-Xmx4g -Xss4M".
+
+What changed
+  * Violation.propertyPath: Option[PropertyPath[?, ?]], held beside the case class's fields, outside equals; copy
+    returns a violation without it; withPropertyPath(p) gives one. Violations.at(path: PropertyPath[?, ?]).
+  * The engine builds the canonical path with the node: PathNode.Property(n) is Member(member name), an index is
+    Element, a map value's key is Value, a map key is Key; Option and a scalar holder add no step. The root is the
+    unwrapped target's class as Reflection describes it (ClassDescriptor.tpe); for validateValue[T], the call's TypeToken.
+    A PropertyNameProvider renames the Path's nodes, not the steps.
+  * PropertyRule.dependency(path: PropertyPath[T, W]): typed as dependency(_.p) is; a path that is not one Member step
+    is refused when the rule is built (IllegalArgumentException, "... names no property of its owner ...").
+  * LiveValidation keeps the canonical path when it moves a violation under a cascaded node's prefix.
+  * The forbidden-API scan exempts com.anjunar.scalaee.property.path from the rule against com.anjunar.scalaee.property.
+
+Commands and results
+
+1. The suites on the JVM
+     sbt --server -batch "scalaEeValidationTests/run; scalaEeValidationPropertyTests/run"
+   conformance: summary 193 passed, 0 failed (176 before, 17 new: paths-*)
+   property:    summary: 82 passed, 0 failed (74 before; paths/holders, paths/live-initial,
+                paths/live-after-element-change, paths/live-after-insert, paths/live-field, paths/rule-holder-value,
+                paths/rule-list-as-vector, paths/rule-live)
+
+   The new conformance checks:
+     check ok paths-every-violation-has-one
+     check ok paths-property
+     check ok paths-cascade-index
+     check ok paths-element
+     check ok paths-map-key-and-value
+     check ok paths-option
+     check ok paths-render
+     check ok paths-nested-elements
+     check ok paths-names-keep-members
+     check ok paths-validate-value
+     check ok paths-validate-property
+     check ok paths-render-keeps
+     check ok paths-copy-has-none
+     check ok paths-with-property-path
+     check ok paths-rule-dependency
+     check ok paths-rule-two-steps
+     check ok paths-rule-elements
+
+2. Node.js, CDI, the scan and the size programs
+     sbt --server -batch "scalaEeValidationTestsJS/run; scalaEeValidationPropertyTestsJS/run;
+       scalaEeValidationCdiTests/run; scalaEeValidationCdiTestsJS/run; forbiddenApiScan;
+       sizeBaseJS/fullLinkJS; sizeCoreJS/fullLinkJS"
+   conformance on Node.js: summary 193 passed, 0 failed
+   property on Node.js:    summary: 82 passed, 0 failed
+   The 277 check and summary lines of both suites are identical on the JVM and on Node.js (diff of the two logs).
+   CDI (V5) on the JVM and on Node.js: summary: 24 passed, 0 failed, each
+   forbiddenApiScan: 21 sources, 380 class files, 0 hits (356 class files in E-V45)
+
+3. Compatibility against 1.0.0 (project/compatibility-baselines.txt)
+     scripts/verify-compatibility.sh
+   PASS for mimaReportBinaryIssues of the core, -time, -extras, -property, -cdi and the plugin, and for
+   tastyMiMaReportIssues of the same on the JVM and of the core, -time, -extras, -property and -cdi on Scala.js:
+   "# every check passed". The additions need no filter.
+
+4. Size, A/B. The size programs of 10.3 (scala-ee-validation-bench/size), fullLinkJS, gzip -9 -n:
+                                     fullLinkJS    gzipped
+     size/base                       1,188,454 B   178,211 B
+     size/core without A-V4          2,056,918 B   289,474 B
+     size/core with A-V4             2,071,226 B   291,502 B
+   "Without A-V4" is the same tree with the core's four changed files (build.sbt, Results.scala, Rules.scala,
+   internal/Engine.scala) stashed:
+     git stash push -- build.sbt <the three sources>; sbt --server -batch "sizeBaseJS/fullLinkJS; sizeCoreJS/fullLinkJS";
+     git stash pop
+   A-V4 adds 14,308 B to fullLinkJS and 2,028 B gzipped, the classes of scala-ee-property-path included.
+   The forms bundle's growth is now +113,291 B gzipped (size/core minus size/base). E-V46 measured +99,028 B on
+   Reflection 1.0; the further 12,235 B (289,474 B against E-V46's 277,258 B) came with the commits between E-V46 and
+   the release of 1.0.0, none of which measured the size again; A-V4 is not among them.
+
+5. The plugin's scripted tests (they publish the core, the check and the plugin as 1.1.0-SNAPSHOT to the local Ivy
+   repository first; the check resolves scala-ee-property-path through the core's POM)
+     sbt --server -batch "plugin/scripted"
+   [info] + validation/catalog
+   [info] + validation/diagnostics
+   [info] + validation/es2018
+   [info] + validation/holders
+   [info] + validation/hundred
+   [info] + validation/wiring
+   All six pass, in 6 min 24 s (the errors in the log, V104 among them, are the diagnostics the tests expect). The check, which builds rules as the engine does, runs with scala-ee-property-path from the core's POM.

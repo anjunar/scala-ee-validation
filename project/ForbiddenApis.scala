@@ -105,12 +105,24 @@ object ForbiddenApis:
       f           <- sources
       (line, idx) <- code(IO.read(f)).linesIterator.zipWithIndex.toSeq
       name        <- names
-      if line.contains(name)
+      if allowed(line, '.').contains(name)
     yield s"${rel(f)}:${idx + 1}: $name"
     val classHits = for
       f    <- classFiles
       refs  = referencedNames(IO.readBytes(f))
       name <- names.map(_.replace('.', '/'))
-      if refs.exists(_.contains(name))
+      if refs.exists(r => allowed(r, '/').contains(name))
     yield s"${rel(f)}: $name"
     sourceHits ++ classHits
+
+  /** The package of a forbidden name that the core may use: Scala EE Property's path artifact, which needs Reflection's
+    * api only (Q-V21, decided 2026-12-08; ARCHITECTURE.md 17.2).
+    */
+  val exempt: Seq[String] = Seq("com.anjunar.scalaee.property.path")
+
+  /** `text` without the exempt packages: a name followed by a character that cannot continue an identifier. */
+  private def allowed(text: String, separator: Char): String =
+    exempt.foldLeft(text) { (t, p) =>
+      val pkg = java.util.regex.Pattern.quote(p.replace('.', separator))
+      t.replaceAll(pkg + "(?![\\p{L}\\p{N}_$])", "")
+    }

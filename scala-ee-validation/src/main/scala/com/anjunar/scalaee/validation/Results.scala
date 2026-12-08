@@ -1,5 +1,6 @@
 package com.anjunar.scalaee.validation
 
+import com.anjunar.scalaee.property.path.PropertyPath
 import com.anjunar.scalaee.validation.metadata.ConstraintDescriptor
 import com.anjunar.scalaee.validation.spi.MessageCatalog
 
@@ -57,6 +58,26 @@ final case class Violation(
     rootClass: String,
     leaf: AnyRef
 ):
+  private var canonical: Option[PropertyPath[?, ?]] = None
+
+  /** The canonical path of [[path]] (7.2, Q-V21): Scala EE Property's `PropertyPath`, the key the family's other members
+    * use for the same property (the ORM's queries, a policy's rules). Its root is the class of the validated object as
+    * Scala EE Reflection describes it (for `validateValue`, the type it names), its steps are the members' own names,
+    * whatever names a `PropertyNameProvider` gives `path`, and `each`, `eachKey` and `eachValue` stand where `path` has
+    * an index, a map key or a map value's key: compare it with `PropertyPath[Order](_.lines.each.quantity)`, and take
+    * the positions from `path`. Every violation the engine reports has one; one built by hand, or by `copy`, has none
+    * until [[withPropertyPath]] gives it one. Not part of `equals`.
+    */
+  def propertyPath: Option[PropertyPath[?, ?]] = canonical
+
+  /** This violation with `canonical` as its [[propertyPath]]: for a framework that builds violations, or that moves one
+    * under a prefix (live validation does, for the objects it cascades into).
+    */
+  def withPropertyPath(canonical: PropertyPath[?, ?]): Violation =
+    val v = copy()
+    v.canonical = Some(canonical)
+    v
+
   override def toString: String = s"Violation(${path.render}, @${constraint.name}, $message)"
 
 /** A cross-property constraint that was not evaluated because a dependency failed (5.6), or because the call had no
@@ -73,6 +94,11 @@ final case class Violations(all: Vector[Violation], skipped: Vector[Skipped], ev
   def nonEmpty: Boolean = all.nonEmpty
   def size: Int         = all.size
   def at(path: Path): Vector[Violation] = all.filter(_.path == path)
+
+  /** The violations whose canonical path is `path`, at every index and key (Q-V21): `at(PropertyPath[Order](_.lines.each.quantity))`
+    * holds the violations of `lines[0].quantity`, `lines[1].quantity`, …
+    */
+  def at(path: PropertyPath[?, ?]): Vector[Violation] = all.filter(_.propertyPath.contains(path))
   def byProperty: ListMap[Path, Vector[Violation]] =
     all.foldLeft(ListMap.empty[Path, Vector[Violation]])((m, v) => m.updated(v.path, m.getOrElse(v.path, Vector.empty) :+ v))
 
@@ -87,7 +113,10 @@ final case class Violations(all: Vector[Violation], skipped: Vector[Skipped], ev
     */
   def render(locale: LocaleTag, catalogs: MessageCatalog*): Violations =
     val interpolator = internal.Interpolator(catalogs.toVector, LocaleTag.Root, spi.ValueFormatter.Default)
-    copy(all = all.map(v => v.copy(message = interpolator.interpolate(v.messageTemplate, v.parameters, locale, internal.Engine.labelKey(v)))))
+    copy(all = all.map { v =>
+      val again = v.copy(message = interpolator.interpolate(v.messageTemplate, v.parameters, locale, internal.Engine.labelKey(v)))
+      v.propertyPath.fold(again)(again.withPropertyPath)
+    })
 
 object Violations:
   val empty: Violations = Violations(Vector.empty, Vector.empty, Vector.empty)

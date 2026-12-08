@@ -1,5 +1,6 @@
 package com.anjunar.scalaee.validation
 
+import com.anjunar.scalaee.property.path.{PathStep, PropertyPath}
 import com.anjunar.scalaee.validation.spi.ConstraintContext
 
 import scala.collection.mutable.ArrayBuffer
@@ -32,6 +33,26 @@ abstract class PropertyRule[T, V](using val ownerClass: ClassTag[T], val valueCl
     */
   protected transparent inline def dependency[W](inline selector: T => W): Dependency[T, ?] =
     ${ PropertyRule.dependencyImpl[T, W]('this, 'selector) }
+
+  /** Declares a dependency on the property that `path` names (Q-V21): Scala EE Property's canonical path of one member
+    * of `T`, such as `PropertyPath[Booking](_.start)`, written once and shared with the ORM's queries or a policy's
+    * rules. Typed as `dependency(_.start)` is. A path of more than one step, or one that walks into elements, keys or
+    * values, is refused when the rule is built: a rule reads only its owner's properties (5.3).
+    */
+  protected transparent inline def dependency[W](path: PropertyPath[T, W]): Dependency[T, ?] =
+    ${ PropertyRule.pathDependencyImpl[T, W]('this, 'path) }
+
+  protected final def registerPath[W](path: PropertyPath[T, ?]): Dependency[T, W] =
+    if path.steps.length == 1 then
+      path.steps.head match
+        case PathStep.Member(name) => register[W](name)
+        case _                     => refusePath(path)
+    else refusePath(path)
+
+  private def refusePath(path: PropertyPath[?, ?]): Nothing =
+    throw new IllegalArgumentException(
+      s"${getClass.getName}: dependency(${path.render}) names no property of its owner; a dependency is a path of one member (5.3, 5.4)"
+    )
 
   protected final def register[W](name: String): Dependency[T, W] = synchronized {
     if sealedRule then
@@ -68,8 +89,20 @@ object PropertyRule:
   def dependencyImpl[T: Type, W: Type](rule: Expr[PropertyRule[T, ?]], selector: Expr[T => W])(using
       Quotes
   ): Expr[Dependency[T, ?]] =
-    import quotes.reflect.*
     val name = PropertyRef.selected[T, W](selector)
+    readAs[W] match
+      case '[u] => '{ $rule.register[u](${ Expr(name) }) }
+
+  /** The macro of `dependency(path)`: the path is checked when the rule is built (`registerPath`). */
+  def pathDependencyImpl[T: Type, W: Type](rule: Expr[PropertyRule[T, ?]], path: Expr[PropertyPath[T, W]])(using
+      Quotes
+  ): Expr[Dependency[T, ?]] =
+    readAs[W] match
+      case '[u] => '{ $rule.registerPath[u]($path) }
+
+  /** What a rule is handed for a member of type `W`: the type itself, or what `PropertyValueAccess` reads a holder as. */
+  private def readAs[W: Type](using Quotes): Type[?] =
+    import quotes.reflect.*
     def bounded(t: TypeRepr): TypeRepr = t match
       case TypeBounds(_, hi) => hi
       case other             => other
@@ -82,8 +115,7 @@ object PropertyRule:
         else if args.size == 2 && Maps(holder) then TypeRepr.of[scala.collection.immutable.VectorMap].appliedTo(args.map(bounded))
         else t
       case _ => t
-    read(TypeRepr.of[W]).asType match
-      case '[u] => '{ $rule.register[u](${ Expr(name) }) }
+    read(TypeRepr.of[W]).asType
 
 /** A compile-time checked property reference: `PropertyRef.name[Booking, LocalDate](_.start)` is the literal
   * `"start"`, and anything but the selection of a parameterless member of `T` is a compile error (5.4, E-V16).

@@ -1,5 +1,6 @@
 package com.anjunar.scalaee.validation.internal
 
+import com.anjunar.scalaee.property.path.{PathStep, PropertyPath}
 import com.anjunar.scalaee.reflection.{Reflection, TypeToken, Property as MemberProperty}
 import com.anjunar.scalaee.validation.*
 import com.anjunar.scalaee.validation.metadata.*
@@ -72,6 +73,7 @@ private[validation] final class Engine(
 /** One constrained property as the engine walks it. */
 private[internal] final class PropertyPlan(val pc: PropertyConstraints[?], val node: PathNode):
   val name: String                           = pc.name
+  val step: PathStep                         = PathStep.Member(pc.name) // its canonical step (Q-V21)
   val member: MemberProperty[?, ?]           = pc.member
   val simple: Vector[ConstraintDescriptor]   = PropertyPlan.split(pc.constraints, cross = false) // level 1
   val cross: Vector[ConstraintDescriptor]    = PropertyPlan.split(pc.constraints, cross = true)  // level 2
@@ -91,6 +93,9 @@ private[internal] object PropertyPlan:
 private[internal] final class ClassPlan(val meta: ClassConstraints[?], val props: Array[PropertyPlan]):
   val hasCross: Boolean    = ClassPlan.any(props, cascades = false)
   val hasCascades: Boolean = ClassPlan.any(props, cascades = true)
+
+  /** The root of the canonical paths of a call on this class (Q-V21): the class as Reflection describes it. */
+  lazy val root: TypeToken[?] = new TypeToken[Any](meta.descriptor.tpe)
 
 private[internal] object ClassPlan:
   private def any(props: Array[PropertyPlan], cascades: Boolean): Boolean =
@@ -164,11 +169,41 @@ private[validation] object Engine:
         f(e.getKey, e.getValue)
     case _ => ()
 
-/** A path under construction, from the leaf up to the root (`null`); a [[Path]] is built only for a result (7.2). */
-private[internal] final class PathRef(val parent: PathRef, val node: PathNode)
+/** A path under construction, from the leaf up to the root (`null`); a [[Path]] is built only for a result (7.2). `step`
+  * is the node's step in the canonical path (Q-V21): a property's member name, whatever its node's name, and for an
+  * index, a map value's key and a map key the shared steps `Element`, `Value` and `Key`, so that no node allocates one.
+  */
+private[internal] final class PathRef(val parent: PathRef, val node: PathNode, val step: PathStep)
 
 private[internal] object PathRef:
-  def child(parent: PathRef, node: PathNode): PathRef = if node == null then parent else new PathRef(parent, node)
+  def child(parent: PathRef, node: PathNode): PathRef = if node == null then parent else new PathRef(parent, node, stepOf(node))
+
+  /** The canonical step of a node that names no member: an index, a key, or a custom violation's node (6.6). */
+  def stepOf(node: PathNode): PathStep = node match
+    case PathNode.Property(n) => PathStep.Member(n)
+    case PathNode.Index(_)    => PathStep.Element
+    case PathNode.Key(_)      => PathStep.Value
+    case PathNode.MapKey(_)   => PathStep.Key
+
+  /** The canonical path of `ref` followed by `extra`, from `root` (Q-V21). */
+  def toPropertyPath(root: TypeToken[?], ref: PathRef, extra: Vector[PathNode]): PropertyPath[?, ?] =
+    var n = extra.length
+    var r = ref
+    while r != null do
+      n += 1
+      r = r.parent
+    val steps = new Array[PathStep](n)
+    var i     = extra.length
+    while i > 0 do
+      i -= 1
+      n -= 1
+      steps(n) = stepOf(extra(i))
+    r = ref
+    while r != null do
+      n -= 1
+      steps(n) = r.step
+      r = r.parent
+    PropertyPath.fromSteps(root.asInstanceOf[TypeToken[Any]], steps*)
 
   def toPath(ref: PathRef): Path =
     if ref == null then Path.root
@@ -271,7 +306,7 @@ private final class Pending(
 )
 
 /** One call: the routine of 6.2 with its result. Not thread-safe; one per call. */
-private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: FailFast, rootName: () => String, recordEvaluated: Boolean):
+private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: FailFast, rootName: () => String, rootType: () => TypeToken[?], recordEvaluated: Boolean):
   private var out: ArrayBuffer[Violation]       = null
   private var skipped: ArrayBuffer[Skipped]     = null
   private var evaluated: ArrayBuffer[Evaluated] = null
@@ -281,6 +316,7 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
   private var overlays                          = List.empty[(AnyRef, Map[String, Change])]
   private val ctx                               = new Context(engine.extensions)
   private lazy val rootClass                    = rootName()
+  private lazy val rootToken                    = rootType() // the root of the canonical paths (Q-V21)
 
   private def vec[A](b: ArrayBuffer[A]): Vector[A] = if b == null then Vector.empty else b.toVector
   private def outSize: Int                       = if out == null then 0 else out.size
@@ -372,7 +408,7 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
       if pp.level1 then
         val report = sel.reportSimple(pp.name)
         if (report || sel.silentSimple(pp.name)) && engine.traversal.isReachable(target, pp.name) then
-          if simple(pp.simple, pp.pc.node, read(target, pp.name, pp.member), new PathRef(path, pp.node), target, groups, report) then
+          if simple(pp.simple, pp.pc.node, read(target, pp.name, pp.member), new PathRef(path, pp.node, pp.step), target, groups, report) then
             if failed == null then failed = mutable.HashSet.empty
             failed += pp.name
       i += 1
@@ -392,7 +428,7 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
           while j < cs.length && !stopped do
             val c = cs(j)
             if applies(c, groups) && sel.cross(pp.name, c) then
-              if p == null then p = new PathRef(path, pp.node)
+              if p == null then p = new PathRef(path, pp.node, pp.step)
               if engine.crossMode == CrossPropertyMode.SkipOnDependencyViolation && failed != null && c.dependencies.exists(failed) then skip(p, c)
               else
                 if !known then
@@ -412,14 +448,14 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
           sel.cascadeInto(pp.name) match
             case Some(child) =>
               if engine.traversal.isReachable(target, pp.name) && engine.traversal.isCascadable(target, pp.name) then
-                cascade(pp.pc.node, read(target, pp.name, pp.member), new PathRef(path, pp.node), target :: onPath, groups, child)
+                cascade(pp.pc.node, read(target, pp.name, pp.member), new PathRef(path, pp.node, pp.step), target :: onPath, groups, child)
             case None => ()
         i += 1
 
   /** `validateValue`: the simple constraints of one property against a candidate; cross-property ones are skipped. */
   def value(meta: ClassConstraints[?], name: String, candidate: Any, groups: Vector[Class[?]]): Unit =
     meta.property(name).foreach { pc =>
-      val p = new PathRef(null, PathNode.Property(engine.names.name(meta.descriptor, name)))
+      val p = new PathRef(null, PathNode.Property(engine.names.name(meta.descriptor, name)), PathStep.Member(name))
       simple(pc.constraints, pc.node, candidate, p, null, groups, report = true)
       pc.constraints.filter(c => c.crossProperty && applies(c, groups)).foreach(skip(p, _))
     }
@@ -444,10 +480,10 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
       Engine.foreachElement(value)((n, v) => if !stopped && simple(en.constraints, en, v, PathRef.child(path, n), leaf, groups, report) then failed = true)
     }
     node.eachKey.foreach { kn =>
-      Engine.foreachKey(value)(k => if !stopped && simple(kn.constraints, kn, k, new PathRef(path, PathNode.MapKey(k)), leaf, groups, report) then failed = true)
+      Engine.foreachKey(value)(k => if !stopped && simple(kn.constraints, kn, k, new PathRef(path, PathNode.MapKey(k), PathStep.Key), leaf, groups, report) then failed = true)
     }
     node.eachValue.foreach { vn =>
-      Engine.foreachEntry(value)((k, v) => if !stopped && simple(vn.constraints, vn, v, new PathRef(path, PathNode.Key(k)), leaf, groups, report) then failed = true)
+      Engine.foreachEntry(value)((k, v) => if !stopped && simple(vn.constraints, vn, v, new PathRef(path, PathNode.Key(k), PathStep.Value), leaf, groups, report) then failed = true)
     }
     failed
 
@@ -463,10 +499,10 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
       Engine.foreachElement(value)((n, v) => if !stopped then cascade(en, v, PathRef.child(path, n), onPath, groups, select))
     }
     node.eachKey.filter(_.cascadesAnywhere).foreach { kn =>
-      Engine.foreachKey(value)(k => if !stopped then cascade(kn, k, new PathRef(path, PathNode.MapKey(k)), onPath, groups, select))
+      Engine.foreachKey(value)(k => if !stopped then cascade(kn, k, new PathRef(path, PathNode.MapKey(k), PathStep.Key), onPath, groups, select))
     }
     node.eachValue.filter(_.cascadesAnywhere).foreach { vn =>
-      Engine.foreachEntry(value)((k, v) => if !stopped then cascade(vn, v, new PathRef(path, PathNode.Key(k)), onPath, groups, select))
+      Engine.foreachEntry(value)((k, v) => if !stopped then cascade(vn, v, new PathRef(path, PathNode.Key(k), PathStep.Value), onPath, groups, select))
     }
 
   /** Evaluates one declaration; true if it failed. A silent evaluation only answers (5.6, partial calls). */
@@ -496,6 +532,7 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
         if out == null then out = ArrayBuffer.empty
         val message = engine.interpolator.interpolate(p.template, p.parameters, locale, Engine.labelKey(p.parameters, p.leaf))
         out += Violation(path, p.constraint, p.template, p.parameters, message, p.value, rootClass, p.leaf)
+          .withPropertyPath(PathRef.toPropertyPath(rootToken, p.path, p.extra))
         if failFast == FailFast.FirstViolation then stopped = true
 
   /** A declaration with its composing constraints (4.3). */
@@ -558,7 +595,7 @@ private[validation] final class ValidatorImpl(private[validation] val engine: En
   /** `recordEvaluated`: the partial entry points report what they evaluated (5.9); `validate` evaluates everything. */
   private def start(root: Any, recordEvaluated: Boolean): Run =
     if root == null then throw new IllegalArgumentException("cannot validate null")
-    new Run(engine, localeOfCall, failFast, () => Engine.className(root), recordEvaluated)
+    new Run(engine, localeOfCall, failFast, () => Engine.className(root), () => engine.planOf(target(root).getClass).root, recordEvaluated)
 
   private def target(value: Any): AnyRef = engine.unwrapper.unwrap(value.asInstanceOf[AnyRef])
 
@@ -580,7 +617,7 @@ private[validation] final class ValidatorImpl(private[validation] val engine: En
     val d    = Reflection.of[T]
     val meta = engine.metadataOf(d.runtimeClass)
     requireProperty(meta, property)
-    val r = new Run(engine, localeOfCall, failFast, () => d.fullName, recordEvaluated = true)
+    val r = new Run(engine, localeOfCall, failFast, () => d.fullName, () => summon[TypeToken[T]], recordEvaluated = true)
     r.passes(groups)(g => r.value(meta, property, candidate, g))
     r.result
 

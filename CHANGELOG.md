@@ -7,6 +7,14 @@ Scala EE Validation follows semantic versioning from 1.0.0 ([docs/compatibility.
 - **Live validation with CDI** (the Anjunar stack plan's A-V3): `ValidationExtension` takes a `ValueAccess` bean, so
   `PropertyValueAccess.default` needs no `ValidatorFactoryCustomizer` (declare it `@Dependent` or `@Singleton`), and
   `LiveValidation` accepts an injected `Validator`, CDI's client proxy, which 1.0.0 rejected. No change of the API.
+- **Canonical paths** (Q-V21, Scala EE Property's Q-P54; the stack plan's A-V4, which the ORM's WP8 needs): every
+  violation the engine reports carries Scala EE Property's `PropertyPath` as `Violation.propertyPath`, the members'
+  own names with `each`, `eachKey` and `eachValue` where its `Path` has positions, and `Violations.at(path)` finds the
+  violations of a canonical path at every index and key. `Violation.withPropertyPath` sets one; `copy` returns a
+  violation without it, and it is not part of `equals`. A rule may name a dependency by path,
+  `dependency(PropertyPath[Booking](_.start))`, typed as `dependency(_.start)`. Live validation keeps the canonical
+  paths of the objects it cascades into. The core now depends on `scala-ee-property-path` 1.0.0, which needs
+  Reflection's api only (ADR-V08 amended); additions only, `Path` and the API of 1.0 are unchanged.
 
 ## 1.0.0 (2026-12-08)
 

@@ -1,6 +1,7 @@
 package com.anjunar.scalaee.validation.property.tests
 
 import com.anjunar.scalaee.property.Property
+import com.anjunar.scalaee.property.path.{PropertyPath, each, eachValue}
 import com.anjunar.scalaee.validation.*
 import com.anjunar.scalaee.validation.property.{LiveValidation, PropertyValueAccess}
 
@@ -53,6 +54,7 @@ object LiveSuite:
     customer()
     unobservable()
     constructorParameters()
+    paths()
     randomized()
     println(s"summary: $passed passed, ${failed.size} failed")
     if failed.nonEmpty then
@@ -144,6 +146,57 @@ object LiveSuite:
     check("rules/v106-holder-value")(mismatch.startsWith("V106: ") && mismatch.contains("read as int"), mismatch)
     val default = v106(ValidatorFactory.builder.build().validator, Schedule())
     check("rules/v106-without-property-access")(default.startsWith("V106: ") && default.contains("is a com.anjunar.scalaee.property.Property"), default)
+
+  /** Q-V21: canonical paths through holders, from `validate` and from live validation, which moves the violations of
+    * the objects it cascades into under their prefix; rules whose dependencies are paths.
+    */
+  private def paths(): Unit =
+    def canonical(vs: Seq[Violation]): Vector[String] =
+      vs.toVector.map(v => s"${v.path.render} ${v.propertyPath.fold("none")(_.render)}")
+    val form = CustomerForm()
+    form.tags.addAll(Seq("a", " "))
+    val a = Address()
+    form.addresses.addAll(Seq(Address(), a))
+    val billing = Address()
+    form.billing.set(Some(billing))
+    form.quotas.put("q", -1)
+    a.zip.set("12345")
+    val vs = validator.validate(form)
+    check("paths/holders")(
+      vs.at(PropertyPath[CustomerForm](_.tags.each)).map(_.path.render) == Vector("tags[1]") &&
+        vs.at(PropertyPath[CustomerForm](_.addresses.each.zip)).map(_.path.render).distinct == Vector("addresses[0].zip") &&
+        vs.at(PropertyPath[CustomerForm](_.billing.get.get.zip)).map(_.path.render).distinct == Vector("billing.zip") &&
+        vs.at(PropertyPath[CustomerForm](_.quotas.eachValue)).map(_.path.render) == Vector("quotas[q]") &&
+        vs.at(PropertyPath[CustomerForm](_.name)).map(_.path.render) == Vector("name") &&
+        vs.all.forall(_.propertyPath.isDefined),
+      canonical(vs.all).toString
+    )
+    val live = LiveValidation(form, validator, FailFast.Off)
+    def agreesOnPaths(name: String): Unit =
+      val expected = canonical(validator.validate(form).all)
+      val actual   = canonical(live.violations.snapshot)
+      check(name)(actual == expected, s"live $actual != validate $expected")
+    agreesOnPaths("paths/live-initial")
+    a.zip.set("")
+    agreesOnPaths("paths/live-after-element-change")
+    form.addresses.insert(0, Address())
+    agreesOnPaths("paths/live-after-insert")
+    check("paths/live-field")(
+      live.violations(_.addresses).snapshot.flatMap(_.propertyPath).distinct == Vector(PropertyPath[CustomerForm](_.addresses.each.zip)),
+      canonical(live.violations(_.addresses).snapshot).toString
+    )
+    live.close()
+
+    val schedule = PathSchedule()
+    def found(vs: Seq[Violation]): Vector[String] = vs.toVector.map(v => s"${v.path.render} @${v.constraint.name}")
+    check("paths/rule-holder-value")(found(validator.validate(schedule).all) == Vector("end @Satisfies"), found(validator.validate(schedule).all).toString)
+    schedule.start.set(4)
+    schedule.slots.addAll(Seq("a", "b", "c"))
+    check("paths/rule-list-as-vector")(found(validator.validate(schedule).all) == Vector("limit @Satisfies"), found(validator.validate(schedule).all).toString)
+    val liveSchedule = LiveValidation(schedule, validator)
+    schedule.limit.set(3)
+    check("paths/rule-live")(liveSchedule.isValid.get && liveSchedule.violations.snapshot.isEmpty, lines(liveSchedule.violations.snapshot).toString)
+    liveSchedule.close()
 
   private def customer(): Unit =
     val form = CustomerForm()

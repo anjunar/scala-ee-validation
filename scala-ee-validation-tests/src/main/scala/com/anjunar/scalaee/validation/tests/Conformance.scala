@@ -352,5 +352,10 @@ object Conformance:
 
     V3.run()
 
+    // -------------------------------------------------------------------------------------------------------------
+    // 1.1: canonical paths (Q-V21)
+
+    Paths.run()
+
     println(s"summary ${passed} passed, ${failed.size} failed${if failed.isEmpty then "" else failed.mkString(": ", ", ", "")}")
     if failed.nonEmpty then throw new AssertionError(s"${failed.size} checks failed")

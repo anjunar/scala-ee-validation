@@ -29,7 +29,9 @@ ValidatorFactory.default.validator.validate(booking).all.map(v => v.path.render 
 
 ## Status
 
-**1.0.0 is released** (2026-12-08) and on Maven Central, with the rest of the Scala EE family's first wave: the core, `-time`, `-extras`, `-property`, `-cdi`, the build check and the sbt plugin ([`CHANGELOG.md`](CHANGELOG.md)). From 1.0.0 on the API is checked against the release ([`docs/compatibility.md`](docs/compatibility.md)). `master` is 1.1.0-SNAPSHOT, at **architecture draft 0.20**; it adds to 1.0 without a break.
+**1.0.0 is released** (2026-12-08) and on Maven Central, with the rest of the Scala EE family's first wave: the core, `-time`, `-extras`, `-property`, `-cdi`, the build check and the sbt plugin ([`CHANGELOG.md`](CHANGELOG.md)). From 1.0.0 on the API is checked against the release ([`docs/compatibility.md`](docs/compatibility.md)). `master` is 1.1.0-SNAPSHOT, at **architecture draft 0.21**; it adds to 1.0 without a break.
+
+**Canonical paths** (1.1, Q-V21): every violation carries Scala EE Property's `PropertyPath` beside its `Path`, the key the ORM and a policy use for the same property, and `violations.at(PropertyPath[Order](_.lines.each.quantity))` finds it at every index. A rule may name its dependency by a path, `dependency(PropertyPath[Booking](_.start))`. The core depends on `scala-ee-property-path` for it, which needs Reflection's api only; the forms bundle grows by 2 KB gzipped (architecture 7.2, E-V51).
 
 **The CDI module** (phase V5):
 
@@ -40,7 +42,7 @@ ValidatorFactory.default.validator.validate(booking).all.map(v => v.path.render 
 
 * **`scala-ee-validation-property`**, for the JVM and Scala.js, on Scala EE Property 1.0.0. `PropertyValueAccess` reads properties through Property's logical model, so that `@NotBlank` on `val title: Property[String]` sees the `String`, and `@Size` and `@Each` on a `ListProperty` see its elements.
 * **`LiveValidation(form, validator)`** observes a form's holders and those of the objects `@Valid` reaches, and gives `violations(_.field)`, `messages(_.field)` and `isValid` as properties. A change re-runs the changed property's constraints and the cross-property constraints that depend on it, nothing else. `unobserved` lists plain `var`s and unstable holders; `revalidate()` covers them. Since 1.1 it takes an injected `Validator` (9.4).
-* **A-V7 holds.** The suite `scala-ee-validation-property-tests` passes 74 checks on the JVM and on Node.js. After each of 400 random changes, single and batched, the live violations equal one `validate` call.
+* **A-V7 holds.** The suite `scala-ee-validation-property-tests` passes 82 checks on the JVM and on Node.js (74 in 1.0). After each of 400 random changes, single and batched, the live violations equal one `validate` call.
 
 ```scala
 val factory = ValidatorFactory.builder.valueAccess(PropertyValueAccess.default).build()

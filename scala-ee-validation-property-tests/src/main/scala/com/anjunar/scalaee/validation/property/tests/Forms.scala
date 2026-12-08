@@ -1,6 +1,7 @@
 package com.anjunar.scalaee.validation.property.tests
 
 import com.anjunar.scalaee.property.{ListProperty, MapProperty, Property, SetProperty}
+import com.anjunar.scalaee.property.path.PropertyPath
 import com.anjunar.scalaee.reflection.annotation.reflect
 import com.anjunar.scalaee.validation.*
 import com.anjunar.scalaee.validation.constraints.*
@@ -91,3 +92,24 @@ object NotACount extends PropertyRule[Mismatched, String]:
 
 final class Mismatched:
   @Satisfies(NotACount) val count: Property[Int] = Property(1)
+
+/** Q-V21: rules whose dependencies are canonical paths, on holders: typed as by the selector, a holder's value or the
+  * `Vector` of a list property's elements.
+  */
+final class PathSchedule:
+  val start: Property[Int]                               = Property(10)
+  @Satisfies(EndAfterStartByPath) val end: Property[Int] = Property(5)
+  @Satisfies(LimitCoversSlots) val limit: Property[Int]  = Property(2)
+  val slots: ListProperty[String]                        = ListProperty()
+
+object EndAfterStartByPath extends PropertyRule[PathSchedule, Int]:
+  private val start = dependency(PropertyPath[PathSchedule](_.start))
+  def isValid(end: Int, in: Snapshot[PathSchedule], context: ConstraintContext): Boolean =
+    val from: Int = in(start)
+    end >= from
+
+object LimitCoversSlots extends PropertyRule[PathSchedule, Int]:
+  private val slots = dependency(PropertyPath[PathSchedule](_.slots))
+  def isValid(limit: Int, in: Snapshot[PathSchedule], context: ConstraintContext): Boolean =
+    val all: Vector[String] = in(slots)
+    all.size <= limit
