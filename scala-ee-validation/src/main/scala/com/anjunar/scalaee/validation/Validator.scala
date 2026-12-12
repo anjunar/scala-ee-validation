@@ -18,9 +18,11 @@ object LocaleTag:
   val Root: LocaleTag               = ""
   extension (t: LocaleTag)
     def value: String = t
-    /** `de-CH`, `de`: the tag and its parents, most specific first; empty for the root. */
+    /** `de-CH`, `de`: the tag and its parents, most specific first; empty for the root, and for a tag of more than 100
+      * characters, which no language has: its parents would be the square of its length, and a request may name it.
+      */
     def parents: Vector[LocaleTag] =
-      if t.isEmpty then Vector.empty
+      if t.isEmpty || t.length > 100 then Vector.empty
       else
         val parts = t.split('-').toVector
         (parts.size to 1 by -1).map(n => parts.take(n).mkString("-")).toVector

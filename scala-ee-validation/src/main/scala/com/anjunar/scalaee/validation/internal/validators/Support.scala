@@ -75,10 +75,16 @@ object Numbers:
   /** The sign of `v - bound`, from `read` (`exact` or `decimal`); `None` for NaN, which satisfies no bound. */
   def compare(v: Any, bound: JBigDecimal, read: Any => Option[Reading]): Option[Int] = read(v).map(_.compareTo(bound))
 
-  /** A decimal written in an annotation or a value: `None` unless it parses. */
+  /** A decimal written in an annotation or a value: `None` unless it parses. A text of more than [[MaxText]] characters
+    * does not: the conversion costs the square of its length.
+    */
   def parse(s: String): Option[JBigDecimal] =
-    try Some(new JBigDecimal(s))
-    catch case _: NumberFormatException => None
+    if s.length > MaxText then None
+    else
+      try Some(new JBigDecimal(s))
+      catch case _: NumberFormatException => None
+
+  private val MaxText = 4096
 
 /** Helpers over values shared by the built-ins. */
 object Values:
@@ -147,6 +153,8 @@ object Values:
         case _ =>
           throw new ConstraintDeclarationException(s"cannot compare a ${v.getClass.getName} with a ${w.getClass.getName}")
 
+  private val MaxZeros = 1000
+
   /** The string form of 5.2: an enum by its name, a Boolean as true or false, a number by its decimal form. */
   def stringForm(v: Any): String = v match
     case e: java.lang.Enum[?] => e.name()
@@ -154,7 +162,11 @@ object Values:
     case b: Boolean           => b.toString
     case n if Numbers.isNumber(n) =>
       Numbers.exact(n) match
-        case Some(r) if r.value != null => if r.value.signum == 0 then "0" else r.value.stripTrailingZeros.toPlainString
+        // In plain notation, as a declaration writes it, but for an exponent that no declaration spells out: 1e300000000
+        // would be 300 million characters.
+        case Some(r) if r.value != null =>
+          val d = r.value.stripTrailingZeros
+          if d.signum == 0 then "0" else if Math.abs(d.scale.toLong) > MaxZeros + d.precision then d.toString else d.toPlainString
         case _                          => String.valueOf(n)
     case other => String.valueOf(other) // a Scala enum case's toString is its name
 

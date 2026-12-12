@@ -13,9 +13,10 @@ private[validation] final class Interpolator(user: Vector[MessageCatalog], defau
   private val MaxDepth = 10
 
   /** Per locale: the chain, and the templates with their catalog keys resolved (step 1), which depend on nothing else. */
-  private val chains   = new ConcurrentHashMap[String, Vector[LocaleTag]]()
-  private val resolved = new ConcurrentHashMap[String, ConcurrentHashMap[String, String]]()
-  private val MaxCached = 4096 // per locale; a template built from data is resolved every time
+  private val chains     = new ConcurrentHashMap[String, Vector[LocaleTag]]()
+  private val resolved   = new ConcurrentHashMap[String, ConcurrentHashMap[String, String]]()
+  private val MaxCached  = 4096 // per locale; a template built from data is resolved every time
+  private val MaxLocales = 256  // a request may name any locale: the caches start anew when they hold that many
 
   /** `de-CH`, `de`, then the default locale's chain, then the root; without the system locale (8.4). */
   def chain(locale: LocaleTag): Vector[LocaleTag] =
@@ -23,6 +24,7 @@ private[validation] final class Interpolator(user: Vector[MessageCatalog], defau
     if hit != null then hit
     else
       val built = (locale.parents ++ defaultLocale.parents :+ LocaleTag.Root).distinct
+      if chains.size >= MaxLocales then chains.clear()
       chains.putIfAbsent(locale.value, built)
       built
 
@@ -57,8 +59,10 @@ private[validation] final class Interpolator(user: Vector[MessageCatalog], defau
     if template.indexOf('{') < 0 then return template
     var perLocale = resolved.get(locale.value)
     if perLocale == null then
-      resolved.putIfAbsent(locale.value, new ConcurrentHashMap[String, String]())
-      perLocale = resolved.get(locale.value)
+      if resolved.size >= MaxLocales then resolved.clear()
+      val fresh = new ConcurrentHashMap[String, String]()
+      val other = resolved.putIfAbsent(locale.value, fresh)
+      perLocale = if other == null then fresh else other // not read again: another thread may have emptied the cache
     val hit = perLocale.get(template)
     if hit != null then return hit
     var s      = template

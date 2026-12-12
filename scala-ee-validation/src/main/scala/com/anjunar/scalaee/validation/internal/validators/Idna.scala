@@ -134,6 +134,10 @@ object Idna:
           case Some(d) => d
           case None    => return None
     if dest.isEmpty then return None
+    // Every code point takes at least one character of the result, also of Punycode's, so a label with more of them than
+    // a result may have fails as it would below. Punycode's cost is the square of their number, which the sender of an
+    // address would choose.
+    if Character.codePointCount(dest, 0, dest.length) > MaxLabelLength then return None
     val ascii =
       if isAscii(dest) then Some(dest)
       else if dest.regionMatches(true, 0, "xn--", 0, 4) then None

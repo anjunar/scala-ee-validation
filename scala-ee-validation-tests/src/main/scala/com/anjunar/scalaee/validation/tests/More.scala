@@ -194,6 +194,36 @@ object More:
     expect("each-on-map-values")(v.validateProperty(AllBuiltIns(scores = Map("a" -> 1, "b" -> -1)), "scores"), "scores[b] @Min")
 
     // -----------------------------------------------------------------------------------------------------------------
+    // What a value may cost (4.4; the security review of 2026-12-12, VA-1 and VA-2): the bounds are far above what the
+    // checks take, some milliseconds, and far below what they took when they cost the square of the value's length
+
+    def within(seconds: Int)(body: => Boolean): Boolean =
+      val start = System.nanoTime()
+      body && (System.nanoTime() - start) / 1000000000L < seconds
+
+    /** `n` characters beyond ASCII, all different, the dearest label for Punycode. */
+    def wide(n: Int): String =
+      val b = new java.lang.StringBuilder
+      (0 until n).foreach(i => b.appendCodePoint(0x20000 + i))
+      b.toString
+    check("cost-email")(within(2)(bad("email", "a@" + wide(60000), "a@" + wide(60000) + ".de", "a@" + ("ü" * 100000))))
+    check("cost-email-labels")( // a label is still refused by the length of its result: 63 characters with "xn--"
+      ok("email", "a@" + "ü" * 20 + ".de") && bad("email", "a@" + "ü" * 63 + ".de", "a@" + "a" * 64 + ".de") && ok("email", "a@" + "a" * 63 + ".de")
+    )
+    check("cost-digits")(within(2)(bad("digits", "9" * 1000000)))
+    val words = (0 until 65536).map(i => (0 until 16).map(b => if ((i >> b) & 1) == 0 then "Aa" else "BB").mkString).toVector // one hash code
+    check("cost-unique-elements")(
+      within(5)(
+        ok("unique", words, (0 until 65536).map(i => (i.toLong << 32) | i.toLong).toVector) && bad("unique", words :+ words.head)
+      ) && messages(v.validateValue[AllBuiltIns]("uniqueListed", words.take(100) ++ Vector(words(7), words(3), words(7)))) == Vector(s"${words(7)}, ${words(3)}, ${words(7)} twice")
+    )
+    check("cost-locales")(within(5) {
+      val blank = (0 until 2000).map(i => messages(v.withLocale(LocaleTag(s"de-x$i")).validateValue[AllBuiltIns]("notBlank", "")))
+      blank.forall(_ == Vector("darf nicht leer sein")) &&
+        messages(v.withLocale(LocaleTag("a-" * 500000)).validateValue[AllBuiltIns]("notBlank", "")) == Vector("must not be blank")
+    })
+
+    // -----------------------------------------------------------------------------------------------------------------
     // Messages of the new built-ins, English and German (8.1: the variants EL used to choose)
 
     check("message-decimal-inclusive")(messages(v.validateValue[AllBuiltIns]("decMin", 1)) == Vector("must be greater than or equal to 1.5"))
