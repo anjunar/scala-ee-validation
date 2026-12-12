@@ -2,7 +2,7 @@
 
 Scala EE Validation follows semantic versioning from 1.0.0 ([docs/compatibility.md](docs/compatibility.md)).
 
-## 1.1.0 (not yet released)
+## 1.1.0 (2026-12-13)
 
 - **Security, also for 1.0.1** (ARCHITECTURE 4.4, 8.4, E-V53): checks whose cost a client could drive up with the value
   it sends. `@Email` refuses a domain label of more than 63 characters before it encodes it, where it took a second of
