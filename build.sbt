@@ -20,7 +20,7 @@
 //
 // ap0/ is the prototype's own build, kept as it ran; spikes/ holds experiments. Neither is part of this build.
 //
-// Consumes the published Scala EE Reflection plugin and artifacts from the local Ivy repository (project/plugins.sbt).
+// Consumes the published Scala EE Reflection plugin and artifacts (project/plugins.sbt).
 
 import com.jsuereth.sbtpgp.PgpKeys.gpgCommand
 
