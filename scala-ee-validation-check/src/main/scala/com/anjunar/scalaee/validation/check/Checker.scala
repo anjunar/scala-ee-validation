@@ -403,7 +403,8 @@ final class Checker(options: Options, loader: ClassLoader):
         Severity.Error,
         f.position,
         f.className,
-        s"carries ${f.annotations.distinct.mkString(", ")} but is not described: the module's reflectionScope is Annotated, which describes only classes " +
-          "marked with @reflect (13.3). Mark the class with @reflect, or set reflectionScope := ReflectionScope.All"
+        s"carries ${f.annotations.distinct.mkString(", ")} but is not described: the module's reflectionScope is Annotated, which describes a class marked " +
+          "with @reflect or with a member whose annotation is, unless @unreflected, reflectionExclude or a visibility below public keeps it out " +
+          "(13.3). Remove what keeps it out, or mark the class with @reflect"
       )
     }
