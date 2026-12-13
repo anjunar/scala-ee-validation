@@ -4,12 +4,12 @@ Scala EE Validation follows semantic versioning from 1.0.0 ([docs/compatibility.
 
 ## 1.1.0 (2026-12-13)
 
-- **Security, also for 1.0.1** (ARCHITECTURE 4.4, 8.4, E-V53): checks whose cost a client could drive up with the value
-  it sends. `@Email` refuses a domain label of more than 63 characters before it encodes it, where it took a second of
-  CPU for 40,000 characters beyond ASCII and four times that for twice as many. `@Digits` and the other numeric checks
-  read a text of at most 4,096 characters as a number. `@UniqueElements` finds duplicates among many texts, `Long`s or
-  UUIDs by their order, not by hash codes that the client chooses. The messages' caches hold at most 256 locales, and a
-  locale tag of more than 100 characters has no parents.
+- **Security** (ARCHITECTURE 4.4, 8.4, E-V53; 1.0.0 is affected, and there is no 1.0.1: update to this release): checks
+  whose cost a client could drive up with the value it sends. `@Email` refuses a domain label of more than 63 characters
+  before it encodes it, where it took a second of CPU for 40,000 characters beyond ASCII and four times that for twice
+  as many. `@Digits` and the other numeric checks read a text of at most 4,096 characters as a number. `@UniqueElements`
+  finds duplicates among many texts, `Long`s or UUIDs by their order, not by hash codes that the client chooses. The
+  messages' caches hold at most 256 locales, and a locale tag of more than 100 characters has no parents.
 - **Live validation with CDI** (the Anjunar stack plan's A-V3): `ValidationExtension` takes a `ValueAccess` bean, so
   `PropertyValueAccess.default` needs no `ValidatorFactoryCustomizer` (declare it `@Dependent` or `@Singleton`), and
   `LiveValidation` accepts an injected `Validator`, CDI's client proxy, which 1.0.0 rejected. No change of the API.
