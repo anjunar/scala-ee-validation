@@ -22,7 +22,7 @@ The family's entry on GitHub, with a link to every library: [anjunar/scala-ee](h
 
 ```scala
 // project/plugins.sbt
-addSbtPlugin("com.anjunar" % "sbt-scala-ee-validation" % "1.1.0")
+addSbtPlugin("com.anjunar" % "sbt-scala-ee-validation" % "2.0.0")
 
 // build.sbt
 lazy val app = project.enablePlugins(ScalaEeValidationPlugin)
@@ -31,7 +31,7 @@ lazy val app = project.enablePlugins(ScalaEeValidationPlugin)
 The plug-in enables Scala EE Reflection's plug-in, adds `scala-ee-validation`, generates a catalog object from the
 module's `ValidationMessages*.properties` and runs the build check `validationCheck` before `test` and `package`. The
 plug-in is optional: a module with Reflection's plug-in and the dependency
-`"com.anjunar" %% "scala-ee-validation" % "1.1.0"` validates as well, and meets the same problems at the first
+`"com.anjunar" %% "scala-ee-validation" % "2.0.0"` validates as well, and meets the same problems at the first
 validation instead of in the build. It needs sbt 2.1 and Scala 3.9.0 or later; the family is built and checked on
 JDK 25.
 
