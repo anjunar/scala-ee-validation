@@ -1,6 +1,6 @@
 package com.anjunar.scalaee.validation.internal
 
-import com.anjunar.scalaee.reflection.{ClassDescriptor, Invocability, Reflection, Property as MemberProperty}
+import com.anjunar.scalaee.reflection.{ClassDescriptor, Invocability, Reflection, SymbolId, Property as MemberProperty}
 import com.anjunar.scalaee.validation.*
 import com.anjunar.scalaee.validation.constraints.{Each, EachKey, EachValue, Satisfies}
 import com.anjunar.scalaee.validation.internal.validators.Declarations
@@ -46,6 +46,22 @@ private[validation] final class MetadataBuilder(
   private val infos       = new ConcurrentHashMap[Class[?], Option[AnnotationInfo]]()
   private val instances   = new ConcurrentHashMap[Class[?], ConstraintValidator[?, ?]]()
   private val constraints = new ConcurrentHashMap[Class[?], java.lang.Boolean]()
+  private lazy val sources: Map[Class[?], Vector[ConstraintSource]] = ConstraintSource.discovered.groupBy(s => s.model.runtimeClass: Class[?])
+
+  private[validation] def declarationsFor(d: ClassDescriptor[?]): Vector[PropertyDeclaration] =
+    sources.getOrElse(d.runtimeClass, Vector.empty).flatMap(_.propertyDeclarations)
+
+  private def checksFor(d: ClassDescriptor[?]): Vector[ObjectDeclaration] =
+    sources.getOrElse(d.runtimeClass, Vector.empty).flatMap(_.objectDeclarations)
+
+  private[validation] def checksPositionFor(d: ClassDescriptor[?]): Option[String] =
+    checksFor(d).map(_.position).find(_.nonEmpty)
+
+  private[validation] def validateDeclarations(d: ClassDescriptor[?], declarations: Vector[PropertyDeclaration]): Unit =
+    declarations.foreach { declaration =>
+      if d.property(declaration.path.head).isEmpty then
+        throw new ConstraintDeclarationException(s"V105: ${declaration.position} ${d.fullName} has no property ${declaration.path.head}")
+    }
 
   /** The validator of class `cls`, made once (4.2). */
   private def instance(cls: Class[?]): ConstraintValidator[?, ?] =
@@ -198,13 +214,15 @@ private[validation] final class MetadataBuilder(
     found
 
   /** The metadata of a described class. */
-  def build[T](d: ClassDescriptor[T]): ClassConstraints[T] =
+  def build[T](d: ClassDescriptor[T], nested: Vector[PropertyDeclaration] = Vector.empty): ClassConstraints[T] =
     classLevel(d)
+    val declarations = declarationsFor(d) ++ nested
+    validateDeclarations(d, declarations)
     val propsB = Vector.newBuilder[PropertyConstraints[T]]
     val ps     = d.properties.iterator
     while ps.hasNext do
       val p    = ps.next()
-      val node = propertyNode(d, p)
+      val node = propertyNode(d, p, declarations)
       if !node.isEmpty then propsB += PropertyConstraints[T](p.name, p, node)
     finish(d, propsB.result())
 
@@ -224,13 +242,62 @@ private[validation] final class MetadataBuilder(
 
   /** The constraints of property `p` of `d`, empty if it has none. */
   private[validation] def propertyNode(d: ClassDescriptor[?], p: MemberProperty[?, ?]): ConstraintNode =
-    val found = Vector.newBuilder[Any]
+    propertyNode(d, p, declarationsFor(d))
+
+  private[validation] def propertyNode(d: ClassDescriptor[?], p: MemberProperty[?, ?], declarations: Vector[PropertyDeclaration]): ConstraintNode =
+    val found = Vector.newBuilder[(Any, Option[Vector[Class[?]]])]
     val as    = p.annotations.iterator
     while as.hasNext do
       as.next().instance match
-        case Some(x) => found += x
+        case Some(x) => found += (x -> None)
         case None    => ()
-    val node = buildNode(found.result(), d, p, element = false)
+    val matching = declarations.filter(_.path.head == p.name)
+    def checked(declaration: PropertyDeclaration): Vector[StaticAnnotation] =
+      declaration.annotations.foreach { a =>
+        if !isConstraint(a) && !a.isInstanceOf[Valid] && !a.isInstanceOf[Each] && !a.isInstanceOf[EachKey] && !a.isInstanceOf[EachValue] then
+          throw new ConstraintDefinitionException(s"V101: ${declaration.position} ${a.getClass.getName} is not a described constraint class")
+      }
+      declaration.annotations
+    def groupOverride(declaration: PropertyDeclaration): Option[Vector[Class[?]]] =
+      if declaration.groups.isEmpty then None else Some(declaration.groups)
+    val directNested = Vector.newBuilder[PropertyDeclaration]
+    val eachNested   = Vector.newBuilder[PropertyDeclaration]
+    val keyNested    = Vector.newBuilder[PropertyDeclaration]
+    val valueNested  = Vector.newBuilder[PropertyDeclaration]
+    matching.foreach { declaration =>
+      val gs = groupOverride(declaration)
+      declaration.path.tail match
+        case Vector() =>
+          checked(declaration).foreach(a => found += (a -> gs))
+        case Vector("[each]") =>
+          found += (new Each(checked(declaration).toArray) -> gs)
+        case Vector("[key]") =>
+          found += (new EachKey(checked(declaration).toArray) -> gs)
+        case Vector("[value]") =>
+          found += (new EachValue(checked(declaration).toArray) -> gs)
+        case "[each]" +: rest =>
+          eachNested += declaration.copy(path = rest)
+        case "[key]" +: rest =>
+          keyNested += declaration.copy(path = rest)
+        case "[value]" +: rest =>
+          valueNested += declaration.copy(path = rest)
+        case rest =>
+          directNested += declaration.copy(path = rest)
+    }
+    def withNested(opt: Option[ConstraintNode], extra: Vector[PropertyDeclaration]): Option[ConstraintNode] =
+      if extra.isEmpty then opt
+      else Some(opt match
+        case None    => ConstraintNode(Vector.empty, false, None, None, None, extra)
+        case Some(n) => ConstraintNode(n.constraints, n.cascades, n.each, n.eachKey, n.eachValue, n.nested ++ extra)
+      )
+    val base   = buildNode(found.result(), d, p, element = false)
+    val nested = directNested.result()
+    val eNode  = withNested(base.each, eachNested.result())
+    val kNode  = withNested(base.eachKey, keyNested.result())
+    val vNode  = withNested(base.eachValue, valueNested.result())
+    val node =
+      if nested.isEmpty && (eNode eq base.each) && (kNode eq base.eachKey) && (vNode eq base.eachValue) then base
+      else ConstraintNode(base.constraints, base.cascades, eNode, kNode, vNode, nested)
     if !node.isEmpty && !p.isReadable then
       throw new ConstraintDeclarationException(s"V114: ${d.fullName}.${p.name} carries constraints but is not readable")
     node
@@ -268,9 +335,27 @@ private[validation] final class MetadataBuilder(
                 s"V105: $c on ${d.fullName}.${pc.name} reads the property $dep, which ${d.fullName} does not have"
               )
             if dep != pc.name then add(dep, pc.name -> c)
-    ClassConstraints[T](d, props, index)
+    val objectRules = objectConstraints(d)
+    objectRules.foreach(c => c.dependencies.foreach(dep => add(dep, "" -> c)))
+    ClassConstraints[T](d, props, index, objectRules)
 
-  private def buildNode(instances: Seq[Any], owner: ClassDescriptor[?], property: MemberProperty[?, ?], element: Boolean): ConstraintNode =
+  private[validation] def objectConstraints(d: ClassDescriptor[?]): Vector[ConstraintDescriptor] =
+    val checks = checksFor(d)
+    checks.groupBy(_.name).foreach { (name, declarations) =>
+      if name.isEmpty || declarations.size > 1 then
+        throw new ConstraintDeclarationException(s"V105: ${declarations.head.position} duplicate or empty check name '$name' on ${d.fullName}")
+    }
+    checks.map { check =>
+      check.dependencies.foreach { dep =>
+        if !d.property(dep).exists(_.isReadable) then
+          throw new ConstraintDeclarationException(s"V105: ${check.position} check ${check.name} on ${d.fullName} reads the unknown or unreadable property $dep")
+      }
+      ConstraintDescriptor(check, SymbolId("com/anjunar/scalaee/validation/spi/ObjectDeclaration#"), classOf[ObjectDeclaration],
+        check.name, Map("name" -> check.name, "message" -> check.message), check.message, check.groups,
+        Vector.empty, false, true, check.dependencies.distinct, Vector(ObjectDeclarationValidator), Vector(null))
+    }
+
+  private def buildNode(instances: Seq[(Any, Option[Vector[Class[?]]])], owner: ClassDescriptor[?], property: MemberProperty[?, ?], element: Boolean): ConstraintNode =
     val constraints = Vector.newBuilder[ConstraintDescriptor]
     var cascades    = false
     var each        = Option.empty[ConstraintNode]
@@ -284,18 +369,20 @@ private[validation] final class MetadataBuilder(
           x.cascades || b.cascades,
           if x.each.isDefined then x.each else b.each,
           if x.eachKey.isDefined then x.eachKey else b.eachKey,
-          if x.eachValue.isDefined then x.eachValue else b.eachValue
+          if x.eachValue.isDefined then x.eachValue else b.eachValue,
+          x.nested ++ b.nested
         )
     )
     val it = instances.iterator
     while it.hasNext do
-      it.next() match
+      val (inst, declaredGroups) = it.next()
+      inst match
         case _: Valid     => cascades = true
-        case e: Each      => each = merge(each, buildNode(e.constraints.toSeq, owner, property, element = true))
-        case e: EachKey   => eachKey = merge(eachKey, buildNode(e.constraints.toSeq, owner, property, element = true))
-        case e: EachValue => eachValue = merge(eachValue, buildNode(e.constraints.toSeq, owner, property, element = true))
+        case e: Each      => each = merge(each, buildNode(e.constraints.toSeq.map(_ -> declaredGroups), owner, property, element = true))
+        case e: EachKey   => eachKey = merge(eachKey, buildNode(e.constraints.toSeq.map(_ -> declaredGroups), owner, property, element = true))
+        case e: EachValue => eachValue = merge(eachValue, buildNode(e.constraints.toSeq.map(_ -> declaredGroups), owner, property, element = true))
         case a: StaticAnnotation if isConstraintClass(a.getClass) =>
-          val c = describe(a, None, owner, property, Set.empty)
+          val c = describe(a, declaredGroups, owner, property, Set.empty)
           if element && c.crossProperty then
             throw new ConstraintDeclarationException(
               s"V106: $c inside a container element constraint on ${owner.fullName}.${property.name}: cross-property constraints apply to properties only"
@@ -323,12 +410,9 @@ private[validation] final class MetadataBuilder(
       values(i) = ai.readers(i).get(a)
       i += 1
     val attributes = new Attributes(ai.names, values)
-    val groups = inherited match
-      case Some(gs) => gs
-      case None =>
-        values(ai.groupsAt) match
-          case gs: Array[?] if gs.length > 0 => gs.toVector.asInstanceOf[Vector[Class[?]]]
-          case _                             => Vector(classOf[Default])
+    val groups = values(ai.groupsAt) match
+      case gs: Array[?] if gs.length > 0 => gs.toVector.asInstanceOf[Vector[Class[?]]]
+      case _                             => inherited.getOrElse(Vector(classOf[Default]))
     Declarations.check(a) match
       case Some(problem) => throw new ConstraintDeclarationException(s"V109: $problem, on ${owner.fullName}.${property.name}")
       case None          => ()
@@ -430,6 +514,11 @@ private[validation] final class MetadataBuilder(
   * in order. A `ListMap` would do the same and add its own classes to a Scala.js bundle (10.3); a changed copy is an
   * ordinary map.
   */
+private object ObjectDeclarationValidator extends CrossPropertyValidator[ObjectDeclaration, Any]:
+  def dependencies(declaration: ObjectDeclaration): Seq[String] = declaration.dependencies
+  def isValid(value: Any, declaration: ObjectDeclaration, values: PropertyValues, context: ConstraintContext): Boolean =
+    declaration.test(values.apply)
+
 private final class Attributes(names: Array[String], values: Array[Any]) extends AbstractMap[String, Any]:
   def get(key: String): Option[Any] =
     var i = 0

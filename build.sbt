@@ -237,7 +237,7 @@ lazy val extras = projectMatrix
 // Phase V4: -property, the Property Framework's logical values and live validation (9.3). Consumes Scala EE
 // Property.
 
-lazy val propertyV = "1.1.0"
+lazy val propertyV = "2.0.0"
 
 lazy val property = projectMatrix
   .in(file("scala-ee-validation-property"))
@@ -270,7 +270,7 @@ lazy val propertyTests = projectMatrix
 // ---------------------------------------------------------------------------------------------------------------------
 // Phase V5: -cdi, Bean Validation's CDI integration with Scala EE CDI (9.4).
 
-lazy val cdiV = "1.1.0"
+lazy val cdiV = "2.0.0"
 
 lazy val cdi = projectMatrix
   .in(file("scala-ee-validation-cdi"))
@@ -409,7 +409,7 @@ lazy val sizeCore = projectMatrix
 /** The version of Scala EE Reflection this build consumes: its plugin (the same in project/plugins.sbt) and its
   * artifacts.
   */
-lazy val reflectionV = "1.1.0"
+lazy val reflectionV = "2.0.0"
 
 lazy val check = project
   .in(file("scala-ee-validation-check"))

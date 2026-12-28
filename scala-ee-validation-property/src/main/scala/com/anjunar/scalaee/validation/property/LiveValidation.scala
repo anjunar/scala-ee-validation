@@ -7,6 +7,7 @@ import com.anjunar.scalaee.reflection.TypeToken
 import com.anjunar.scalaee.validation.*
 import com.anjunar.scalaee.validation.internal.{Engine, ValidatorImpl}
 import com.anjunar.scalaee.validation.metadata.{ClassConstraints, ConstraintDescriptor, ConstraintNode}
+import com.anjunar.scalaee.validation.spi.PropertyDeclaration
 
 import scala.collection.mutable
 
@@ -64,8 +65,9 @@ final class LiveValidation[T <: AnyRef] private (
   /** One object that live validation observes: the target, or one that `@Valid` reaches from it at `prefix`, whose
     * canonical steps (Q-V21) are `steps`.
     */
-  private final class Node(val obj: AnyRef, val prefix: Path, val steps: Vector[PathStep], val onPath: List[AnyRef]):
-    val meta: ClassConstraints[?] = engine.metadataOf(obj.getClass)
+  private final class Node(val obj: AnyRef, val prefix: Path, val steps: Vector[PathStep], val onPath: List[AnyRef],
+      val declarations: Vector[PropertyDeclaration]):
+    val meta: ClassConstraints[?] = engine.metadataOf(obj.getClass, declarations)
     /** The property each path node stands for. */
     val byNode: Map[PathNode, String] = meta.properties.iterator.map(pc => (PathNode.Property(pathName(meta, pc.name)): PathNode) -> pc.name).toMap
     /** Per constrained property, its own violations without fail-fast, relative to `obj`, in the order of 6.5. */
@@ -105,6 +107,9 @@ final class LiveValidation[T <: AnyRef] private (
     * into): what a form's control for it shows.
     */
   def violations(name: String): ReadOnlyListProperty[Violation] = field(name)._1
+
+  /** Violations addressed to the aggregate itself by object-level constraints. */
+  def objectViolations: ReadOnlyListProperty[Violation] = field("", objectLevel = true)._1
 
   inline def violations(inline property: T => Any): ReadOnlyListProperty[Violation] =
     violations(PropertyRef.name[T, Any](property))
@@ -150,14 +155,23 @@ final class LiveValidation[T <: AnyRef] private (
     publish()
 
   /** The node of `obj` at `prefix`, validated and observed; `None` on a cycle (BV 5.7.1). */
-  private def node(obj: AnyRef, prefix: Path, steps: Vector[PathStep], onPath: List[AnyRef]): Option[Node] =
+  private def node(obj: AnyRef, prefix: Path, steps: Vector[PathStep], onPath: List[AnyRef],
+      declarations: Vector[PropertyDeclaration] = Vector.empty): Option[Node] =
     if onPath.exists(_ eq obj) then None
     else
-      val n     = new Node(obj, prefix, steps, onPath)
+      val n     = new Node(obj, prefix, steps, onPath, declarations)
       val names = n.meta.properties.map(_.name)
-      if names.nonEmpty then
-        val vs = byProperty(n, validator.validateAffected(obj, names.toSet, groups*).all)
+      val objectRules = n.meta.objectConstraints
+      val affected = names.toSet ++ objectRules.flatMap(_.dependencies)
+      if affected.nonEmpty || objectRules.nonEmpty then
+        val ordinary = if affected.nonEmpty then validator.validateContextAffected(obj, affected, declarations, groups*).all else Vector.empty
+        val constantRules = objectRules.filter(_.dependencies.isEmpty)
+        val constantViolations = if constantRules.nonEmpty then
+          validator.validate(obj, groups*).all.filter(v => v.path.isRoot && constantRules.exists(_ eq v.constraint))
+        else Vector.empty
+        val vs = byProperty(n, ordinary ++ constantViolations)
         names.foreach(name => n.own(name) = vs.getOrElse(name, Vector.empty))
+        if objectRules.nonEmpty then n.own("") = ordered(n.meta, "", vs.getOrElse("", Vector.empty))
       n.meta.properties.foreach(pc => if pc.node.cascadesAnywhere then n.children(pc.name) = cascade(n, pc.name))
       observe(n)
       Some(n)
@@ -176,10 +190,10 @@ final class LiveValidation[T <: AnyRef] private (
         case PathNode.Index(_) => steps :+ PathStep.Element
         case _                 => steps :+ PathStep.Value // foreachElement gives an index or a map value's key
       def walk(cn: ConstraintNode, v: Any, path: Path, steps: Vector[PathStep]): Unit =
-        if cn.cascades then
+        if cn.cascades || cn.nested.nonEmpty then
           Engine.foreachTarget(v) { (pn, x) =>
             x match
-              case r: AnyRef => b ++= node(engine.unwrapper.unwrap(r), at(path, pn), stepsAt(steps, pn), on)
+              case r: AnyRef => b ++= node(engine.unwrapper.unwrap(r), at(path, pn), stepsAt(steps, pn), on, cn.nested)
               case _         => ()
           }
         cn.each.filter(_.cascadesAnywhere).foreach(en => Engine.foreachElement(v)((pn, x) => walk(en, x, at(path, pn), stepsAt(steps, pn))))
@@ -219,7 +233,7 @@ final class LiveValidation[T <: AnyRef] private (
     if !closed then
       val meta = n.meta
       if meta.member(name).isDefined then
-        val fresh      = byProperty(n, validator.validateAffected(n.obj, Set(name), groups*).all)
+        val fresh      = byProperty(n, validator.validateContextAffected(n.obj, Set(name), n.declarations, groups*).all)
         val dependents = meta.dependents(name)
         // The changed property: every constraint of it ran, so its result is the new one.
         if meta.property(name).isDefined then n.own(name) = fresh.getOrElse(name, Vector.empty)
@@ -258,7 +272,7 @@ final class LiveValidation[T <: AnyRef] private (
     * declaration order.
     */
   private def ordered(meta: ClassConstraints[?], name: String, vs: Vector[Violation]): Vector[Violation] =
-    val declared = meta.property(name).map(_.constraints).getOrElse(Vector.empty)
+    val declared = if name.isEmpty then meta.objectConstraints else meta.property(name).map(_.constraints).getOrElse(Vector.empty)
     def rank(v: Violation): Int =
       if !v.constraint.crossProperty then -1
       else
@@ -281,6 +295,7 @@ final class LiveValidation[T <: AnyRef] private (
       }
     add(cross = false)
     add(cross = true)
+    n.own.get("").foreach(_.foreach(v => b += (if n.prefix.isRoot then v else prefixed(n, v))))
     n.meta.properties.foreach(pc => n.children.get(pc.name).foreach(_.foreach(collect(_, b))))
 
   /** Everything, with the fail-fast mode applied (6.5). */
@@ -298,8 +313,10 @@ final class LiveValidation[T <: AnyRef] private (
           vs.filter(v => seen.add(v.path))
 
   private def under(name: String, vs: Vector[Violation]): Vector[Violation] =
-    val head = PathNode.Property(pathName(rootMeta, name))
-    vs.filter(_.path.nodes.headOption.contains(head))
+    if name.isEmpty then vs.filter(_.path.isRoot)
+    else
+      val head = PathNode.Property(pathName(rootMeta, name))
+      vs.filter(_.path.nodes.headOption.contains(head))
 
   /** The violations of the target's property `name` and of what it cascades into: `under(name, current)`, gathered
     * from that property alone. `FirstViolation` keeps the first violation of all, so it needs everything.
@@ -344,10 +361,11 @@ final class LiveValidation[T <: AnyRef] private (
     val ms = vs.map(_.message)
     if fm.snapshot != ms then fm.setAll(ms)
 
-  private def field(name: String): (ListProperty[Violation], ListProperty[String]) =
+  private def field(name: String, objectLevel: Boolean = false): (ListProperty[Violation], ListProperty[String]) =
+    if !objectLevel && rootMeta.member(name).isEmpty then
+      throw new IllegalArgumentException(s"${rootMeta.descriptor.fullName} has no property $name")
     fields.getOrElseUpdate(
       name, {
-        if rootMeta.member(name).isEmpty then throw new IllegalArgumentException(s"${rootMeta.descriptor.fullName} has no property $name")
         // Once closed, the cascaded objects are detached: the last value of everything holds the answer.
         val vs = if closed then under(name, violations.snapshot) else ofField(name)
         (ListProperty[Violation](vs*), ListProperty[String](vs.map(_.message)*))

@@ -1,7 +1,7 @@
 package com.anjunar.scalaee.validation.metadata
 
 import com.anjunar.scalaee.reflection.{ClassDescriptor, SymbolId, Property as MemberProperty}
-import com.anjunar.scalaee.validation.spi.ConstraintValidator
+import com.anjunar.scalaee.validation.spi.{ConstraintValidator, PropertyDeclaration}
 
 import scala.annotation.StaticAnnotation
 
@@ -31,11 +31,12 @@ final class ConstraintNode(
     val cascades: Boolean,
     val each: Option[ConstraintNode],
     val eachKey: Option[ConstraintNode],
-    val eachValue: Option[ConstraintNode]
+    val eachValue: Option[ConstraintNode],
+    val nested: Vector[PropertyDeclaration] = Vector.empty
 ):
-  def isEmpty: Boolean = constraints.isEmpty && !cascades && each.isEmpty && eachKey.isEmpty && eachValue.isEmpty
+  def isEmpty: Boolean = constraints.isEmpty && !cascades && each.isEmpty && eachKey.isEmpty && eachValue.isEmpty && nested.isEmpty
   // Matches, not closures: the metadata build calls these cold (A-V8).
-  def cascadesAnywhere: Boolean = cascades || ConstraintNode.cascades(each) || ConstraintNode.cascades(eachKey) || ConstraintNode.cascades(eachValue)
+  def cascadesAnywhere: Boolean = cascades || nested.nonEmpty || ConstraintNode.cascades(each) || ConstraintNode.cascades(eachKey) || ConstraintNode.cascades(eachValue)
   def all: Vector[ConstraintDescriptor] =
     if each.isEmpty && eachKey.isEmpty && eachValue.isEmpty then constraints
     else constraints ++ ConstraintNode.all(each) ++ ConstraintNode.all(eachKey) ++ ConstraintNode.all(eachValue)
@@ -66,7 +67,8 @@ final class PropertyConstraints[T](val name: String, val member: MemberProperty[
 final class ClassConstraints[T](
     val descriptor: ClassDescriptor[T],
     val properties: Vector[PropertyConstraints[T]],
-    dependentsIndex: Map[String, Vector[(String, ConstraintDescriptor)]]
+    dependentsIndex: Map[String, Vector[(String, ConstraintDescriptor)]],
+    val objectConstraints: Vector[ConstraintDescriptor] = Vector.empty
 ):
   // Built with loops, not closures: at the metadata build, mostly cold (A-V8).
   private val byName =
@@ -94,4 +96,4 @@ final class ClassConstraints[T](
     */
   def dependents(name: String): Vector[(String, ConstraintDescriptor)] = dependentsIndex.getOrElse(name, Vector.empty)
 
-  def isConstrained: Boolean = properties.nonEmpty
+  def isConstrained: Boolean = properties.nonEmpty || objectConstraints.nonEmpty

@@ -1,5 +1,5 @@
 // Scala EE Reflection's plugin; build.sbt's reflectionV names the same version. Scala.js for the Node.js rows of the matrices (11.1).
-addSbtPlugin("com.anjunar"  % "sbt-scala-ee-reflection" % "1.1.0")
+addSbtPlugin("com.anjunar"  % "sbt-scala-ee-reflection" % "2.0.0")
 addSbtPlugin("org.scala-js" % "sbt-scalajs"             % "1.23.0")
 // Signing for Maven Central (docs/release.md), as in Scala EE Reflection. The keys stay with the owner; nothing in this
 // build signs or publishes on its own.

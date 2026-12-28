@@ -25,9 +25,12 @@ private[validation] final class Engine(
     val crossMode: CrossPropertyMode
 ):
   private val cache     = new ConcurrentHashMap[Class[?], ClassPlan]()
+  private val nestedCache = new ConcurrentHashMap[(Class[?], Vector[PropertyDeclaration]), ClassPlan]()
   private val sequences = new ConcurrentHashMap[Class[?], Option[Vector[Class[?]]]]()
 
   def metadataOf(cls: Class[?]): ClassConstraints[?] = planOf(cls).meta
+
+  def metadataOf(cls: Class[?], declarations: Vector[PropertyDeclaration]): ClassConstraints[?] = planOf(cls, declarations).meta
 
   /** The metadata of a class with what this engine prepares on it (6.8): the path node of each property with its
     * external name (7.2), and its constraints split by level (6.2). Built once per class, at the first validation that
@@ -37,19 +40,33 @@ private[validation] final class Engine(
     val hit = cache.get(cls)
     if hit != null then hit
     else
-      val d = Reflection.registry.forClass(cls.asInstanceOf[Class[Any]]) match
-        case Some(x) => x
-        case None    => throw new ValidationException(s"V201: ${cls.getName} is not described by Scala EE Reflection, so it cannot be validated")
-      val meta  = builder.build(d)
-      val plans = new Array[PropertyPlan](meta.properties.size)
-      var i     = 0
-      while i < plans.length do
-        val pc = meta.properties(i)
-        plans(i) = PropertyPlan(pc, PathNode.Property(names.name(d, pc.name)))
-        i += 1
-      val built = ClassPlan(meta, plans)
+      val built = buildPlan(cls, Vector.empty)
       val prev  = cache.putIfAbsent(cls, built)
       if prev != null then prev else built
+
+  def planOf(cls: Class[?], declarations: Vector[PropertyDeclaration]): ClassPlan =
+    if declarations.isEmpty then planOf(cls)
+    else
+      val key = (cls, declarations)
+      val hit = nestedCache.get(key)
+      if hit != null then hit
+      else
+        val built = buildPlan(cls, declarations)
+        val previous = nestedCache.putIfAbsent(key, built)
+        if previous != null then previous else built
+
+  private def buildPlan(cls: Class[?], declarations: Vector[PropertyDeclaration]): ClassPlan =
+    val d = Reflection.registry.forClass(cls.asInstanceOf[Class[Any]]) match
+      case Some(x) => x
+      case None    => throw new ValidationException(s"V201: ${cls.getName} is not described by Scala EE Reflection, so it cannot be validated")
+    val meta = builder.build(d, declarations)
+    val plans = new Array[PropertyPlan](meta.properties.size)
+    var i = 0
+    while i < plans.length do
+      val pc = meta.properties(i)
+      plans(i) = PropertyPlan(pc, PathNode.Property(names.name(d, pc.name)))
+      i += 1
+    ClassPlan(meta, plans)
 
   /** The groups of a sequence, flattened; `None` for a plain group (4.5). */
   def sequenceOf(group: Class[?]): Option[Vector[Class[?]]] =
@@ -91,7 +108,7 @@ private[internal] object PropertyPlan:
     b.result()
 
 private[internal] final class ClassPlan(val meta: ClassConstraints[?], val props: Array[PropertyPlan]):
-  val hasCross: Boolean    = ClassPlan.any(props, cascades = false)
+  val hasCross: Boolean    = meta.objectConstraints.nonEmpty || ClassPlan.any(props, cascades = false)
   val hasCascades: Boolean = ClassPlan.any(props, cascades = true)
 
   /** The root of the canonical paths of a call on this class (Q-V21): the class as Reflection describes it. */
@@ -246,8 +263,9 @@ private[internal] object Selection:
 
   def property(meta: ClassConstraints[?], name: String): Selection =
     val own  = meta.property(name).toVector.flatMap(_.constraints).filter(_.crossProperty)
-    val deps = own.flatMap(_.dependencies).toSet
-    new Selection(_ == name, n => deps(n) && n != name, (p, _) => p == name, _ => None)
+    val objectRules = meta.objectConstraints.filter(_.dependencies.contains(name))
+    val deps = (own ++ objectRules).flatMap(_.dependencies).toSet
+    new Selection(_ == name, n => deps(n) && n != name, (p, c) => p == name || (p.isEmpty && objectRules.contains(c)), _ => None)
 
   /** `validateChanges` with `Affected`: the changed properties and their dependents; a new value is validated whole if
     * it cascades, a merged object by its own changes (6.1).
@@ -388,14 +406,15 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
     if skipped == null then skipped = ArrayBuffer.empty
     skipped += Skipped(PathRef.toPath(path), c)
 
-  def visit(obj: AnyRef, path: PathRef, onPath: List[AnyRef], groups: Vector[Class[?]], select: ClassConstraints[?] => Selection): Unit =
+  def visit(obj: AnyRef, path: PathRef, onPath: List[AnyRef], groups: Vector[Class[?]], select: ClassConstraints[?] => Selection,
+      declarations: Vector[PropertyDeclaration] = Vector.empty): Unit =
     if stopped then return
     val target = engine.unwrapper.unwrap(obj)
     var seen   = onPath
     while seen.nonEmpty do
       if seen.head eq target then return // the cycle rule of BV 5.7.1
       seen = seen.tail
-    val plan   = engine.planOf(target.getClass)
+    val plan   = engine.planOf(target.getClass, declarations)
     val meta   = plan.meta
     val sel    = select(meta)
     val props  = plan.props
@@ -438,6 +457,15 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
                 evaluate(c, value, p, target, values, report = true)
             j += 1
         i += 1
+
+      val objectRules = meta.objectConstraints.iterator
+      while objectRules.hasNext && !stopped do
+        val c = objectRules.next()
+        if applies(c, groups) && sel.cross("", c) && c.dependencies.forall(engine.traversal.isReachable(target, _)) then
+          if engine.crossMode == CrossPropertyMode.SkipOnDependencyViolation && failed != null && c.dependencies.exists(failed) then skip(path, c)
+          else
+            if values == null then values = valuesOf(target, meta)
+            evaluate(c, target, path, target, values, report = true)
 
     // level 3: cascades
     if plan.hasCascades && !stopped then
@@ -488,11 +516,11 @@ private[internal] final class Run(engine: Engine, locale: LocaleTag, failFast: F
     failed
 
   private def cascade(node: ConstraintNode, value: Any, path: PathRef, onPath: List[AnyRef], groups: Vector[Class[?]], select: ClassConstraints[?] => Selection): Unit =
-    if node.cascades then
+    if node.cascades || node.nested.nonEmpty then
       Engine.foreachTarget(value) { (n, v) =>
         if !stopped then
           v match
-            case r: AnyRef => visit(r, PathRef.child(path, n), onPath, groups, select)
+            case r: AnyRef => visit(r, PathRef.child(path, n), onPath, groups, select, node.nested)
             case _         => ()
       }
     node.each.filter(_.cascadesAnywhere).foreach { en =>
@@ -631,10 +659,13 @@ private[validation] final class ValidatorImpl(private[validation] val engine: En
     r.result
 
   def validateAffected[T](value: T, changed: Set[String], groups: Class[?]*): Violations =
+    validateContextAffected(value, changed, Vector.empty, groups*)
+
+  private[validation] def validateContextAffected[T](value: T, changed: Set[String], declarations: Vector[PropertyDeclaration], groups: Class[?]*): Violations =
     val r    = start(value, recordEvaluated = true)
-    val meta = engine.metadataOf(target(value).getClass)
+    val meta = engine.metadataOf(target(value).getClass, declarations)
     changed.foreach(requireProperty(meta, _))
-    r.passes(groups)(g => r.visit(target(value), null, Nil, g, m => Selection.affected(m, changed, _ => None)))
+    r.passes(groups)(g => r.visit(target(value), null, Nil, g, m => Selection.affected(m, changed, _ => None), declarations))
     r.result
 
   def withLocale(l: LocaleTag): Validator    = new ValidatorImpl(engine, Some(l), failFast)

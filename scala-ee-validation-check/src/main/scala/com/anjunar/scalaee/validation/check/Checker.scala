@@ -183,20 +183,28 @@ final class Checker(options: Options, loader: ClassLoader):
   private def domainClass(d: ClassDescriptor[Any], own: Set[SymbolId]): Unit =
     val pos = at(d.id)
     var ok  = true
+    val declarations = builder.declarationsFor(d)
+    declarations.foreach { declaration =>
+      if d.property(declaration.path.head).isEmpty then
+        val p = if declaration.position.nonEmpty then declaration.position else pos
+        report("V105", Severity.Error, p, d.fullName, s"${d.fullName} has no property ${declaration.path.head}")
+        ok = false
+    }
     try builder.classLevel(d)
     catch
       case e: Exception =>
         report(e, pos, d.fullName)
         ok = false
     // A property inherited from a class this module describes is checked there.
-    val checked = d.properties.filter(p => !p.isInherited || !own(p.declaringClass.id))
+    val checked = d.properties.filter(p => !p.isInherited || !own(p.declaringClass.id) || declarations.exists(_.path.head == p.name))
     val pcs = checked.flatMap { p =>
       try
-        val node = builder.propertyNode(d, p)
+        val node = builder.propertyNode(d, p, declarations)
         if node.isEmpty then None else Some(PropertyConstraints[Any](p.name, p, node))
       catch
         case e: Exception =>
-          report(e, at(p.id, d.id), s"${d.fullName}.${p.name}")
+          val declarationPosition = declarations.find(_.path.head == p.name).map(_.position).filter(_.nonEmpty)
+          report(e, declarationPosition.getOrElse(at(p.id, d.id)), s"${d.fullName}.${p.name}")
           ok = false
           None
     }.toVector
@@ -210,9 +218,21 @@ final class Checker(options: Options, loader: ClassLoader):
       }
     }
     if ok then
-      try builder.finish(d, pcs)
-      catch case e: Exception => report(e, pos, d.fullName)
-    if pcs.nonEmpty then constrained += 1
+      try
+        val metadata = builder.finish(d, pcs)
+        if metadata.isConstrained then constrained += 1
+        metadata.objectConstraints.foreach { c =>
+          constraints += 1
+          cross += 1
+          dependencies += c.dependencies.size
+          val checkPosition = c.annotation.asInstanceOf[com.anjunar.scalaee.validation.spi.ObjectDeclaration].position
+          groups(c, if checkPosition.nonEmpty then checkPosition else pos, d.fullName)
+        }
+      catch
+        case e: Exception =>
+          val checkPos = builder.checksPositionFor(d).filter(_.nonEmpty).getOrElse(pos)
+          report(e, checkPos, d.fullName)
+    else if pcs.nonEmpty then constrained += 1
     pcs.foreach(pc => property(d, pc))
     methods(d)
     typeArguments(d, checked, pcs)
@@ -220,7 +240,7 @@ final class Checker(options: Options, loader: ClassLoader):
   /** The static checks of one constrained property. */
   private def property(d: ClassDescriptor[Any], pc: PropertyConstraints[Any]): Unit =
     val p       = pc.member
-    val pos     = at(p.id, d.id)
+    val pos     = builder.declarationsFor(d).find(_.path.head == p.name).map(_.position).filter(_.nonEmpty).getOrElse(at(p.id, d.id))
     val subject = s"${d.fullName}.${p.name}"
     if p.kind == PropertyKind.Def then
       report("V203", Severity.Info, pos, subject, "constraints on a def are validated, unlike with Hibernate Validator (Q-V4)")
@@ -239,11 +259,41 @@ final class Checker(options: Options, loader: ClassLoader):
       node.constraints.foreach(c => constraint(c, cls, pos, subject + where))
       duplicates(node.constraints, pos, subject + where)
       if node.cascades then cascade(tpe, pos, subject + where)
+      if node.nested.nonEmpty then checkNested(tpe, node.nested, subject + where)
       node.each.foreach(n => level(n, tpe.flatMap(types.element(_, types.Level.Each)), where + "[each]"))
       node.eachKey.foreach(n => level(n, tpe.flatMap(types.element(_, types.Level.Key)), where + "[key]"))
       node.eachValue.foreach(n => level(n, tpe.flatMap(types.element(_, types.Level.Value)), where + "[value]"))
 
     level(pc.node, Some(types.value(p.tpe)), "")
+
+  private def checkNested(tpe: Option[Type], declarations: Vector[com.anjunar.scalaee.validation.spi.PropertyDeclaration], subject: String): Unit =
+    val target = tpe.map(types.cascadeTarget).flatMap(types.erasure).flatMap(c => registry.forClass(c.asInstanceOf[Class[Any]]))
+    declarations.foreach { declaration =>
+      target match
+        case Some(d) =>
+          d.property(declaration.path.head) match
+            case Some(p) =>
+              val declPos = if declaration.position.nonEmpty then declaration.position else at(p.id, d.id)
+              val name = s"$subject.${p.name}"
+              try
+                val node = builder.propertyNode(d, p, Vector(declaration))
+                def nestedLevel(n: ConstraintNode, vt: Option[Type], where: String): Unit =
+                  val cls = vt.flatMap(types.erasure)
+                  n.constraints.foreach(c => constraint(c, cls, declPos, name + where))
+                  duplicates(n.constraints, declPos, name + where)
+                  if n.cascades then cascade(vt, declPos, name + where)
+                  if n.nested.nonEmpty then checkNested(vt, n.nested, name + where)
+                  n.each.foreach(en => nestedLevel(en, vt.flatMap(types.element(_, types.Level.Each)), where + "[each]"))
+                  n.eachKey.foreach(kn => nestedLevel(kn, vt.flatMap(types.element(_, types.Level.Key)), where + "[key]"))
+                  n.eachValue.foreach(vn => nestedLevel(vn, vt.flatMap(types.element(_, types.Level.Value)), where + "[value]"))
+                nestedLevel(node, Some(types.value(p.tpe)), "")
+              catch case e: Exception => report(e, declPos, name)
+            case None =>
+              val declPos = if declaration.position.nonEmpty then declaration.position else at(d.id)
+              report("V105", Severity.Error, declPos, subject, s"${d.fullName} has no property ${declaration.path.head}")
+        case None =>
+          report("V201", Severity.Error, declaration.position, subject, "nested rule target is not described by Scala EE Reflection")
+    }
 
   /** V104, V111, V207 and the groups of one constraint and its composing constraints, on values of class `cls`. */
   private def constraint(c: ConstraintDescriptor, cls: Option[Class[?]], pos: String, subject: String): Unit =

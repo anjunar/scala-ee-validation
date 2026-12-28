@@ -2,6 +2,10 @@
 
 Scala EE Validation follows semantic versioning from 1.0.0 ([docs/compatibility.md](docs/compatibility.md)).
 
+## 2.0.0 (2026-12-28)
+
+- Discover programmatic constraint sources and run field, aggregate, nested and live-validation rules through the existing engine and build checker.
+
 ## 1.1.0 (2026-12-13)
 
 - **Security** (ARCHITECTURE 4.4, 8.4, E-V53; 1.0.0 is affected, and there is no 1.0.1: update to this release): checks
